@@ -1,10 +1,10 @@
 window.NYRO_BOARD = {
   "project": "Nyro",
-  "version": "0.6",
+  "version": "0.7",
   "updated": "2026-12-29",
   "driveVaultUrl": "https://drive.google.com/drive/folders/1Ms9Ii253asQcY9GWrjKJ9a-oGyEm2f4O",
   "vision": {
-    "eyebrow": "App Vision Board \u00b7 v0.6",
+    "eyebrow": "App Vision Board \u00b7 v0.7",
     "title": "Nyro",
     "statement": "An app that feels like picking up sun-warmed river stones along an Arizona canyon floor \u2014 grounded, tactile, effortless to scan, where every completed item earns one of 108 real-texture unique stones.",
     "anchorWords": [

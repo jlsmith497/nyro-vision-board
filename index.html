@@ -311,6 +311,257 @@
       color: var(--text-muted);
     }
 
+    /* Interactive Today Layout Lab (Current vs. A / B / C) */
+    .today-lab {
+      background: var(--surface);
+      border: 1px solid var(--pill-border);
+      border-radius: 22px;
+      padding: 1.2rem;
+      display: grid;
+      gap: 1.15rem;
+    }
+
+    .lab-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+    }
+
+    .lab-switcher {
+      display: inline-flex;
+      flex-wrap: wrap;
+      gap: 0.35rem;
+      padding: 0.25rem;
+      border-radius: 999px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+    }
+
+    .lab-stage {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1rem;
+      align-items: start;
+    }
+
+    .lab-phone {
+      position: relative;
+      overflow: hidden;
+      width: 100%;
+      max-width: 360px;
+      min-height: 590px;
+      margin: 0 auto;
+      background: #141210;
+      color: #e2c8a9;
+      border: 1px solid rgba(226, 200, 169, 0.16);
+      border-radius: 26px;
+      padding: 1rem 0.95rem 4.4rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.85rem;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35);
+    }
+
+    .lab-phone-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.82rem;
+      font-weight: 650;
+      color: #e2c8a9;
+    }
+
+    .lab-phone-date { font-size: 0.74rem; color: #9f8a74; font-weight: 600; }
+
+    .lab-subnav {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      padding: 0.2rem;
+      border-radius: 999px;
+      background: rgba(33, 28, 25, 0.85);
+      border: 1px solid rgba(226, 200, 169, 0.1);
+      text-align: center;
+      font-size: 0.74rem;
+      font-weight: 600;
+      color: #9f8a74;
+    }
+
+    .lab-subnav span.is-on {
+      background: rgba(200, 90, 50, 0.24);
+      color: #f0d7b8;
+      border-radius: 999px;
+      padding: 0.28rem 0;
+    }
+
+    .lab-subnav span { padding: 0.28rem 0; }
+
+    .lab-event {
+      background: rgba(33, 28, 25, 0.78);
+      border: 1px solid rgba(226, 200, 169, 0.1);
+      border-left: 3px solid #e39453;
+      border-radius: 12px;
+      padding: 0.58rem 0.75rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.6rem;
+      font-size: 0.8rem;
+    }
+
+    .lab-event-time { font-size: 0.72rem; font-weight: 700; color: #e39453; margin-right: 0.4rem; }
+    .lab-event-more { font-size: 0.7rem; color: #9f8a74; white-space: nowrap; }
+
+    .lab-section-lbl {
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: #9f8a74;
+      margin: 0.25rem 0 -0.3rem;
+    }
+
+    .lab-row {
+      background: rgba(33, 28, 25, 0.64);
+      border: 1px solid rgba(226, 200, 169, 0.1);
+      border-radius: 15px;
+      padding: 0.62rem 0.75rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.65rem;
+    }
+
+    .lab-row-info { display: flex; flex-direction: column; gap: 0.08rem; min-width: 0; }
+    .lab-row-title { font-size: 0.88rem; font-weight: 600; color: #e2c8a9; }
+    .lab-row-sub { font-size: 0.72rem; color: #9f8a74; }
+
+    .lab-sockets { display: flex; align-items: center; gap: 0.35rem; flex-shrink: 0; }
+
+    .lab-socket-btn {
+      appearance: none;
+      border: 0;
+      background: transparent;
+      padding: 0;
+      width: 36px;
+      height: 36px;
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+    }
+
+    .lab-socket-btn:hover { transform: scale(1.08); }
+
+    .lab-tiles-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.55rem;
+    }
+
+    .lab-tile {
+      appearance: none;
+      text-align: left;
+      font: inherit;
+      background: rgba(33, 28, 25, 0.68);
+      border: 1px solid rgba(226, 200, 169, 0.12);
+      border-radius: 16px;
+      padding: 0.7rem 0.75rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      cursor: pointer;
+      color: #e2c8a9;
+    }
+
+    .lab-tile[aria-pressed="true"] {
+      background: rgba(200, 90, 50, 0.16);
+      border-color: rgba(227, 148, 83, 0.36);
+    }
+
+    .lab-focus-hero {
+      background: linear-gradient(145deg, rgba(44, 34, 28, 0.92), rgba(122, 46, 29, 0.32));
+      border: 1px solid rgba(227, 148, 83, 0.34);
+      border-radius: 18px;
+      padding: 0.95rem;
+      display: grid;
+      gap: 0.75rem;
+    }
+
+    .lab-focus-top { display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; }
+    .lab-focus-tag { font-size: 0.68rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: #e39453; }
+    .lab-focus-title { margin: 0; font-size: 1.15rem; font-weight: 650; color: #f2dec6; }
+
+    .lab-chip-wrap { display: flex; flex-wrap: wrap; gap: 0.45rem; }
+
+    .lab-mini-chip {
+      appearance: none;
+      font: inherit;
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: #e2c8a9;
+      background: rgba(33, 28, 25, 0.72);
+      border: 1px solid rgba(226, 200, 169, 0.14);
+      border-radius: 999px;
+      padding: 0.35rem 0.75rem 0.35rem 0.45rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.42rem;
+      cursor: pointer;
+    }
+
+    .lab-mini-stone { width: 22px; height: 22px; display: grid; place-items: center; }
+
+    .lab-pile-btn {
+      appearance: none;
+      width: 100%;
+      font: inherit;
+      background: rgba(33, 28, 25, 0.46);
+      border: 1px dashed rgba(226, 200, 169, 0.16);
+      border-radius: 14px;
+      padding: 0.55rem 0.75rem;
+      color: #b89f85;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.6rem;
+      cursor: pointer;
+      font-size: 0.76rem;
+    }
+
+    .lab-pile-stones { display: flex; align-items: center; gap: 0.2rem; }
+    .lab-pile-pebble { width: 20px; height: 20px; }
+
+    .lab-cairn-fab {
+      position: absolute;
+      left: 0.95rem;
+      bottom: 0.95rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      padding: 0.4rem 0.75rem 0.4rem 0.45rem;
+      border-radius: 999px;
+      background: rgba(33, 28, 25, 0.94);
+      border: 1px solid rgba(227, 148, 83, 0.34);
+      color: #e2c8a9;
+      font-size: 0.74rem;
+      font-weight: 600;
+      box-shadow: 0 8px 22px rgba(0, 0, 0, 0.5);
+    }
+
+    .lab-cairn-dot { width: 22px; height: 22px; }
+
+    .lab-caption {
+      margin: 0;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+
+    @media (min-width: 720px) {
+      .lab-stage { grid-template-columns: 1fr 1fr; }
+    }
+
     /* Live Interactive River Stone Studio (REAL 108 Nano Banana Sprites!) */
     .stone-studio {
       position: relative;
@@ -798,10 +1049,36 @@
     <!-- VIEW 2: CURRENT VS. VISION SIDE-BY-SIDE -->
     <div id="panel-compare" class="view-panel" role="tabpanel" aria-labelledby="tab-compare" hidden>
       <div class="view-stack">
-        <section class="vault-banner" aria-label="Comparison overview">
-          <p>
-            <strong>Current App vs. River Stone Vision.</strong> Every current-page screenshot below is captured from the sanitized zero-personal-data demo sandbox so we can compare real daily features side-by-side against the new visual direction and decide what truly belongs on each page.
-          </p>
+        <section class="today-lab" aria-labelledby="today-lab-heading">
+          <div class="lab-bar">
+            <div>
+              <p class="eyebrow" style="margin-bottom:0.15rem;">Decision 1 of 3 · Today Layout</p>
+              <h2 id="today-lab-heading">Interactive Today Architecture A / B / C</h2>
+            </div>
+            <div class="lab-switcher" role="group" aria-label="Today architecture options">
+              <button class="pill-btn" type="button" data-today-opt="a" aria-pressed="true">A · Cairn Stack (Rec)</button>
+              <button class="pill-btn" type="button" data-today-opt="b" aria-pressed="false">B · Pebble Tiles</button>
+              <button class="pill-btn" type="button" data-today-opt="c" aria-pressed="false">C · Now / Next Hero</button>
+            </div>
+          </div>
+
+          <p id="today-lab-caption" class="lab-caption"></p>
+
+          <div class="lab-stage">
+            <div class="compare-side">
+              <div class="compare-label"><span>Current Live Today (Sandbox)</span><span>Before</span></div>
+              <button type="button" class="pin-trigger compare-img-wrap" id="lab-before-zoom">
+                <img class="compare-img" src="vault/media/current/current-today.png" alt="Current live Today screen in sandbox demo">
+              </button>
+            </div>
+
+            <div class="compare-side">
+              <div class="compare-label compare-label--vision"><span id="lab-opt-label">Option A · Cairn Stack &amp; Clean Rows</span><span>Interactive · Tap Stones</span></div>
+              <div class="compare-img-wrap" style="padding:1rem;">
+                <div id="lab-phone" class="lab-phone"></div>
+              </div>
+            </div>
+          </div>
         </section>
 
         <section aria-labelledby="compare-heading">
@@ -1432,6 +1709,223 @@
     renderToday();
     renderTray();
     renderAll();
+
+    /* ============================================================
+       INTERACTIVE TODAY LAYOUT LAB (OPTION A / B / C)
+       ============================================================ */
+    let todayLabOpt = 'a';
+    let labPileOpen = false;
+    const labItems = [
+      { id: 'deep', name: 'Deep Work', sub: '2 focus blocks · tap title for timer', kind: 'pillar', steps: 2, doneSteps: 1, stones: [14, 27] },
+      { id: 'gym', name: 'Gym', sub: 'Strength session · tap title to open', kind: 'pillar', steps: 1, doneSteps: 0, stones: [39] },
+      { id: 'lyrics', name: 'Lyrics', sub: 'Quick habit', kind: 'quick', steps: 1, doneSteps: 0, stones: [52] },
+      { id: 'journal', name: 'Journal', sub: 'Quick habit', kind: 'quick', steps: 1, doneSteps: 0, stones: [68] }
+    ];
+    const labDoneSeeds = [5, 19, 33, 47];
+
+    const LAB_META = {
+      a: {
+        label: 'Option A · Cairn Stack & Clean Rows',
+        caption: 'Eliminates all 4 info buttons & nested Quick-Habit boxes. Tap title to open/inspect; tap right-thumb stone sockets (2 stones for Deep Work) to place real Nano Banana stones into today’s growing stone pile.'
+      },
+      b: {
+        label: 'Option B · Riverbed Pebble Tiles',
+        caption: 'Separates 10-second Quick Habits (2-up tactile stone tiles you tap anywhere) from full-width Core Pillars (Deep Work, Gym) so big work and quick checks feel physically distinct.'
+      },
+      c: {
+        label: 'Option C · Single-Horizon Now / Next',
+        caption: 'Elevates your single primary active focus into one sunlit terracotta card at top; everything else sits as ultra-compact stone chips below so working memory stays calm.'
+      }
+    };
+
+    function renderTodayLab() {
+      const meta = LAB_META[todayLabOpt];
+      document.getElementById('lab-opt-label').textContent = meta.label;
+      document.getElementById('today-lab-caption').textContent = meta.caption;
+
+      const activeItems = labItems.filter((it) => it.doneSteps < it.steps);
+      const completedItems = labItems.filter((it) => it.doneSteps >= it.steps);
+      const totalPlacedStones = [
+        ...labDoneSeeds,
+        ...labItems.flatMap((it) => it.stones.slice(0, it.doneSteps))
+      ];
+
+      const phone = document.getElementById('lab-phone');
+      phone.innerHTML = '';
+
+      const head = document.createElement('div');
+      head.className = 'lab-phone-head';
+      head.innerHTML = `<span>The Stack</span><span class="lab-phone-date">T 12/29</span>`;
+
+      const nav = document.createElement('div');
+      nav.className = 'lab-subnav';
+      nav.innerHTML = `<span class="is-on">Today</span><span>Habits</span><span>Tasks</span>`;
+
+      const evt = document.createElement('div');
+      evt.className = 'lab-event';
+      evt.innerHTML = `<span><span class="lab-event-time">2p</span>Product Polish &amp; Coworking</span><span class="lab-event-more">+1 later</span>`;
+
+      phone.append(head, nav, evt);
+
+      function makeSockets(it) {
+        const wrap = document.createElement('div');
+        wrap.className = 'lab-sockets';
+        for (let s = 0; s < it.steps; s++) {
+          const filled = s < it.doneSteps;
+          const b = document.createElement('button');
+          b.type = 'button';
+          b.className = 'lab-socket-btn';
+          b.setAttribute('aria-label', `${it.name} step ${s + 1}`);
+          b.innerHTML = filled
+            ? createRealStoneHTML(it.stones[s])
+            : createHollowSVG(8000 + it.stones[s] * 13);
+          b.addEventListener('click', (e) => {
+            e.stopPropagation();
+            if (filled) {
+              it.doneSteps = s;
+            } else {
+              it.doneSteps = s + 1;
+              it.stones[s] = (nextStoneCursor = (nextStoneCursor + 17) % TOTAL_STONES);
+            }
+            renderTodayLab();
+          });
+          wrap.appendChild(b);
+        }
+        return wrap;
+      }
+
+      if (todayLabOpt === 'a') {
+        activeItems.forEach((it) => {
+          const row = document.createElement('div');
+          row.className = 'lab-row';
+          row.innerHTML = `<div class="lab-row-info"><span class="lab-row-title">${it.name}</span><span class="lab-row-sub">${it.sub}</span></div>`;
+          row.appendChild(makeSockets(it));
+          phone.appendChild(row);
+        });
+      } else if (todayLabOpt === 'b') {
+        const pillars = activeItems.filter((it) => it.kind === 'pillar');
+        const quicks = activeItems.filter((it) => it.kind === 'quick');
+        if (pillars.length) {
+          const lbl = document.createElement('p');
+          lbl.className = 'lab-section-lbl';
+          lbl.textContent = 'Core Focus';
+          phone.appendChild(lbl);
+          pillars.forEach((it) => {
+            const row = document.createElement('div');
+            row.className = 'lab-row';
+            row.innerHTML = `<div class="lab-row-info"><span class="lab-row-title">${it.name}</span><span class="lab-row-sub">${it.sub}</span></div>`;
+            row.appendChild(makeSockets(it));
+            phone.appendChild(row);
+          });
+        }
+        if (quicks.length) {
+          const lbl = document.createElement('p');
+          lbl.className = 'lab-section-lbl';
+          lbl.textContent = 'Quick Stones';
+          phone.appendChild(lbl);
+          const grid = document.createElement('div');
+          grid.className = 'lab-tiles-grid';
+          quicks.forEach((it) => {
+            const tile = document.createElement('button');
+            tile.type = 'button';
+            tile.className = 'lab-tile';
+            tile.setAttribute('aria-pressed', 'false');
+            tile.innerHTML = `<span class="lab-row-title">${it.name}</span><span class="lab-socket-btn" style="pointer-events:none;">${createHollowSVG(8500 + it.stones[0])}</span>`;
+            tile.addEventListener('click', () => {
+              it.doneSteps = 1;
+              it.stones[0] = (nextStoneCursor = (nextStoneCursor + 19) % TOTAL_STONES);
+              renderTodayLab();
+            });
+            grid.appendChild(tile);
+          });
+          phone.appendChild(grid);
+        }
+      } else {
+        const primary = activeItems[0];
+        const rest = activeItems.slice(1);
+        if (primary) {
+          const hero = document.createElement('div');
+          hero.className = 'lab-focus-hero';
+          hero.innerHTML = `
+            <div class="lab-focus-top"><span class="lab-focus-tag">Right Now</span><span class="lab-phone-date">${primary.steps > 1 ? `${primary.doneSteps}/${primary.steps} blocks` : 'Next up'}</span></div>
+            <p class="lab-focus-title">${primary.name}</p>
+            <span class="lab-row-sub">${primary.sub}</span>
+          `;
+          hero.appendChild(makeSockets(primary));
+          phone.appendChild(hero);
+        }
+        if (rest.length) {
+          const lbl = document.createElement('p');
+          lbl.className = 'lab-section-lbl';
+          lbl.textContent = 'Rest of Today';
+          phone.appendChild(lbl);
+          const chips = document.createElement('div');
+          chips.className = 'lab-chip-wrap';
+          rest.forEach((it) => {
+            const chip = document.createElement('button');
+            chip.type = 'button';
+            chip.className = 'lab-mini-chip';
+            chip.innerHTML = `<span class="lab-mini-stone">${createHollowSVG(9100 + it.stones[0])}</span><span>${it.name}</span>`;
+            chip.addEventListener('click', () => {
+              it.doneSteps = it.steps;
+              it.stones[0] = (nextStoneCursor = (nextStoneCursor + 23) % TOTAL_STONES);
+              renderTodayLab();
+            });
+            chips.appendChild(chip);
+          });
+          phone.appendChild(chips);
+        }
+      }
+
+      // Living Day Stone Pile (replaces dry "4 completed" text)
+      const pileBtn = document.createElement('button');
+      pileBtn.type = 'button';
+      pileBtn.className = 'lab-pile-btn';
+      const previewStones = totalPlacedStones.slice(-6).map((idx) =>
+        `<span class="lab-pile-pebble">${createRealStoneHTML(idx)}</span>`
+      ).join('');
+      pileBtn.innerHTML = `<span class="lab-pile-stones">${previewStones}</span><span>${totalPlacedStones.length} stones placed${completedItems.length ? ' · tap to undo' : ''}</span>`;
+      pileBtn.addEventListener('click', () => {
+        labPileOpen = !labPileOpen;
+        renderTodayLab();
+      });
+      phone.appendChild(pileBtn);
+
+      if (labPileOpen && completedItems.length) {
+        completedItems.forEach((it) => {
+          const row = document.createElement('div');
+          row.className = 'lab-row';
+          row.style.opacity = '0.72';
+          row.innerHTML = `<div class="lab-row-info"><span class="lab-row-title">${it.name}</span><span class="lab-row-sub">Placed · tap stone to undo</span></div>`;
+          row.appendChild(makeSockets(it));
+          phone.appendChild(row);
+        });
+      }
+
+      const fab = document.createElement('div');
+      fab.className = 'lab-cairn-fab';
+      fab.innerHTML = `<span class="lab-cairn-dot">${createRealStoneHTML(11)}</span><span>Ask Cairn</span>`;
+      phone.appendChild(fab);
+    }
+
+    document.querySelectorAll('[data-today-opt]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        todayLabOpt = btn.dataset.todayOpt;
+        document.querySelectorAll('[data-today-opt]').forEach((b) =>
+          b.setAttribute('aria-pressed', String(b === btn))
+        );
+        renderTodayLab();
+      });
+    });
+
+    document.getElementById('lab-before-zoom').addEventListener('click', () => openLightboxRaw({
+      src: 'vault/media/current/current-today.png',
+      alt: 'Current live Today screen in sandbox demo',
+      title: 'Current Live Today (Sanitized Demo)',
+      caption: 'Current layout showing top nav, 2p event banner, Quick Habits sub-box, Deep Work 2-step toggle, Gym, and 4 completed.'
+    }));
+
+    renderTodayLab();
   </script>
 </body>
 </html>
