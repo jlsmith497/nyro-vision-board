@@ -7,7 +7,14 @@
     "eyebrow": "App Vision Board · v0.7",
     "title": "Nyro",
     "statement": "An app that feels like picking up sun-warmed river stones along an Arizona canyon floor — grounded, tactile, effortless to scan, where every completed item earns one of 108 real-texture unique stones.",
-    "anchorWords": ["Grounded", "River-Worn", "108 Real Stones", "Flowing", "Warm-Dark", "Tactile"],
+    "anchorWords": [
+      "Grounded",
+      "River-Worn",
+      "108 Real Stones",
+      "Flowing",
+      "Warm-Dark",
+      "Tactile"
+    ],
     "thisList": [
       "Arizona red-rock warmth: terracotta, deep sienna, sun ochre, and warm tan sandstone",
       "108 real photographic-texture river stone sprites (Nano Banana) — zero cheap vector look, zero clones",
@@ -80,12 +87,36 @@
     }
   ],
   "palette": [
-    { "name": "Obsidian", "hex": "#141210", "role": "Primary dark canvas" },
-    { "name": "Basalt", "hex": "#211C19", "role": "Elevated surface" },
-    { "name": "Deep Sienna", "hex": "#7A2E1D", "role": "Depth shadow" },
-    { "name": "Terracotta", "hex": "#C85A32", "role": "Primary brand accent" },
-    { "name": "Sun Ochre", "hex": "#E39453", "role": "Warm highlight" },
-    { "name": "Sandstone", "hex": "#E2C8A9", "role": "Warm sand text & light surface" }
+    {
+      "name": "Obsidian",
+      "hex": "#141210",
+      "role": "Primary dark canvas"
+    },
+    {
+      "name": "Basalt",
+      "hex": "#211C19",
+      "role": "Elevated surface"
+    },
+    {
+      "name": "Deep Sienna",
+      "hex": "#7A2E1D",
+      "role": "Depth shadow"
+    },
+    {
+      "name": "Terracotta",
+      "hex": "#C85A32",
+      "role": "Primary brand accent"
+    },
+    {
+      "name": "Sun Ochre",
+      "hex": "#E39453",
+      "role": "Warm highlight"
+    },
+    {
+      "name": "Sandstone",
+      "hex": "#E2C8A9",
+      "role": "Warm sand text & light surface"
+    }
   ],
   "items": [
     {
@@ -456,6 +487,36 @@
       "sourceUrl": "https://commons.wikimedia.org/wiki/File:06082013_-_Antelope_Canyon_(9638159123).jpg",
       "sourceLabel": "Wikimedia Commons (CC BY-SA 2.0)",
       "addedBy": "Curated Search",
+      "addedDate": "2026-12-29"
+    },
+    {
+      "id": "website-obsidian-mineral-hero",
+      "type": "image",
+      "status": "vault",
+      "layout": "hero",
+      "title": "Future Website — Obsidian Mineral Dark Hero",
+      "tag": "Future Website Idea",
+      "why": "Justin's favorite website direction for the future: warm-dark obsidian canvas with canyon contours, 73% Weekly Balance cairn showcase, and especially the soft lit borders where warm color glows along the middle of the edges while fading gently toward the corners so they feel less boxed-in.",
+      "src": "vault/media/website-obsidian-mineral-hero.jpg",
+      "alt": "Widescreen dark-mode Nyro website hero mockup showing Build a rhythm you can feel, terracotta CTA, 73% Weekly Balance stacked river-stone cairn card with softly glowing mid-edge borders and muted corners",
+      "width": 1344,
+      "height": 756,
+      "addedBy": "Justin",
+      "addedDate": "2026-12-29"
+    },
+    {
+      "id": "cairn-sculptural-rimlight",
+      "type": "image",
+      "status": "vault",
+      "layout": "portrait",
+      "title": "Stacked Cairn — Warm Canyon Rim-Light",
+      "tag": "Cairn Image Ref",
+      "why": "Cleanly cropped 6-stone balanced river-rock cairn saved strictly for the cairn photography, stone variety, and warm sienna/ochre rim-lighting (layout from that test discarded).",
+      "src": "vault/media/cairn-sculptural-rimlight.jpg",
+      "alt": "Close-up of six balanced smooth water-worn river stones in terracotta, ochre, rose quartzite, sienna, and basalt lit by warm canyon rim-light against dark mineral obsidian",
+      "width": 664,
+      "height": 660,
+      "addedBy": "Justin",
       "addedDate": "2026-12-29"
     },
     {
