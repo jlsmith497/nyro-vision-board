@@ -876,6 +876,61 @@
     .lightbox-caption { margin: 0; padding: 0.8rem 1rem 0.95rem; font-size: 0.85rem; color: var(--text-muted); border-top: 1px solid var(--border); }
     .empty-state { background: var(--surface); border: 1px dashed var(--border); border-radius: 18px; padding: 2rem 1.25rem; text-align: center; color: var(--text-muted); font-size: 0.9rem; }
 
+    /* Live Partner Editing Controls & Modals */
+    .topbar-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; }
+    .partner-btn {
+      appearance: none; font: inherit; font-size: 0.8rem; font-weight: 600;
+      color: var(--text); background: var(--surface); border: 1px solid var(--border);
+      border-radius: 999px; padding: 0.48rem 0.92rem; cursor: pointer;
+      display: inline-flex; align-items: center; gap: 0.45rem;
+      transition: border-color 140ms ease, background 140ms ease;
+    }
+    .partner-btn:hover { border-color: var(--accent-soft); background: var(--surface-hover); }
+    .partner-btn--active { border-color: var(--pill-border); background: var(--pill-bg); color: var(--accent-soft); }
+    .partner-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--text-muted); flex-shrink: 0; }
+    .partner-btn--active .partner-dot { background: var(--accent-soft); box-shadow: 0 0 8px rgba(227, 148, 83, 0.7); }
+    .pin-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 0.4rem; }
+    .pin-comments { margin-top: 0.4rem; padding-top: 0.55rem; border-top: 1px solid var(--border); display: flex; flex-direction: column; gap: 0.42rem; }
+    .comment-item { font-size: 0.8rem; line-height: 1.4; color: var(--text-muted); background: rgba(255, 255, 255, 0.025); border-radius: 10px; padding: 0.42rem 0.62rem; }
+    .comment-author { font-weight: 650; color: var(--sandstone); margin-right: 0.35rem; }
+    .comment-form { display: flex; gap: 0.4rem; margin-top: 0.15rem; }
+    .comment-input {
+      flex: 1; min-width: 0; font: inherit; font-size: 0.8rem; color: var(--text);
+      background: var(--bg); border: 1px solid var(--border); border-radius: 999px;
+      padding: 0.38rem 0.78rem;
+    }
+    .comment-input:focus { outline: none; border-color: var(--accent-soft); }
+    dialog.modal {
+      margin: auto; padding: 0; border: 1px solid var(--border); border-radius: 18px;
+      background: var(--surface); color: var(--text); width: min(92dvw, 460px);
+      box-shadow: 0 24px 64px rgba(0, 0, 0, 0.6);
+    }
+    dialog.modal::backdrop { background: rgba(10, 8, 7, 0.76); backdrop-filter: blur(6px); }
+    .modal-body { padding: 1.05rem 1.15rem 1.2rem; display: flex; flex-direction: column; gap: 0.85rem; }
+    .field { display: flex; flex-direction: column; gap: 0.32rem; }
+    .field label { font-size: 0.76rem; font-weight: 650; letter-spacing: 0.04em; text-transform: uppercase; color: var(--text-muted); }
+    .field input[type="text"],
+    .field input[type="password"],
+    .field input[type="file"],
+    .field textarea {
+      width: 100%; font: inherit; font-size: 0.88rem; color: var(--text);
+      background: var(--bg); border: 1px solid var(--border); border-radius: 12px;
+      padding: 0.58rem 0.78rem;
+    }
+    .field textarea { min-height: 82px; resize: vertical; }
+    .field input:focus, .field textarea:focus { outline: none; border-color: var(--accent-soft); }
+    .seg-row { display: flex; gap: 0.45rem; flex-wrap: wrap; }
+    .modal-error { margin: 0; font-size: 0.82rem; color: #f28b6b; min-height: 1.1em; }
+    .modal-actions { display: flex; align-items: center; justify-content: flex-end; gap: 0.5rem; margin-top: 0.2rem; }
+    .live-toast {
+      position: fixed; bottom: 1.25rem; left: 50%; transform: translateX(-50%);
+      z-index: 60; background: var(--surface); color: var(--text);
+      border: 1px solid var(--pill-border); border-radius: 999px;
+      padding: 0.55rem 1.05rem; font-size: 0.82rem; font-weight: 600;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.5);
+    }
+    .live-toast[hidden] { display: none; }
+
     @media (min-width: 640px) {
       .board { padding: 2.35rem 1.75rem 6rem; gap: 2.65rem; }
       .topbar-row { flex-direction: row; align-items: flex-end; justify-content: space-between; }
@@ -910,17 +965,24 @@
           <h1 id="board-title"></h1>
         </div>
 
-        <nav class="tabs" role="tablist" aria-label="Board views">
-          <button class="tab-btn" id="tab-vision" role="tab" type="button" aria-selected="true" aria-controls="panel-vision">
-            Vision Board
+        <div class="topbar-actions">
+          <nav class="tabs" role="tablist" aria-label="Board views">
+            <button class="tab-btn" id="tab-vision" role="tab" type="button" aria-selected="true" aria-controls="panel-vision">
+              Vision Board
+            </button>
+            <button class="tab-btn" id="tab-compare" role="tab" type="button" aria-selected="false" aria-controls="panel-compare">
+              Current vs. Vision (4)
+            </button>
+            <button class="tab-btn" id="tab-vault" role="tab" type="button" aria-selected="false" aria-controls="panel-vault">
+              Vault Archive
+            </button>
+          </nav>
+          <button class="partner-btn" id="partner-edit-btn" type="button">
+            <span class="partner-dot" aria-hidden="true"></span>
+            <span id="partner-edit-label">Partner Edit</span>
           </button>
-          <button class="tab-btn" id="tab-compare" role="tab" type="button" aria-selected="false" aria-controls="panel-compare">
-            Current vs. Vision (4)
-          </button>
-          <button class="tab-btn" id="tab-vault" role="tab" type="button" aria-selected="false" aria-controls="panel-vault">
-            Vault Archive
-          </button>
-        </nav>
+          <button class="ext-btn" id="partner-upload-btn" type="button" hidden>+ Upload</button>
+        </div>
       </div>
     </header>
 
@@ -1096,7 +1158,7 @@
       <div class="view-stack">
         <section class="vault-banner" aria-label="Vault overview">
           <p>
-            <strong>Never-Delete Archive &amp; Photo Picker.</strong> Every UI concept, master Nano Banana stone sheet, real photograph, and baseline stays saved here permanently. Tap <strong>Pin to Vision</strong> or <strong>Park in Vault</strong> and hit <strong>Copy Notes</strong> to share picks.
+            <strong>Never-Delete Archive &amp; Photo Picker.</strong> Every UI concept, master Nano Banana stone sheet, real photograph, and baseline stays saved here permanently. Unlock <strong>Partner Edit</strong> in the top bar to pin, park, comment, edit notes, or upload photos live for everyone.
           </p>
           <div class="vault-actions">
             <div class="filter-row" role="group" aria-label="Filter vault items">
@@ -1106,7 +1168,10 @@
               <button class="pill-btn" type="button" data-filter="vision" aria-pressed="false">On Vision</button>
               <button class="pill-btn" type="button" data-filter="vault" aria-pressed="false">Parked / Baselines</button>
             </div>
-            <a id="drive-vault-link-secondary" class="ext-btn" href="#" target="_blank" rel="noopener noreferrer">Drop New Inputs in Drive ↗</a>
+            <div class="collab-buttons">
+              <button id="vault-upload-btn" class="ext-btn" type="button">+ Upload Photo</button>
+              <a id="drive-vault-link-secondary" class="pill-btn" href="#" target="_blank" rel="noopener noreferrer" style="text-decoration:none;display:inline-flex;align-items:center;">Drive Vault ↗</a>
+            </div>
           </div>
         </section>
 
@@ -1121,13 +1186,89 @@
     </div>
   </main>
 
-  <div id="draft-bar" class="draft-bar" hidden>
-    <span id="draft-summary" class="draft-summary"></span>
-    <div class="draft-controls">
-      <button id="copy-draft-btn" class="ext-btn" type="button">Copy Notes</button>
-      <button id="reset-draft-btn" class="pill-btn" type="button">Reset</button>
+  <div id="live-toast" class="live-toast" role="status" aria-live="polite" hidden></div>
+
+  <dialog id="partner-auth-dialog" class="modal" closedby="any" aria-labelledby="auth-dialog-title">
+    <div class="lightbox-bar">
+      <h3 id="auth-dialog-title" class="lightbox-title">Partner Edit Access</h3>
+      <button class="close-btn" type="button" data-close-modal="partner-auth-dialog">Close</button>
     </div>
-  </div>
+    <form id="partner-auth-form" class="modal-body">
+      <div class="field">
+        <label for="partner-name-input">Your Name</label>
+        <input id="partner-name-input" type="text" maxlength="40" placeholder="e.g. Justin, Alex" required>
+      </div>
+      <div class="field">
+        <label for="partner-passcode-input">Partner Passcode</label>
+        <input id="partner-passcode-input" type="password" maxlength="80" placeholder="Shared team passcode" required>
+      </div>
+      <p id="partner-auth-error" class="modal-error"></p>
+      <div class="modal-actions">
+        <button id="partner-logout-btn" class="pill-btn" type="button" hidden>Lock Editing</button>
+        <button id="partner-auth-submit" class="ext-btn" type="submit">Unlock Live Edit</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog id="partner-upload-dialog" class="modal" closedby="any" aria-labelledby="upload-dialog-title">
+    <div class="lightbox-bar">
+      <h3 id="upload-dialog-title" class="lightbox-title">Upload Image to Nyro</h3>
+      <button class="close-btn" type="button" data-close-modal="partner-upload-dialog">Close</button>
+    </div>
+    <form id="partner-upload-form" class="modal-body">
+      <div class="field">
+        <label for="upload-file-input">Image File (JPG, PNG, WebP · max 8 MB)</label>
+        <input id="upload-file-input" type="file" accept="image/jpeg,image/png,image/webp,image/gif" required>
+      </div>
+      <div class="field">
+        <label for="upload-title-input">Title</label>
+        <input id="upload-title-input" type="text" maxlength="140" placeholder="e.g. Warm Sandstone Landing Concept" required>
+      </div>
+      <div class="field">
+        <label for="upload-why-input">Why It Matters / Note</label>
+        <textarea id="upload-why-input" maxlength="600" placeholder="What should partners look at in this image?"></textarea>
+      </div>
+      <div class="field">
+        <label>Save To</label>
+        <div class="seg-row" role="group" aria-label="Save destination">
+          <button type="button" class="pill-btn" data-up-status="vision" aria-pressed="true">Vision Board</button>
+          <button type="button" class="pill-btn" data-up-status="vault" aria-pressed="false">Vault Archive</button>
+        </div>
+      </div>
+      <div class="field">
+        <label>Section</label>
+        <div class="seg-row" role="group" aria-label="Image section">
+          <button type="button" class="pill-btn" data-up-group="ui-concept" aria-pressed="true">UI Concept</button>
+          <button type="button" class="pill-btn" data-up-group="nature" aria-pressed="false">Nature &amp; Mood</button>
+        </div>
+      </div>
+      <p id="partner-upload-error" class="modal-error"></p>
+      <div class="modal-actions">
+        <button id="partner-upload-submit" class="ext-btn" type="submit">Upload Live</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog id="partner-note-dialog" class="modal" closedby="any" aria-labelledby="note-dialog-title">
+    <div class="lightbox-bar">
+      <h3 id="note-dialog-title" class="lightbox-title">Edit Card Note</h3>
+      <button class="close-btn" type="button" data-close-modal="partner-note-dialog">Close</button>
+    </div>
+    <form id="partner-note-form" class="modal-body">
+      <div class="field">
+        <label for="note-title-input">Title</label>
+        <input id="note-title-input" type="text" maxlength="140" required>
+      </div>
+      <div class="field">
+        <label for="note-why-input">Note / Direction</label>
+        <textarea id="note-why-input" maxlength="600"></textarea>
+      </div>
+      <p id="partner-note-error" class="modal-error"></p>
+      <div class="modal-actions">
+        <button id="partner-note-submit" class="ext-btn" type="submit">Save Live</button>
+      </div>
+    </form>
+  </dialog>
 
   <dialog id="lightbox" class="lightbox" closedby="any" aria-labelledby="lightbox-title">
     <div class="lightbox-inner">
@@ -1142,10 +1283,18 @@
 
   <script src="board-data.js"></script>
   <script>
+    const NYRO_API_URL = 'https://nyro-vision-board-1034612165170.us-central1.run.app';
     const DATA = window.NYRO_BOARD;
-    const draftStatus = new Map();
+    let liveState = { version: 0, updatedAt: null, statusOverrides: {}, notesOverrides: {}, comments: {}, uploadedItems: [] };
+    let partnerName = localStorage.getItem('nyro_partner_name') || '';
+    let partnerPasscode = localStorage.getItem('nyro_partner_passcode') || '';
+    let partnerUnlocked = Boolean(partnerPasscode);
     let activeFilter = 'all';
     let atlasCount = 108;
+    let uploadStatus = 'vision';
+    let uploadGroup = 'ui-concept';
+    let editingItemId = null;
+    let toastTimer = null;
 
     const tabVision = document.getElementById('tab-vision');
     const tabCompare = document.getElementById('tab-compare');
@@ -1160,10 +1309,34 @@
     const compareStack = document.getElementById('compare-stack');
     const paletteGrid = document.getElementById('palette-grid');
 
-    const draftBar = document.getElementById('draft-bar');
-    const draftSummary = document.getElementById('draft-summary');
-    const copyDraftBtn = document.getElementById('copy-draft-btn');
-    const resetDraftBtn = document.getElementById('reset-draft-btn');
+    const partnerEditBtn = document.getElementById('partner-edit-btn');
+    const partnerEditLabel = document.getElementById('partner-edit-label');
+    const partnerUploadBtn = document.getElementById('partner-upload-btn');
+    const vaultUploadBtn = document.getElementById('vault-upload-btn');
+    const liveToast = document.getElementById('live-toast');
+
+    const authDialog = document.getElementById('partner-auth-dialog');
+    const authForm = document.getElementById('partner-auth-form');
+    const authNameInput = document.getElementById('partner-name-input');
+    const authPasscodeInput = document.getElementById('partner-passcode-input');
+    const authError = document.getElementById('partner-auth-error');
+    const authLogoutBtn = document.getElementById('partner-logout-btn');
+    const authSubmitBtn = document.getElementById('partner-auth-submit');
+
+    const uploadDialog = document.getElementById('partner-upload-dialog');
+    const uploadForm = document.getElementById('partner-upload-form');
+    const uploadFileInput = document.getElementById('upload-file-input');
+    const uploadTitleInput = document.getElementById('upload-title-input');
+    const uploadWhyInput = document.getElementById('upload-why-input');
+    const uploadError = document.getElementById('partner-upload-error');
+    const uploadSubmitBtn = document.getElementById('partner-upload-submit');
+
+    const noteDialog = document.getElementById('partner-note-dialog');
+    const noteForm = document.getElementById('partner-note-form');
+    const noteTitleInput = document.getElementById('note-title-input');
+    const noteWhyInput = document.getElementById('note-why-input');
+    const noteError = document.getElementById('partner-note-error');
+    const noteSubmitBtn = document.getElementById('partner-note-submit');
 
     const dialog = document.getElementById('lightbox');
     const lbImg = document.getElementById('lightbox-img');
@@ -1427,10 +1600,147 @@
     }
 
     /* ============================================================
-       VISION BOARD & VAULT ARCHIVE
+       VISION BOARD, VAULT ARCHIVE & LIVE PARTNER SYNC
        ============================================================ */
+    function showToast(msg) {
+      liveToast.textContent = msg;
+      liveToast.hidden = false;
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => { liveToast.hidden = true; }, 2200);
+    }
+
+    function resolveSrc(src) {
+      if (!src) return '';
+      if (src.startsWith('/api/')) return `${NYRO_API_URL}${src}`;
+      return src;
+    }
+
+    function getAllItems() {
+      const uploaded = Array.isArray(liveState.uploadedItems) ? liveState.uploadedItems : [];
+      const merged = [...uploaded, ...DATA.items];
+      return merged.map((raw) => {
+        const noteOv = (liveState.notesOverrides && liveState.notesOverrides[raw.id]) || null;
+        return {
+          ...raw,
+          src: resolveSrc(raw.src),
+          title: (noteOv && noteOv.title) ? noteOv.title : raw.title,
+          why: (noteOv && typeof noteOv.why === 'string') ? noteOv.why : raw.why,
+        };
+      });
+    }
+
     function getStatus(item) {
-      return draftStatus.has(item.id) ? draftStatus.get(item.id) : item.status;
+      if (liveState.statusOverrides && liveState.statusOverrides[item.id]) {
+        return liveState.statusOverrides[item.id];
+      }
+      return item.status;
+    }
+
+    function updatePartnerChrome() {
+      partnerEditBtn.classList.toggle('partner-btn--active', partnerUnlocked);
+      partnerEditLabel.textContent = partnerUnlocked
+        ? `Editing · ${partnerName || 'Partner'}`
+        : 'Partner Edit';
+      partnerUploadBtn.hidden = !partnerUnlocked;
+      authLogoutBtn.hidden = !partnerUnlocked;
+    }
+
+    function openAuthModal(message = '') {
+      authNameInput.value = partnerName || '';
+      authPasscodeInput.value = partnerPasscode || '';
+      authError.textContent = message;
+      authLogoutBtn.hidden = !partnerUnlocked;
+      authDialog.showModal();
+    }
+
+    async function apiRequest(path, { method = 'GET', body = null, isForm = false } = {}) {
+      const headers = {};
+      if (method !== 'GET') headers['X-Nyro-Passcode'] = partnerPasscode;
+      if (body && !isForm) headers['Content-Type'] = 'application/json';
+      const res = await fetch(`${NYRO_API_URL}${path}`, {
+        method,
+        headers,
+        body: body ? (isForm ? body : JSON.stringify(body)) : undefined,
+      });
+      if (res.status === 401) {
+        partnerUnlocked = false;
+        partnerPasscode = '';
+        localStorage.removeItem('nyro_partner_passcode');
+        updatePartnerChrome();
+        renderAll();
+        openAuthModal('Passcode required to save changes.');
+        throw new Error('Passcode rejected');
+      }
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok) throw new Error(data.detail || `Request failed (${res.status})`);
+      return data;
+    }
+
+    async function loadLiveState() {
+      try {
+        const next = await apiRequest('/api/state');
+        if (next && typeof next === 'object') {
+          liveState = next;
+          renderAll();
+        }
+      } catch (err) {
+        console.warn('Live state fetch unavailable; showing local snapshot.', err);
+      }
+    }
+
+    async function handleToggleStatus(item, nextStatus, btn) {
+      if (!partnerUnlocked) {
+        openAuthModal('Enter the partner passcode to pin or park items live.');
+        return;
+      }
+      btn.disabled = true;
+      try {
+        liveState = await apiRequest('/api/status', {
+          method: 'POST',
+          body: { itemId: item.id, status: nextStatus, author: partnerName || 'Partner' },
+        });
+        renderAll();
+        showToast(nextStatus === 'vision' ? 'Pinned to Vision live' : 'Parked in Vault live');
+      } catch (err) {
+        if (err.message !== 'Passcode rejected') showToast(err.message);
+      } finally {
+        btn.disabled = false;
+      }
+    }
+
+    function openNoteModal(item) {
+      if (!partnerUnlocked) {
+        openAuthModal('Enter the partner passcode to edit card notes.');
+        return;
+      }
+      editingItemId = item.id;
+      noteTitleInput.value = item.title || '';
+      noteWhyInput.value = item.why || '';
+      noteError.textContent = '';
+      noteDialog.showModal();
+    }
+
+    async function handleAddComment(itemId, text, inputEl, submitBtn) {
+      if (!partnerUnlocked) {
+        openAuthModal('Enter the partner passcode to post a comment.');
+        return;
+      }
+      const trimmed = text.trim();
+      if (!trimmed) return;
+      submitBtn.disabled = true;
+      try {
+        liveState = await apiRequest('/api/comment', {
+          method: 'POST',
+          body: { itemId, text: trimmed, author: partnerName || 'Partner' },
+        });
+        inputEl.value = '';
+        renderAll();
+        showToast('Comment posted live');
+      } catch (err) {
+        if (err.message !== 'Passcode rejected') showToast(err.message);
+      } finally {
+        submitBtn.disabled = false;
+      }
     }
 
     function createCard(item, { showControls = false, isFirstVision = false } = {}) {
@@ -1489,7 +1799,7 @@
       } else {
         const tag = document.createElement('span');
         tag.className = 'pin-tag';
-        tag.textContent = item.tag;
+        tag.textContent = item.tag || 'Partner Input';
         meta.appendChild(tag);
       }
 
@@ -1499,6 +1809,44 @@
       note.className = 'pin-note';
       note.textContent = item.why;
       body.appendChild(note);
+
+      const itemComments = (liveState.comments && Array.isArray(liveState.comments[item.id]))
+        ? liveState.comments[item.id]
+        : [];
+      if (itemComments.length > 0 || partnerUnlocked) {
+        const commentsWrap = document.createElement('div');
+        commentsWrap.className = 'pin-comments';
+        itemComments.forEach((c) => {
+          const row = document.createElement('div');
+          row.className = 'comment-item';
+          const who = document.createElement('span');
+          who.className = 'comment-author';
+          who.textContent = c.author || 'Partner';
+          row.appendChild(who);
+          row.appendChild(document.createTextNode(c.text || ''));
+          commentsWrap.appendChild(row);
+        });
+        if (partnerUnlocked) {
+          const form = document.createElement('form');
+          form.className = 'comment-form';
+          const inp = document.createElement('input');
+          inp.type = 'text';
+          inp.className = 'comment-input';
+          inp.maxLength = 600;
+          inp.placeholder = 'Add a partner note…';
+          const postBtn = document.createElement('button');
+          postBtn.type = 'submit';
+          postBtn.className = 'pill-btn';
+          postBtn.textContent = 'Post';
+          form.addEventListener('submit', (e) => {
+            e.preventDefault();
+            handleAddComment(item.id, inp.value, inp, postBtn);
+          });
+          form.append(inp, postBtn);
+          commentsWrap.appendChild(form);
+        }
+        body.appendChild(commentsWrap);
+      }
 
       const footer = document.createElement('div');
       footer.className = 'pin-footer';
@@ -1511,25 +1859,34 @@
         link.rel = 'noopener noreferrer';
         link.textContent = `${item.sourceLabel || 'Open reference'} ↗`;
         footer.appendChild(link);
-      } else if (showControls) {
+      } else if (showControls || item.isUploaded) {
         const credit = document.createElement('span');
         credit.className = 'pin-credit';
-        credit.textContent = `Saved by ${item.addedBy} · ${item.addedDate}`;
+        credit.textContent = `Saved by ${item.addedBy || 'Partner'} · ${item.addedDate || ''}`.trim();
         footer.appendChild(credit);
       }
 
-      if (showControls) {
+      if (showControls || partnerUnlocked) {
+        const actions = document.createElement('div');
+        actions.className = 'pin-actions';
+        if (partnerUnlocked) {
+          const editBtn = document.createElement('button');
+          editBtn.type = 'button';
+          editBtn.className = 'pill-btn';
+          editBtn.textContent = 'Edit Note';
+          editBtn.addEventListener('click', () => openNoteModal(item));
+          actions.appendChild(editBtn);
+        }
         const toggleBtn = document.createElement('button');
         toggleBtn.type = 'button';
         toggleBtn.className = 'pill-btn';
         toggleBtn.textContent = currentStatus === 'vision' ? 'Park in Vault' : 'Pin to Vision';
         toggleBtn.addEventListener('click', () => {
           const next = currentStatus === 'vision' ? 'vault' : 'vision';
-          if (next === item.status) draftStatus.delete(item.id);
-          else draftStatus.set(item.id, next);
-          renderAll();
+          handleToggleStatus(item, next, toggleBtn);
         });
-        footer.appendChild(toggleBtn);
+        actions.appendChild(toggleBtn);
+        footer.appendChild(actions);
       }
 
       if (footer.childNodes.length > 0) body.appendChild(footer);
@@ -1591,15 +1948,16 @@
     }
 
     function renderAll() {
-      const visionItems = DATA.items.filter((item) => getStatus(item) === 'vision');
+      const allItems = getAllItems();
+      const visionItems = allItems.filter((item) => getStatus(item) === 'vision');
       const uiItems = visionItems.filter((item) => item.group === 'ui-concept');
       const natureItems = visionItems.filter((item) => item.group !== 'ui-concept');
-      const stoneSheetItems = DATA.items.filter((item) => item.category === 'stone-sheet');
-      const realPickItems = DATA.items.filter((item) => item.category === 'real-pick');
-      const parkedOther = DATA.items.filter((item) => getStatus(item) === 'vault' && !item.category);
+      const stoneSheetItems = allItems.filter((item) => item.category === 'stone-sheet');
+      const realPickItems = allItems.filter((item) => item.category === 'real-pick');
+      const parkedOther = allItems.filter((item) => getStatus(item) === 'vault' && !item.category);
 
-      tabVault.textContent = `Vault Archive (${DATA.items.length})`;
-      document.querySelector('[data-filter="all"]').textContent = `All (${DATA.items.length})`;
+      tabVault.textContent = `Vault Archive (${allItems.length})`;
+      document.querySelector('[data-filter="all"]').textContent = `All (${allItems.length})`;
       document.querySelector('[data-filter="stone-sheet"]').textContent = `Master Stone Sheets (${stoneSheetItems.length})`;
       document.querySelector('[data-filter="real-pick"]').textContent = `Real Photo Picks (${realPickItems.length})`;
       document.querySelector('[data-filter="vision"]').textContent = `On Vision (${visionItems.length})`;
@@ -1613,7 +1971,7 @@
         createCard(item, { showControls: false })
       ));
 
-      const filtered = DATA.items.filter((item) => {
+      const filtered = allItems.filter((item) => {
         if (activeFilter === 'all') return true;
         if (activeFilter === 'stone-sheet') return item.category === 'stone-sheet';
         if (activeFilter === 'real-pick') return item.category === 'real-pick';
@@ -1628,13 +1986,7 @@
           createCard(item, { showControls: true })
         ));
       }
-
-      if (draftStatus.size > 0) {
-        draftBar.hidden = false;
-        draftSummary.textContent = `${draftStatus.size} curation ${draftStatus.size === 1 ? 'change' : 'changes'} ready to share`;
-      } else {
-        draftBar.hidden = true;
-      }
+      updatePartnerChrome();
     }
 
     function setFilter(filterKey) {
@@ -1666,25 +2018,135 @@
       btn.addEventListener('click', () => setFilter(btn.dataset.filter));
     });
 
-    copyDraftBtn.addEventListener('click', async () => {
-      const lines = ['Nyro Vision Board curation notes:'];
-      draftStatus.forEach((nextStatus, id) => {
-        const item = DATA.items.find((i) => i.id === id);
-        if (!item) return;
-        lines.push(`- ${nextStatus === 'vision' ? 'Pin to Vision' : 'Park in Vault'}: ${item.title}`);
+    partnerEditBtn.addEventListener('click', () => openAuthModal());
+
+    function openUploadModal() {
+      if (!partnerUnlocked) {
+        openAuthModal('Enter the partner passcode to upload photos.');
+        return;
+      }
+      uploadForm.reset();
+      uploadError.textContent = '';
+      uploadDialog.showModal();
+    }
+    partnerUploadBtn.addEventListener('click', openUploadModal);
+    vaultUploadBtn.addEventListener('click', openUploadModal);
+
+    document.querySelectorAll('[data-close-modal]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const target = document.getElementById(btn.dataset.closeModal);
+        if (target) target.close();
       });
+    });
+
+    document.querySelectorAll('[data-up-status]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        uploadStatus = btn.dataset.upStatus;
+        document.querySelectorAll('[data-up-status]').forEach((b) =>
+          b.setAttribute('aria-pressed', String(b === btn))
+        );
+      });
+    });
+
+    document.querySelectorAll('[data-up-group]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        uploadGroup = btn.dataset.upGroup;
+        document.querySelectorAll('[data-up-group]').forEach((b) =>
+          b.setAttribute('aria-pressed', String(b === btn))
+        );
+      });
+    });
+
+    authForm.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const nameVal = authNameInput.value.trim() || 'Partner';
+      const codeVal = authPasscodeInput.value.trim();
+      authError.textContent = '';
+      authSubmitBtn.disabled = true;
       try {
-        await navigator.clipboard.writeText(lines.join('\n'));
-        copyDraftBtn.textContent = 'Copied';
-        setTimeout(() => { copyDraftBtn.textContent = 'Copy Notes'; }, 1400);
+        const res = await fetch(`${NYRO_API_URL}/api/auth/verify`, {
+          method: 'POST',
+          headers: { 'X-Nyro-Passcode': codeVal },
+        });
+        if (!res.ok) {
+          authError.textContent = 'Incorrect passcode. Please check with Justin.';
+          return;
+        }
+        partnerName = nameVal;
+        partnerPasscode = codeVal;
+        partnerUnlocked = true;
+        localStorage.setItem('nyro_partner_name', partnerName);
+        localStorage.setItem('nyro_partner_passcode', partnerPasscode);
+        authDialog.close();
+        renderAll();
+        showToast(`Live editing unlocked as ${partnerName}`);
       } catch {
-        copyDraftBtn.textContent = 'Copy Notes';
+        authError.textContent = 'Could not reach sync server. Try again in a moment.';
+      } finally {
+        authSubmitBtn.disabled = false;
       }
     });
 
-    resetDraftBtn.addEventListener('click', () => {
-      draftStatus.clear();
+    authLogoutBtn.addEventListener('click', () => {
+      partnerUnlocked = false;
+      partnerPasscode = '';
+      localStorage.removeItem('nyro_partner_passcode');
+      authDialog.close();
       renderAll();
+      showToast('Editing locked');
+    });
+
+    noteForm.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      if (!editingItemId) return;
+      noteError.textContent = '';
+      noteSubmitBtn.disabled = true;
+      try {
+        liveState = await apiRequest('/api/note', {
+          method: 'POST',
+          body: {
+            itemId: editingItemId,
+            title: noteTitleInput.value.trim(),
+            why: noteWhyInput.value.trim(),
+            author: partnerName || 'Partner',
+          },
+        });
+        noteDialog.close();
+        renderAll();
+        showToast('Card note saved live');
+      } catch (err) {
+        if (err.message !== 'Passcode rejected') noteError.textContent = err.message;
+      } finally {
+        noteSubmitBtn.disabled = false;
+      }
+    });
+
+    uploadForm.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const file = uploadFileInput.files && uploadFileInput.files[0];
+      if (!file) {
+        uploadError.textContent = 'Please choose an image file.';
+        return;
+      }
+      uploadError.textContent = '';
+      uploadSubmitBtn.disabled = true;
+      try {
+        const fd = new FormData();
+        fd.append('file', file);
+        fd.append('title', uploadTitleInput.value.trim());
+        fd.append('why', uploadWhyInput.value.trim());
+        fd.append('status', uploadStatus);
+        fd.append('group', uploadGroup);
+        fd.append('author', partnerName || 'Partner');
+        liveState = await apiRequest('/api/upload', { method: 'POST', body: fd, isForm: true });
+        uploadDialog.close();
+        renderAll();
+        showToast('Photo uploaded live');
+      } catch (err) {
+        if (err.message !== 'Passcode rejected') uploadError.textContent = err.message;
+      } finally {
+        uploadSubmitBtn.disabled = false;
+      }
     });
 
     lbClose.addEventListener('click', () => dialog.close());
@@ -1709,6 +2171,7 @@
     renderToday();
     renderTray();
     renderAll();
+    loadLiveState();
 
     /* ============================================================
        INTERACTIVE TODAY LAYOUT LAB (OPTION A / B / C)
