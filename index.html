@@ -67,9 +67,7 @@
       accent-color: var(--accent);
     }
 
-    *, *::before, *::after {
-      box-sizing: border-box;
-    }
+    *, *::before, *::after { box-sizing: border-box; }
 
     html {
       font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Inter", "Segoe UI", Roboto, sans-serif;
@@ -107,11 +105,7 @@
       border-bottom: 1px solid var(--border);
     }
 
-    .topbar-row {
-      display: flex;
-      flex-direction: column;
-      gap: 0.9rem;
-    }
+    .topbar-row { display: flex; flex-direction: column; gap: 0.9rem; }
 
     .eyebrow {
       font-size: 0.74rem;
@@ -132,6 +126,7 @@
 
     .tabs {
       display: inline-flex;
+      flex-wrap: wrap;
       align-self: flex-start;
       padding: 0.25rem;
       border-radius: 999px;
@@ -146,20 +141,16 @@
       background: transparent;
       color: var(--text-muted);
       font: inherit;
-      font-size: 0.85rem;
+      font-size: 0.84rem;
       font-weight: 600;
-      padding: 0.5rem 1rem;
+      padding: 0.48rem 0.95rem;
       border-radius: 999px;
       cursor: pointer;
       transition: background-color 160ms ease, color 160ms ease;
     }
 
     .tab-btn:hover { color: var(--text); }
-
-    .tab-btn[aria-selected="true"] {
-      background: var(--accent);
-      color: #fff8f1;
-    }
+    .tab-btn[aria-selected="true"] { background: var(--accent); color: #fff8f1; }
 
     .tab-btn:focus-visible,
     .pill-btn:focus-visible,
@@ -169,14 +160,13 @@
     .ext-btn:focus-visible,
     .stone-slot:focus-visible,
     .today-row:focus-visible,
-    .studio-tab:focus-visible,
     .studio-btn:focus-visible {
       outline: 2px solid var(--accent-soft);
       outline-offset: 2px;
     }
 
     .view-panel[hidden] { display: none; }
-    .view-stack { display: grid; gap: 2.35rem; }
+    .view-stack { display: grid; gap: 2.4rem; }
 
     /* North Star Statement */
     .north-star {
@@ -188,24 +178,8 @@
       gap: 1rem;
     }
 
-    .north-label {
-      margin: 0;
-      font-size: 0.75rem;
-      font-weight: 650;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-      color: var(--accent-soft);
-    }
-
-    .north-quote {
-      margin: 0;
-      font-size: clamp(1.15rem, 1rem + 0.95vw, 1.55rem);
-      font-weight: 550;
-      line-height: 1.35;
-      letter-spacing: -0.015em;
-      max-width: 48ch;
-    }
-
+    .north-label { margin: 0; font-size: 0.75rem; font-weight: 650; letter-spacing: 0.12em; text-transform: uppercase; color: var(--accent-soft); }
+    .north-quote { margin: 0; font-size: clamp(1.15rem, 1rem + 0.95vw, 1.55rem); font-weight: 550; line-height: 1.35; letter-spacing: -0.015em; max-width: 48ch; }
     .anchor-words { display: flex; flex-wrap: wrap; gap: 0.5rem; }
 
     .word-chip {
@@ -220,56 +194,124 @@
 
     /* This / Not This */
     .guardrails { display: grid; grid-template-columns: 1fr; gap: 0.9rem; }
-
-    .guardrail-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 18px;
-      padding: 1.15rem 1.2rem;
-    }
-
-    .guardrail-card h3 {
-      margin: 0 0 0.65rem;
-      font-size: 0.82rem;
-      font-weight: 700;
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-    }
-
+    .guardrail-card { background: var(--surface); border: 1px solid var(--border); border-radius: 18px; padding: 1.15rem 1.2rem; }
+    .guardrail-card h3 { margin: 0 0 0.65rem; font-size: 0.82rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; }
     .guardrail-card--yes h3 { color: var(--accent-soft); }
     .guardrail-card--no h3 { color: var(--text-muted); }
-
-    .guardrail-list {
-      margin: 0;
-      padding-left: 1.1rem;
-      display: grid;
-      gap: 0.45rem;
-      font-size: 0.9rem;
-      color: var(--text-muted);
-    }
-
+    .guardrail-list { margin: 0; padding-left: 1.1rem; display: grid; gap: 0.45rem; font-size: 0.9rem; color: var(--text-muted); }
     .guardrail-card--yes .guardrail-list { color: var(--text); }
 
     /* Section Headings */
-    .section-head {
+    .section-head { display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; flex-wrap: wrap; margin-bottom: 0.95rem; }
+    h2 { margin: 0; font-size: clamp(1.08rem, 0.98rem + 0.4vw, 1.28rem); font-weight: 650; letter-spacing: -0.012em; }
+    .section-hint { margin: 0; font-size: 0.8125rem; color: var(--text-muted); }
+
+    /* Current vs. Vision Side-by-Side Comparison */
+    .compare-stack { display: grid; gap: 1.4rem; }
+
+    .compare-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 1.15rem;
+      display: grid;
+      gap: 1rem;
+    }
+
+    .compare-head {
       display: flex;
       align-items: baseline;
       justify-content: space-between;
-      gap: 1rem;
+      gap: 0.75rem;
       flex-wrap: wrap;
-      margin-bottom: 0.95rem;
     }
 
-    h2 {
+    .compare-title { margin: 0; font-size: 1.05rem; font-weight: 650; }
+    .compare-badge { font-size: 0.72rem; font-weight: 650; letter-spacing: 0.08em; text-transform: uppercase; color: var(--accent-soft); }
+
+    .compare-pair {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 0.85rem;
+    }
+
+    .compare-side {
+      background: color-mix(in srgb, var(--bg) 55%, var(--surface) 45%);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .compare-label {
+      padding: 0.5rem 0.85rem;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .compare-label--vision { color: var(--accent-soft); }
+
+    .compare-img-wrap {
+      background: #141210;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0.65rem;
+      min-height: 280px;
+    }
+
+    .compare-img {
+      display: block;
+      max-width: 100%;
+      max-height: 440px;
+      width: auto;
+      height: auto;
+      border-radius: 10px;
+      object-fit: contain;
+    }
+
+    .compare-notes {
+      display: grid;
+      gap: 0.75rem;
+      padding-top: 0.25rem;
+      border-top: 1px solid var(--border);
+    }
+
+    .compare-keep h4, .compare-question h4 {
+      margin: 0 0 0.35rem;
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--accent-soft);
+    }
+
+    .compare-question h4 { color: var(--text-muted); }
+
+    .compare-keep ul {
       margin: 0;
-      font-size: clamp(1.08rem, 0.98rem + 0.4vw, 1.28rem);
-      font-weight: 650;
-      letter-spacing: -0.012em;
+      padding-left: 1.1rem;
+      display: grid;
+      gap: 0.25rem;
+      font-size: 0.86rem;
+      color: var(--text);
     }
 
-    .section-hint { margin: 0; font-size: 0.8125rem; color: var(--text-muted); }
+    .compare-question p {
+      margin: 0;
+      font-size: 0.86rem;
+      color: var(--text-muted);
+    }
 
-    /* Live Interactive River Stone Studio */
+    /* Live Interactive River Stone Studio (REAL 108 Nano Banana Sprites!) */
     .stone-studio {
       position: relative;
       overflow: hidden;
@@ -283,26 +325,9 @@
       box-shadow: 0 18px 46px rgba(0, 0, 0, 0.24);
     }
 
-    .studio-contours {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      pointer-events: none;
-      opacity: 0.22;
-    }
-
-    .studio-inner {
-      position: relative;
-      z-index: 1;
-      display: grid;
-      gap: 1.5rem;
-    }
-
-    .studio-top {
-      display: grid;
-      gap: 1.35rem;
-    }
+    .studio-contours { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; opacity: 0.22; }
+    .studio-inner { position: relative; z-index: 1; display: grid; gap: 1.5rem; }
+    .studio-top { display: grid; gap: 1.35rem; }
 
     .studio-phone {
       background: rgba(33, 28, 25, 0.56);
@@ -313,52 +338,26 @@
       gap: 1.05rem;
     }
 
-    .studio-tabs {
-      display: inline-flex;
-      padding: 0.2rem;
-      border-radius: 999px;
-      background: rgba(20, 18, 16, 0.72);
-      border: 1px solid rgba(226, 200, 169, 0.12);
-      gap: 0.2rem;
-      justify-self: start;
-    }
-
-    .studio-tab {
-      appearance: none;
-      border: 0;
-      background: transparent;
-      color: #a89179;
-      font: inherit;
-      font-size: 0.78rem;
-      font-weight: 600;
-      padding: 0.36rem 0.85rem;
-      border-radius: 999px;
-      cursor: pointer;
-    }
-
-    .studio-tab[aria-pressed="true"] {
-      background: #c85a32;
-      color: #fff6ec;
-    }
-
-    .studio-pane[hidden] { display: none; }
-
-    .studio-metric {
-      display: flex;
-      align-items: baseline;
-      justify-content: space-between;
-      gap: 1rem;
-    }
-
-    .studio-pct {
-      font-size: clamp(1.9rem, 1.5rem + 1.6vw, 2.6rem);
-      font-weight: 700;
-      letter-spacing: -0.03em;
-      line-height: 1;
-      color: #e2c8a9;
-    }
-
+    .studio-metric { display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; }
+    .studio-pct { font-size: clamp(1.9rem, 1.5rem + 1.6vw, 2.6rem); font-weight: 700; letter-spacing: -0.03em; line-height: 1; color: #e2c8a9; }
     .studio-pct-sub { font-size: 0.82rem; color: #a89179; text-align: right; }
+
+    /* Real Nano Banana 12x9 WebP Sprite Stone */
+    .real-stone {
+      display: block;
+      width: 100%;
+      height: 100%;
+      background-image: url('vault/media/stones-atlas-108.webp');
+      background-size: 1200% 900%;
+      background-repeat: no-repeat;
+      filter: drop-shadow(0 3px 4px rgba(0, 0, 0, 0.62));
+      animation: settle 220ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .real-stone--flat {
+      transform: scaleY(0.66);
+      filter: drop-shadow(0 2px 3px rgba(0, 0, 0, 0.65));
+    }
 
     .cairn-chart {
       display: grid;
@@ -371,36 +370,20 @@
     }
 
     .cairn-col { display: flex; flex-direction: column; align-items: center; justify-content: flex-end; gap: 0.35rem; }
-
-    .cairn-stack { display: flex; flex-direction: column-reverse; align-items: center; min-height: 78px; justify-content: flex-start; }
+    .cairn-stack { display: flex; flex-direction: column-reverse; align-items: center; min-height: 80px; justify-content: flex-start; }
 
     .cairn-pebble {
       width: 30px;
-      height: 19px;
-      margin-top: -3px;
-      filter: drop-shadow(0 2px 3px rgba(0, 0, 0, 0.55));
+      height: 22px;
+      margin-top: -5px;
     }
 
     .cairn-day { font-size: 0.72rem; font-weight: 600; color: #9f8a74; }
     .cairn-day--today { color: #e2c8a9; }
 
     .habit-matrix { display: grid; gap: 0.6rem; }
-
-    .habit-row {
-      display: grid;
-      grid-template-columns: minmax(76px, 96px) repeat(7, minmax(0, 1fr));
-      align-items: center;
-      gap: 0.22rem;
-    }
-
-    .habit-label {
-      font-size: 0.8rem;
-      font-weight: 550;
-      color: #d9c3a7;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
+    .habit-row { display: grid; grid-template-columns: minmax(76px, 96px) repeat(7, minmax(0, 1fr)); align-items: center; gap: 0.22rem; }
+    .habit-label { font-size: 0.8rem; font-weight: 550; color: #d9c3a7; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 
     .stone-slot {
       appearance: none;
@@ -416,8 +399,10 @@
       transition: transform 160ms ease;
     }
 
-    .stone-slot:hover { transform: scale(1.08); }
+    .stone-slot:hover { transform: scale(1.09); }
     .stone-slot:active { transform: scale(0.92); }
+
+    .stone-svg { width: 100%; height: 100%; display: block; overflow: visible; }
 
     /* Interactive Today Home List */
     .today-list { display: grid; gap: 0.55rem; }
@@ -439,46 +424,24 @@
       transition: border-color 150ms ease, background-color 150ms ease;
     }
 
-    .today-row:hover {
-      border-color: rgba(227, 148, 83, 0.34);
-      background: rgba(44, 36, 32, 0.72);
-    }
-
+    .today-row:hover { border-color: rgba(227, 148, 83, 0.34); background: rgba(44, 36, 32, 0.72); }
     .today-stone-wrap { width: 34px; height: 34px; flex-shrink: 0; display: grid; place-items: center; }
     .today-text { display: flex; flex-direction: column; gap: 0.05rem; min-width: 0; }
     .today-name { font-size: 0.88rem; font-weight: 600; }
     .today-meta { font-size: 0.74rem; color: #a89179; }
     .today-row[aria-pressed="false"] .today-name { color: #b89f85; }
 
-    .stone-svg { width: 100%; height: 100%; display: block; overflow: visible; }
-    .stone-svg--filled {
-      filter: drop-shadow(0 3px 4px rgba(0, 0, 0, 0.58));
-      animation: settle 220ms cubic-bezier(0.22, 1, 0.36, 1);
-    }
-
     @keyframes settle {
-      0% { transform: scale(0.74) translateY(-4px); opacity: 0.4; }
+      0% { transform: scale(0.75) translateY(-3px); opacity: 0.4; }
       70% { transform: scale(1.06) translateY(0); opacity: 1; }
       100% { transform: scale(1); opacity: 1; }
     }
 
-    /* 108-Unique-Stone Atlas */
-    .atlas-block {
-      display: grid;
-      gap: 0.9rem;
-    }
-
-    .studio-tray-head {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 0.75rem;
-      flex-wrap: wrap;
-    }
-
+    /* 108-Stone Real Nano Banana Atlas */
+    .atlas-block { display: grid; gap: 0.9rem; }
+    .studio-tray-head { display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; flex-wrap: wrap; }
     .studio-tray-title { margin: 0; font-size: 0.98rem; font-weight: 650; color: #e2c8a9; }
     .studio-tray-sub { margin: 0.2rem 0 0; font-size: 0.8rem; color: #a89179; }
-
     .atlas-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 0.45rem; }
 
     .studio-btn {
@@ -494,18 +457,8 @@
       cursor: pointer;
     }
 
-    .studio-btn--ghost {
-      background: rgba(226, 200, 169, 0.08);
-      color: #e2c8a9;
-      border-color: rgba(226, 200, 169, 0.18);
-    }
-
-    .studio-btn[aria-pressed="true"] {
-      background: #c85a32;
-      color: #fff6ec;
-      border-color: rgba(227, 148, 83, 0.45);
-    }
-
+    .studio-btn--ghost { background: rgba(226, 200, 169, 0.08); color: #e2c8a9; border-color: rgba(226, 200, 169, 0.18); }
+    .studio-btn[aria-pressed="true"] { background: #c85a32; color: #fff6ec; border-color: rgba(227, 148, 83, 0.45); }
     .studio-btn:hover { filter: brightness(1.08); }
 
     .riverbed-tray {
@@ -518,19 +471,15 @@
       border: 1px solid rgba(226, 200, 169, 0.09);
     }
 
-    .riverbed-tray--atlas {
-      grid-template-columns: repeat(6, minmax(0, 1fr));
-      gap: 0.42rem;
-    }
+    .riverbed-tray--atlas { grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 0.45rem; }
 
     .tray-stone {
       width: 100%;
       aspect-ratio: 1 / 1;
-      max-width: 50px;
+      max-width: 54px;
       margin: 0 auto;
       display: grid;
       place-items: center;
-      filter: drop-shadow(0 4px 5px rgba(0, 0, 0, 0.55));
     }
 
     /* Gallery Cards */
@@ -548,79 +497,26 @@
     }
 
     .pin:hover { border-color: rgba(227, 148, 83, 0.38); }
-
-    .pin-trigger {
-      appearance: none;
-      border: 0;
-      padding: 0;
-      margin: 0;
-      background: transparent;
-      cursor: zoom-in;
-      display: block;
-      width: 100%;
-      overflow: hidden;
-    }
-
-    .pin-media {
-      display: block;
-      width: 100%;
-      height: auto;
-      object-fit: cover;
-      transition: transform 320ms ease;
-    }
-
+    .pin-trigger { appearance: none; border: 0; padding: 0; margin: 0; background: transparent; cursor: zoom-in; display: block; width: 100%; overflow: hidden; }
+    .pin-media { display: block; width: 100%; height: auto; object-fit: cover; transition: transform 320ms ease; }
     .pin-trigger:hover .pin-media { transform: scale(1.02); }
     .pin--hero .pin-media { aspect-ratio: 16 / 9; }
     .pin--portrait .pin-media { aspect-ratio: 3 / 4; }
     .pin--landscape .pin-media { aspect-ratio: 4 / 3; }
 
-    .pin-body {
-      padding: 1.05rem 1.15rem 1.2rem;
-      display: flex;
-      flex-direction: column;
-      gap: 0.45rem;
-      flex: 1;
-    }
-
-    .pin-meta {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 0.75rem;
-      flex-wrap: wrap;
-    }
-
+    .pin-body { padding: 1.05rem 1.15rem 1.2rem; display: flex; flex-direction: column; gap: 0.45rem; flex: 1; }
+    .pin-meta { display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; flex-wrap: wrap; }
     .pin-title { font-weight: 650; font-size: 0.98rem; margin: 0; }
     .pin-tag { font-size: 0.72rem; font-weight: 650; letter-spacing: 0.06em; text-transform: uppercase; color: var(--accent-soft); }
     .pin-note { margin: 0; font-size: 0.88rem; color: var(--text-muted); }
-
-    .pin-footer {
-      margin-top: auto;
-      padding-top: 0.5rem;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 0.75rem;
-      flex-wrap: wrap;
-    }
-
+    .pin-footer { margin-top: auto; padding-top: 0.5rem; display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; flex-wrap: wrap; }
     .pin-credit { font-size: 0.76rem; color: var(--text-muted); }
     .ext-link { font-size: 0.82rem; font-weight: 600; color: var(--accent-soft); text-decoration: none; }
     .ext-link:hover { text-decoration: underline; }
 
     /* Vault Controls */
-    .vault-banner {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 18px;
-      padding: 1.15rem 1.25rem;
-      display: flex;
-      flex-direction: column;
-      gap: 0.85rem;
-    }
-
+    .vault-banner { background: var(--surface); border: 1px solid var(--border); border-radius: 18px; padding: 1.15rem 1.25rem; display: flex; flex-direction: column; gap: 0.85rem; }
     .vault-banner p { margin: 0; font-size: 0.9rem; color: var(--text-muted); max-width: 65ch; }
-
     .vault-actions { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.75rem; }
     .filter-row { display: flex; flex-wrap: wrap; gap: 0.45rem; }
 
@@ -641,16 +537,7 @@
     .pill-btn:hover { color: var(--text); border-color: var(--pill-border); }
     .pill-btn[aria-pressed="true"] { background: var(--pill-bg); border-color: var(--pill-border); color: var(--text); }
 
-    .status-badge {
-      font-size: 0.72rem;
-      font-weight: 650;
-      padding: 0.22rem 0.6rem;
-      border-radius: 999px;
-      border: 1px solid var(--border);
-      background: var(--muted-pill-bg);
-      color: var(--text-muted);
-    }
-
+    .status-badge { font-size: 0.72rem; font-weight: 650; padding: 0.22rem 0.6rem; border-radius: 999px; border: 1px solid var(--border); background: var(--muted-pill-bg); color: var(--text-muted); }
     .status-badge--vision { background: var(--pill-bg); border-color: var(--pill-border); color: var(--accent-soft); }
 
     .ext-btn {
@@ -698,16 +585,7 @@
     .swatch-role { font-size: 0.75rem; color: var(--text-muted); }
 
     /* Collaborate Strip */
-    .collab-strip {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 18px;
-      padding: 1.2rem 1.25rem;
-      display: flex;
-      flex-direction: column;
-      gap: 0.85rem;
-    }
-
+    .collab-strip { background: var(--surface); border: 1px solid var(--border); border-radius: 18px; padding: 1.2rem 1.25rem; display: flex; flex-direction: column; gap: 0.85rem; }
     .collab-copy h2 { margin-bottom: 0.25rem; }
     .collab-copy p { margin: 0; font-size: 0.88rem; color: var(--text-muted); }
     .collab-buttons { display: flex; flex-wrap: wrap; gap: 0.65rem; }
@@ -736,19 +614,7 @@
     .draft-controls { display: flex; align-items: center; gap: 0.45rem; flex-shrink: 0; }
 
     /* Lightbox Dialog */
-    dialog.lightbox {
-      margin: auto;
-      padding: 0;
-      border: 1px solid var(--border);
-      border-radius: 18px;
-      background: var(--surface);
-      color: var(--text);
-      max-width: min(92dvw, 980px);
-      max-height: 90dvh;
-      overflow: hidden;
-      box-shadow: 0 24px 64px rgba(0, 0, 0, 0.55);
-    }
-
+    dialog.lightbox { margin: auto; padding: 0; border: 1px solid var(--border); border-radius: 18px; background: var(--surface); color: var(--text); max-width: min(92dvw, 980px); max-height: 90dvh; overflow: hidden; box-shadow: 0 24px 64px rgba(0, 0, 0, 0.55); }
     dialog.lightbox::backdrop { background: rgba(10, 8, 7, 0.78); backdrop-filter: blur(6px); }
     .lightbox-inner { display: flex; flex-direction: column; max-height: 90dvh; }
     .lightbox-bar { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: 0.85rem 1rem; border-bottom: 1px solid var(--border); }
@@ -764,6 +630,8 @@
       .topbar-row { flex-direction: row; align-items: flex-end; justify-content: space-between; }
       .north-star { padding: 1.8rem 1.85rem; }
       .guardrails { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.1rem; }
+      .compare-pair { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
+      .compare-notes { grid-template-columns: 1.25fr 0.75fr; gap: 1.25rem; }
       .stone-studio { padding: 1.75rem; }
       .gallery { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.25rem; }
       .pin--hero { grid-column: 1 / -1; }
@@ -794,6 +662,9 @@
         <nav class="tabs" role="tablist" aria-label="Board views">
           <button class="tab-btn" id="tab-vision" role="tab" type="button" aria-selected="true" aria-controls="panel-vision">
             Vision Board
+          </button>
+          <button class="tab-btn" id="tab-compare" role="tab" type="button" aria-selected="false" aria-controls="panel-compare">
+            Current vs. Vision (4)
           </button>
           <button class="tab-btn" id="tab-vault" role="tab" type="button" aria-selected="false" aria-controls="panel-vault">
             Vault Archive
@@ -828,20 +699,11 @@
           </div>
         </section>
 
-        <!-- APP-WIDE UI CONCEPTS -->
-        <section aria-labelledby="ui-concepts-heading">
-          <div class="section-head">
-            <h2 id="ui-concepts-heading">App-Wide UI Concepts (6 Surfaces)</h2>
-            <p class="section-hint">Desktop, Habits, Workout, Calendar, AI Guide &amp; Voice Journal — tap to zoom</p>
-          </div>
-          <div class="gallery" id="ui-concepts-gallery"></div>
-        </section>
-
-        <!-- LIVE INTERACTIVE RIVER STONE STUDIO + 108-STONE ATLAS -->
+        <!-- LIVE INTERACTIVE STUDIO + 108 REAL NANO BANANA STONE ATLAS -->
         <section aria-labelledby="studio-heading">
           <div class="section-head">
-            <h2 id="studio-heading">Live Interactive Studio &amp; 108-Unique-Stone Atlas</h2>
-            <p class="section-hint">Test Today &amp; Habits live, or inspect 108 zero-duplicate procedural stones</p>
+            <h2 id="studio-heading">Live Studio &amp; 108 Real Nano Banana Stones</h2>
+            <p class="section-hint">Upgraded from vector SVG to 108 real photographic-texture stone sprites (219 KB total)</p>
           </div>
           <div class="stone-studio">
             <svg class="studio-contours" viewBox="0 0 900 420" preserveAspectRatio="none" aria-hidden="true">
@@ -868,29 +730,38 @@
                 <div class="studio-phone">
                   <div class="studio-metric">
                     <span id="today-count" class="studio-pct">4 / 6</span>
-                    <span class="studio-pct-sub">Today Home · Tap rows<br>to place stones</span>
+                    <span class="studio-pct-sub">Today Home · Tap rows<br>to place real stones</span>
                   </div>
                   <div id="today-list" class="today-list" aria-label="Interactive Today daily checklist"></div>
                 </div>
               </div>
 
-              <!-- 108 Unique Procedural Stone Atlas -->
+              <!-- 108 Unique Nano Banana Stone Atlas -->
               <div class="atlas-block">
                 <div class="studio-tray-head">
                   <div>
-                    <h3 class="studio-tray-title" id="atlas-title">108 Unique Desert River Stone Designs</h3>
-                    <p class="studio-tray-sub">12 desert mineral families × 6 geological patterns × varied water-worn silhouettes — zero clones</p>
+                    <h3 class="studio-tray-title" id="atlas-title">108 Unique Nano Banana River Stones</h3>
+                    <p class="studio-tray-sub">Real mineral micro-grain &amp; satin lighting sliced into one 219 KB sprite sheet — zero clones</p>
                   </div>
                   <div class="atlas-controls">
                     <button id="atlas-24-btn" class="studio-btn studio-btn--ghost" type="button" aria-pressed="false">24 Stones</button>
                     <button id="atlas-108-btn" class="studio-btn studio-btn--ghost" type="button" aria-pressed="true">108 Atlas</button>
-                    <button id="shuffle-stones-btn" class="studio-btn" type="button">Shuffle All</button>
+                    <button id="shuffle-stones-btn" class="studio-btn" type="button">Shuffle Order</button>
                   </div>
                 </div>
-                <div id="riverbed-tray" class="riverbed-tray riverbed-tray--atlas" aria-label="Procedurally generated unique river stones"></div>
+                <div id="riverbed-tray" class="riverbed-tray riverbed-tray--atlas" aria-label="108 unique photorealistic Nano Banana river stones"></div>
               </div>
             </div>
           </div>
+        </section>
+
+        <!-- APP-WIDE UI CONCEPTS -->
+        <section aria-labelledby="ui-concepts-heading">
+          <div class="section-head">
+            <h2 id="ui-concepts-heading">App-Wide UI Concepts (6 Surfaces)</h2>
+            <p class="section-hint">Compare directly with live app screens in the Current vs. Vision tab</p>
+          </div>
+          <div class="gallery" id="ui-concepts-gallery"></div>
         </section>
 
         <!-- LANDSCAPE & MATERIAL ANCHORS -->
@@ -912,27 +783,48 @@
 
         <section class="collab-strip" aria-labelledby="collab-heading">
           <div class="collab-copy">
-            <h2 id="collab-heading">Real Photo Picks &amp; Shared Vault</h2>
-            <p>Browse 8 vetted real river stone &amp; Arizona canyon photos waiting in the Vault, or drop new screenshots and links into our shared Drive folder.</p>
+            <h2 id="collab-heading">Compare Live Pages &amp; Explore Vault</h2>
+            <p>Review Current vs. Vision side by side to decide what stays on each screen, browse 8 real photos in the Vault, or drop new refs in Drive.</p>
           </div>
           <div class="collab-buttons">
-            <button id="jump-picks-btn" class="ext-btn" type="button">Browse Real Photo Picks</button>
-            <a id="drive-vault-link" class="pill-btn" href="#" target="_blank" rel="noopener noreferrer" style="text-decoration:none;display:inline-flex;align-items:center;">Open Shared Drive Vault ↗</a>
+            <button id="jump-compare-btn" class="ext-btn" type="button">Open Current vs. Vision</button>
+            <button id="jump-picks-btn" class="pill-btn" type="button">Real Photo Picks</button>
+            <a id="drive-vault-link" class="pill-btn" href="#" target="_blank" rel="noopener noreferrer" style="text-decoration:none;display:inline-flex;align-items:center;">Drive Vault ↗</a>
           </div>
         </section>
       </div>
     </div>
 
-    <!-- VIEW 2: NEVER-DELETE VAULT ARCHIVE -->
+    <!-- VIEW 2: CURRENT VS. VISION SIDE-BY-SIDE -->
+    <div id="panel-compare" class="view-panel" role="tabpanel" aria-labelledby="tab-compare" hidden>
+      <div class="view-stack">
+        <section class="vault-banner" aria-label="Comparison overview">
+          <p>
+            <strong>Current App vs. River Stone Vision.</strong> Every current-page screenshot below is captured from the sanitized zero-personal-data demo sandbox so we can compare real daily features side-by-side against the new visual direction and decide what truly belongs on each page.
+          </p>
+        </section>
+
+        <section aria-labelledby="compare-heading">
+          <div class="section-head">
+            <h2 id="compare-heading">Page-by-Page Functional Audit</h2>
+            <p class="section-hint">Tap any screenshot to inspect full size</p>
+          </div>
+          <div class="compare-stack" id="compare-stack"></div>
+        </section>
+      </div>
+    </div>
+
+    <!-- VIEW 3: NEVER-DELETE VAULT ARCHIVE -->
     <div id="panel-vault" class="view-panel" role="tabpanel" aria-labelledby="tab-vault" hidden>
       <div class="view-stack">
         <section class="vault-banner" aria-label="Vault overview">
           <p>
-            <strong>Never-Delete Archive &amp; Photo Picker.</strong> Every UI concept, real photograph, and archived study stays saved here permanently. Tap <strong>Pin to Vision</strong> or <strong>Park in Vault</strong> and hit <strong>Copy Notes</strong> to share curation picks.
+            <strong>Never-Delete Archive &amp; Photo Picker.</strong> Every UI concept, master Nano Banana stone sheet, real photograph, and baseline stays saved here permanently. Tap <strong>Pin to Vision</strong> or <strong>Park in Vault</strong> and hit <strong>Copy Notes</strong> to share picks.
           </p>
           <div class="vault-actions">
             <div class="filter-row" role="group" aria-label="Filter vault items">
               <button class="pill-btn" type="button" data-filter="all" aria-pressed="true">All</button>
+              <button class="pill-btn" type="button" data-filter="stone-sheet" aria-pressed="false">Master Stone Sheets</button>
               <button class="pill-btn" type="button" data-filter="real-pick" aria-pressed="false">Real Photo Picks</button>
               <button class="pill-btn" type="button" data-filter="vision" aria-pressed="false">On Vision</button>
               <button class="pill-btn" type="button" data-filter="vault" aria-pressed="false">Parked / Baselines</button>
@@ -979,13 +871,16 @@
     let atlasCount = 108;
 
     const tabVision = document.getElementById('tab-vision');
+    const tabCompare = document.getElementById('tab-compare');
     const tabVault = document.getElementById('tab-vault');
     const panelVision = document.getElementById('panel-vision');
+    const panelCompare = document.getElementById('panel-compare');
     const panelVault = document.getElementById('panel-vault');
 
     const uiConceptsGallery = document.getElementById('ui-concepts-gallery');
     const natureGallery = document.getElementById('nature-gallery');
     const vaultGallery = document.getElementById('vault-gallery');
+    const compareStack = document.getElementById('compare-stack');
     const paletteGrid = document.getElementById('palette-grid');
 
     const draftBar = document.getElementById('draft-bar');
@@ -1000,34 +895,11 @@
     const lbClose = document.getElementById('lightbox-close');
 
     /* ============================================================
-       100+ UNIQUE PROCEDURAL RIVER STONE ENGINE
-       12 desert mineral families × 6 geological patterns × varied silhouettes
+       REAL 108-STONE NANO BANANA WEBP SPRITE ENGINE (12x9 ATLAS)
        ============================================================ */
-    const STONE_FAMILIES = [
-      { hi: '#e68c60', mid: '#c85a32', lo: '#6d2511', vein: 'rgba(250, 228, 204, 0.4)', band: 'rgba(116, 36, 15, 0.36)' }, // Terracotta Jasper
-      { hi: '#b35a3f', mid: '#7d301e', lo: '#3d130a', vein: 'rgba(238, 198, 158, 0.36)', band: 'rgba(54, 17, 9, 0.4)' },   // Deep Sienna
-      { hi: '#f4c38c', mid: '#dc8f48', lo: '#804618', vein: 'rgba(255, 244, 224, 0.42)', band: 'rgba(138, 72, 22, 0.32)' },// Sun Ochre
-      { hi: '#f2e2ce', mid: '#d9bc99', lo: '#8e7152', vein: 'rgba(255, 250, 244, 0.46)', band: 'rgba(146, 114, 80, 0.32)' },// Warm Sandstone
-      { hi: '#d67d56', mid: '#a64d2b', lo: '#57200f', vein: 'rgba(246, 214, 184, 0.34)', band: 'rgba(92, 31, 14, 0.36)' }, // Canyon Clay
-      { hi: '#7c756d', mid: '#4d4640', lo: '#211e1b', vein: 'rgba(226, 200, 169, 0.3)',  band: 'rgba(20, 17, 15, 0.42)' }, // Smoky Basalt
-      { hi: '#dca390', mid: '#b06f5d', lo: '#5e3429', vein: 'rgba(252, 236, 228, 0.42)', band: 'rgba(96, 48, 38, 0.34)' }, // Rose Quartzite
-      { hi: '#9c9286', mid: '#6e655b', lo: '#38322c', vein: 'rgba(240, 225, 208, 0.32)', band: 'rgba(46, 40, 34, 0.38)' }, // River Slate
-      { hi: '#e8b67b', mid: '#be7d44', lo: '#6a3f1c', vein: 'rgba(255, 238, 212, 0.38)', band: 'rgba(112, 62, 24, 0.36)' }, // Desert Agate
-      { hi: '#996249', mid: '#693c28', lo: '#331b11', vein: 'rgba(228, 192, 162, 0.32)', band: 'rgba(48, 24, 14, 0.42)' }, // Burnt Umber
-      { hi: '#efe6d8', mid: '#cbbba3', lo: '#7d6e5a', vein: 'rgba(255, 252, 246, 0.48)', band: 'rgba(128, 110, 88, 0.3)' }, // Pale Travertine
-      { hi: '#c96f4b', mid: '#8f3f26', lo: '#471a0e', vein: 'rgba(244, 204, 164, 0.38)', band: 'rgba(72, 25, 12, 0.4)' }   // Copper Ironstone
-    ];
-
-    const SHAPE_ARCHETYPES = [
-      { rx: [36, 42], ry: [24, 30], flatBottom: 0.92 }, // Classic river pebble
-      { rx: [31, 36], ry: [29, 34], flatBottom: 0.97 }, // Plump river egg
-      { rx: [39, 44], ry: [20, 25], flatBottom: 0.88 }, // Flat skipping stone
-      { rx: [33, 39], ry: [27, 33], flatBottom: 0.85 }, // Rounded triangle cobble
-      { rx: [35, 41], ry: [26, 31], flatBottom: 0.94 }, // Asymmetric oval
-      { rx: [32, 38], ry: [24, 29], flatBottom: 0.9 }   // Smooth creek stone
-    ];
-
-    let stoneUid = 0;
+    const TOTAL_STONES = 108;
+    const ATLAS_COLS = 12;
+    const ATLAS_ROWS = 9;
 
     function seededRng(seed) {
       let s = (seed >>> 0) || 1;
@@ -1037,137 +909,39 @@
       };
     }
 
-    function buildOrganicPath(rng, rx, ry, cx, cy, flatFactor) {
+    function createHollowSVG(seed) {
+      const rng = seededRng(seed);
+      const rot = (rng() - 0.5) * 26;
+      const rx = 34 + rng() * 6;
+      const ry = 27 + rng() * 5;
       const n = 8;
       const pts = [];
-      const skewX = (rng() - 0.5) * 5.5;
-      const skewY = (rng() - 0.5) * 4.5;
       for (let i = 0; i < n; i++) {
         const a = (i / n) * Math.PI * 2;
-        const wobble = 0.84 + rng() * 0.28;
-        const flat = (a > 0.32 * Math.PI && a < 0.68 * Math.PI) ? flatFactor : 1;
-        pts.push([
-          cx + Math.cos(a) * rx * wobble + (i % 2 === 0 ? skewX * 0.35 : 0),
-          cy + Math.sin(a) * ry * wobble * flat + (i % 2 === 1 ? skewY * 0.35 : 0)
-        ]);
+        const w = 0.87 + rng() * 0.22;
+        pts.push([50 + Math.cos(a) * rx * w, 50 + Math.sin(a) * ry * w]);
       }
       let d = '';
       for (let i = 0; i < n; i++) {
-        const p0 = pts[(i - 1 + n) % n];
-        const p1 = pts[i];
-        const p2 = pts[(i + 1) % n];
-        const p3 = pts[(i + 2) % n];
-        const cp1x = p1[0] + (p2[0] - p0[0]) / 6;
-        const cp1y = p1[1] + (p2[1] - p0[1]) / 6;
-        const cp2x = p2[0] - (p3[0] - p1[0]) / 6;
-        const cp2y = p2[1] - (p3[1] - p1[1]) / 6;
-        if (i === 0) d += `M ${p1[0].toFixed(2)} ${p1[1].toFixed(2)} `;
-        d += `C ${cp1x.toFixed(2)} ${cp1y.toFixed(2)}, ${cp2x.toFixed(2)} ${cp2y.toFixed(2)}, ${p2[0].toFixed(2)} ${p2[1].toFixed(2)} `;
+        const p0 = pts[(i - 1 + n) % n], p1 = pts[i], p2 = pts[(i + 1) % n], p3 = pts[(i + 2) % n];
+        if (i === 0) d += `M ${p1[0].toFixed(1)} ${p1[1].toFixed(1)} `;
+        d += `C ${(p1[0]+(p2[0]-p0[0])/6).toFixed(1)} ${(p1[1]+(p2[1]-p0[1])/6).toFixed(1)}, ${(p2[0]-(p3[0]-p1[0])/6).toFixed(1)} ${(p2[1]-(p3[1]-p1[1])/6).toFixed(1)}, ${p2[0].toFixed(1)} ${p2[1].toFixed(1)} `;
       }
-      return d + 'Z';
-    }
-
-    function createStoneSVG(seed, { hollow = false, flat = false, familyIdx = null, patternIdx = null, shapeIdx = null } = {}) {
-      const rng = seededRng(seed);
-      const id = `st-${++stoneUid}`;
-      const arch = SHAPE_ARCHETYPES[shapeIdx !== null ? (shapeIdx % SHAPE_ARCHETYPES.length) : Math.floor(rng() * SHAPE_ARCHETYPES.length)];
-      const rot = (rng() - 0.5) * (flat ? 10 : 34);
-      const rx = flat ? (38 + rng() * 6) : (arch.rx[0] + rng() * (arch.rx[1] - arch.rx[0]));
-      const ry = flat ? (20 + rng() * 4) : (arch.ry[0] + rng() * (arch.ry[1] - arch.ry[0]));
-      const pathD = buildOrganicPath(rng, rx, ry, 50, 50, arch.flatBottom);
-
-      if (hollow) {
-        return `<svg class="stone-svg" viewBox="0 0 100 100" aria-hidden="true">
-          <g transform="rotate(${rot.toFixed(1)} 50 50)">
-            <path d="${pathD}" fill="rgba(226, 200, 169, 0.03)" stroke="rgba(226, 200, 169, 0.24)" stroke-width="3.2"/>
-          </g>
-        </svg>`;
-      }
-
-      const fam = STONE_FAMILIES[familyIdx !== null ? (familyIdx % STONE_FAMILIES.length) : Math.floor(rng() * STONE_FAMILIES.length)];
-      const pat = patternIdx !== null ? (patternIdx % 6) : Math.floor(rng() * 6);
-      const tilt = (rng() - 0.5) * 48;
-      let markings = '';
-
-      if (pat === 0) {
-        // Curved desert strata bands
-        const yOff = 24 + rng() * 14;
-        markings = `<g transform="rotate(${tilt.toFixed(1)} 50 50)">
-          <path d="M 2 ${yOff.toFixed(1)} Q 50 ${(yOff + 11).toFixed(1)} 98 ${(yOff - 3).toFixed(1)}" fill="none" stroke="${fam.band}" stroke-width="${(6 + rng() * 5).toFixed(1)}" stroke-linecap="round"/>
-          <path d="M 2 ${(yOff + 15).toFixed(1)} Q 50 ${(yOff + 24).toFixed(1)} 98 ${(yOff + 12).toFixed(1)}" fill="none" stroke="${fam.vein}" stroke-width="${(2.6 + rng() * 2.2).toFixed(1)}" stroke-linecap="round"/>
-          <path d="M 2 ${(yOff + 29).toFixed(1)} Q 50 ${(yOff + 37).toFixed(1)} 98 ${(yOff + 25).toFixed(1)}" fill="none" stroke="${fam.band}" stroke-width="${(4 + rng() * 4).toFixed(1)}" stroke-linecap="round"/>
-        </g>`;
-      } else if (pat === 1) {
-        // Branching quartz hairline vein
-        const y1 = 20 + rng() * 58;
-        const y2 = 20 + rng() * 58;
-        const mx = 34 + rng() * 32;
-        const my = 30 + rng() * 40;
-        markings = `
-          <path d="M 8 ${y1.toFixed(1)} Q ${mx.toFixed(1)} ${my.toFixed(1)} 92 ${y2.toFixed(1)}" fill="none" stroke="${fam.vein}" stroke-width="2.5" stroke-linecap="round"/>
-          <path d="M ${mx.toFixed(1)} ${my.toFixed(1)} Q ${(mx + 14).toFixed(1)} ${(my + 16).toFixed(1)} 84 ${(y2 + 18).toFixed(1)}" fill="none" stroke="${fam.vein}" stroke-width="1.4" stroke-linecap="round" opacity="0.72"/>`;
-      } else if (pat === 2) {
-        // Mineral speckles & flecks
-        const dots = [];
-        for (let i = 0; i < 11; i++) {
-          const dx = 18 + rng() * 64;
-          const dy = 22 + rng() * 56;
-          const dr = 1.2 + rng() * 2.6;
-          dots.push(`<circle cx="${dx.toFixed(1)}" cy="${dy.toFixed(1)}" r="${dr.toFixed(1)}" fill="${i % 2 === 0 ? fam.vein : fam.band}"/>`);
-        }
-        markings = dots.join('');
-      } else if (pat === 3) {
-        // Twin-tone split river rock (bold natural band across center)
-        const offset = 36 + rng() * 24;
-        markings = `<g transform="rotate(${tilt.toFixed(1)} 50 50)">
-          <rect x="-10" y="${offset.toFixed(1)}" width="120" height="68" fill="${fam.band}" opacity="0.75"/>
-          <line x1="-10" y1="${offset.toFixed(1)}" x2="110" y2="${offset.toFixed(1)}" stroke="${fam.vein}" stroke-width="3.2" opacity="0.85"/>
-        </g>`;
-      } else if (pat === 4) {
-        // Concentric agate/sandstone rings
-        const cx = 42 + rng() * 18;
-        const cy = 42 + rng() * 18;
-        markings = `
-          <ellipse cx="${cx.toFixed(1)}" cy="${cy.toFixed(1)}" rx="28" ry="18" fill="none" stroke="${fam.band}" stroke-width="4" opacity="0.75"/>
-          <ellipse cx="${cx.toFixed(1)}" cy="${cy.toFixed(1)}" rx="18" ry="11" fill="none" stroke="${fam.vein}" stroke-width="2.2" opacity="0.85"/>
-          <ellipse cx="${cx.toFixed(1)}" cy="${cy.toFixed(1)}" rx="9" ry="5.5" fill="${fam.band}" opacity="0.5"/>`;
-      } else {
-        // Soft marbled mineral clouds
-        const c1x = 30 + rng() * 25;
-        const c1y = 30 + rng() * 25;
-        const c2x = 55 + rng() * 22;
-        const c2y = 50 + rng() * 22;
-        markings = `
-          <ellipse cx="${c1x.toFixed(1)}" cy="${c1y.toFixed(1)}" rx="24" ry="14" transform="rotate(${tilt.toFixed(1)} 50 50)" fill="${fam.vein}" opacity="0.5"/>
-          <ellipse cx="${c2x.toFixed(1)}" cy="${c2y.toFixed(1)}" rx="26" ry="15" transform="rotate(${(tilt + 25).toFixed(1)} 50 50)" fill="${fam.band}" opacity="0.65"/>`;
-      }
-
-      const hiX = (28 + rng() * 14).toFixed(0);
-      const hiY = (22 + rng() * 12).toFixed(0);
-
-      return `<svg class="stone-svg stone-svg--filled" viewBox="0 0 100 100" aria-hidden="true">
-        <defs>
-          <clipPath id="cp-${id}"><path d="${pathD}"/></clipPath>
-          <radialGradient id="g-${id}" cx="${hiX}%" cy="${hiY}%" r="76%">
-            <stop offset="0%" stop-color="${fam.hi}"/>
-            <stop offset="52%" stop-color="${fam.mid}"/>
-            <stop offset="100%" stop-color="${fam.lo}"/>
-          </radialGradient>
-          <radialGradient id="sh-${id}" cx="30%" cy="24%" r="48%">
-            <stop offset="0%" stop-color="rgba(255,248,238,0.34)"/>
-            <stop offset="65%" stop-color="rgba(255,248,238,0.04)"/>
-            <stop offset="100%" stop-color="rgba(255,248,238,0)"/>
-          </radialGradient>
-        </defs>
+      return `<svg class="stone-svg" viewBox="0 0 100 100" aria-hidden="true">
         <g transform="rotate(${rot.toFixed(1)} 50 50)">
-          <path d="${pathD}" fill="url(#g-${id})"/>
-          <g clip-path="url(#cp-${id})">
-            ${markings}
-            <ellipse cx="42" cy="36" rx="${(rx * 0.72).toFixed(1)}" ry="${(ry * 0.54).toFixed(1)}" fill="url(#sh-${id})"/>
-          </g>
-          <path d="${pathD}" fill="none" stroke="rgba(255,240,224,0.12)" stroke-width="1.3"/>
+          <path d="${d}Z" fill="rgba(226, 200, 169, 0.03)" stroke="rgba(226, 200, 169, 0.24)" stroke-width="3.2"/>
         </g>
       </svg>`;
+    }
+
+    function createRealStoneHTML(stoneIndex, { flat = false } = {}) {
+      const idx = ((stoneIndex % TOTAL_STONES) + TOTAL_STONES) % TOTAL_STONES;
+      const col = idx % ATLAS_COLS;
+      const row = Math.floor(idx / ATLAS_COLS);
+      const posX = (col / (ATLAS_COLS - 1)) * 100;
+      const posY = (row / (ATLAS_ROWS - 1)) * 100;
+      const cls = flat ? 'real-stone real-stone--flat' : 'real-stone';
+      return `<span class="${cls}" style="background-position:${posX.toFixed(4)}% ${posY.toFixed(4)}%" aria-hidden="true"></span>`;
     }
 
     const DAYS = ['W', 'Th', 'F', 'Sa', 'Su', 'M', 'T'];
@@ -1179,18 +953,19 @@
     ];
 
     const TODAY_ITEMS = [
-      { name: 'Morning Sunlight', meta: '15 min outdoor walk', done: true, seed: 55101 },
-      { name: 'Deep Work', meta: '90 min focus block', done: true, seed: 55209 },
-      { name: 'Reading', meta: '30 min book chapter', done: true, seed: 55317 },
-      { name: 'Strength Session', meta: 'Upper body · 45 min', done: true, seed: 55423 },
-      { name: 'Mobility & Stretch', meta: '15 min evening flow', done: false, seed: 55531 },
-      { name: 'Wind Down', meta: 'Screens off · 10:30 PM', done: false, seed: 55639 }
+      { name: 'Morning Sunlight', meta: '15 min outdoor walk', done: true, stoneIdx: 4 },
+      { name: 'Deep Work', meta: '90 min focus block', done: true, stoneIdx: 17 },
+      { name: 'Reading', meta: '30 min book chapter', done: true, stoneIdx: 29 },
+      { name: 'Strength Session', meta: 'Upper body · 45 min', done: true, stoneIdx: 42 },
+      { name: 'Mobility & Stretch', meta: '15 min evening flow', done: false, stoneIdx: 61 },
+      { name: 'Wind Down', meta: 'Screens off · 10:30 PM', done: false, stoneIdx: 77 }
     ];
 
-    const slotSeeds = HABITS.map((h, r) =>
-      h.done.map((_, c) => 104729 + r * 7919 + c * 1543)
+    const slotStoneIdx = HABITS.map((h, r) =>
+      h.done.map((_, c) => (r * 19 + c * 7 + 3) % TOTAL_STONES)
     );
-    let traySeedBase = 42013;
+    let nextStoneCursor = 53;
+    let atlasOrder = Array.from({ length: TOTAL_STONES }, (_, i) => i);
 
     function renderStudio() {
       const total = HABITS.length * DAYS.length;
@@ -1208,7 +983,7 @@
           if (!h.done[dIdx]) return;
           const pebble = document.createElement('div');
           pebble.className = 'cairn-pebble';
-          pebble.innerHTML = createStoneSVG(slotSeeds[rIdx][dIdx], { flat: true });
+          pebble.innerHTML = createRealStoneHTML(slotStoneIdx[rIdx][dIdx], { flat: true });
           stack.appendChild(pebble);
         });
         const label = document.createElement('span');
@@ -1233,13 +1008,15 @@
           btn.className = 'stone-slot';
           btn.setAttribute('aria-label', `${habit.name} on ${DAYS[dIdx]}: ${filled ? 'completed stone' : 'open hollow'}`);
           btn.setAttribute('aria-pressed', String(Boolean(filled)));
-          btn.innerHTML = createStoneSVG(slotSeeds[rIdx][dIdx], { hollow: !filled });
+          btn.innerHTML = filled
+            ? createRealStoneHTML(slotStoneIdx[rIdx][dIdx])
+            : createHollowSVG(1000 + rIdx * 97 + dIdx * 31);
           btn.addEventListener('click', () => {
             if (habit.done[dIdx]) {
               habit.done[dIdx] = 0;
             } else {
               habit.done[dIdx] = 1;
-              slotSeeds[rIdx][dIdx] = Math.floor(Math.random() * 999999) + 17;
+              slotStoneIdx[rIdx][dIdx] = (nextStoneCursor = (nextStoneCursor + 13) % TOTAL_STONES);
             }
             renderStudio();
           });
@@ -1253,13 +1030,13 @@
       const done = TODAY_ITEMS.filter((t) => t.done).length;
       document.getElementById('today-count').textContent = `${done} / ${TODAY_ITEMS.length}`;
       const listEl = document.getElementById('today-list');
-      listEl.replaceChildren(...TODAY_ITEMS.map((item) => {
+      listEl.replaceChildren(...TODAY_ITEMS.map((item, idx) => {
         const btn = document.createElement('button');
         btn.type = 'button';
         btn.className = 'today-row';
         btn.setAttribute('aria-pressed', String(item.done));
         btn.innerHTML = `
-          <span class="today-stone-wrap">${createStoneSVG(item.seed, { hollow: !item.done })}</span>
+          <span class="today-stone-wrap">${item.done ? createRealStoneHTML(item.stoneIdx) : createHollowSVG(4000 + idx * 59)}</span>
           <span class="today-text">
             <span class="today-name">${item.name}</span>
             <span class="today-meta">${item.meta}</span>
@@ -1267,7 +1044,7 @@
         `;
         btn.addEventListener('click', () => {
           item.done = !item.done;
-          if (item.done) item.seed = Math.floor(Math.random() * 999999) + 31;
+          if (item.done) item.stoneIdx = (nextStoneCursor = (nextStoneCursor + 11) % TOTAL_STONES);
           renderToday();
         });
         return btn;
@@ -1277,21 +1054,13 @@
     function renderTray() {
       const trayEl = document.getElementById('riverbed-tray');
       trayEl.className = `riverbed-tray ${atlasCount > 24 ? 'riverbed-tray--atlas' : ''}`.trim();
-      document.getElementById('atlas-title').textContent = `${atlasCount} Unique Desert River Stone Designs`;
+      document.getElementById('atlas-title').textContent = `${atlasCount} Unique Nano Banana River Stones`;
 
-      // Stratified permutation so every mineral family × pattern × shape combination appears evenly with zero clones
       const stones = [];
       for (let i = 0; i < atlasCount; i++) {
         const wrap = document.createElement('div');
         wrap.className = 'tray-stone';
-        const famIdx = (i + traySeedBase) % STONE_FAMILIES.length;
-        const patIdx = (Math.floor(i / STONE_FAMILIES.length) + i) % 6;
-        const shpIdx = (Math.floor(i / 6) + traySeedBase) % SHAPE_ARCHETYPES.length;
-        wrap.innerHTML = createStoneSVG(traySeedBase + i * 7919 + 131, {
-          familyIdx: famIdx,
-          patternIdx: patIdx,
-          shapeIdx: shpIdx
-        });
+        wrap.innerHTML = createRealStoneHTML(atlasOrder[i]);
         stones.push(wrap);
       }
       trayEl.replaceChildren(...stones);
@@ -1312,23 +1081,79 @@
     });
 
     document.getElementById('shuffle-stones-btn').addEventListener('click', () => {
-      traySeedBase = Math.floor(Math.random() * 900000) + 1000;
+      for (let i = atlasOrder.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [atlasOrder[i], atlasOrder[j]] = [atlasOrder[j], atlasOrder[i]];
+      }
       renderTray();
     });
+
+    /* ============================================================
+       CURRENT VS. VISION COMPARISON RENDERER
+       ============================================================ */
+    function openLightboxRaw({ src, alt, title, caption }) {
+      lbImg.src = src;
+      lbImg.alt = alt || title;
+      lbTitle.textContent = title;
+      lbCaption.textContent = caption;
+      dialog.showModal();
+    }
+
+    function renderComparisons() {
+      compareStack.replaceChildren(...DATA.comparisons.map((cmp) => {
+        const card = document.createElement('article');
+        card.className = 'compare-card';
+        card.innerHTML = `
+          <div class="compare-head">
+            <h3 class="compare-title">${cmp.surface}</h3>
+            <span class="compare-badge">Current Live vs. River Stone Vision</span>
+          </div>
+          <div class="compare-pair">
+            <div class="compare-side">
+              <div class="compare-label"><span>Current App (Demo Sandbox)</span><span>Before</span></div>
+              <button type="button" class="pin-trigger compare-img-wrap" data-side="current">
+                <img class="compare-img" src="${cmp.currentSrc}" alt="${cmp.currentAlt}" loading="lazy">
+              </button>
+            </div>
+            <div class="compare-side">
+              <div class="compare-label compare-label--vision"><span>River Stone Vision</span><span>Target Direction</span></div>
+              <button type="button" class="pin-trigger compare-img-wrap" data-side="vision">
+                <img class="compare-img" src="${cmp.visionSrc}" alt="${cmp.visionAlt}" loading="lazy">
+              </button>
+            </div>
+          </div>
+          <div class="compare-notes">
+            <div class="compare-keep">
+              <h4>What Must Work on This Page</h4>
+              <ul>${cmp.mustKeep.map((line) => `<li>${line}</li>`).join('')}</ul>
+            </div>
+            <div class="compare-question">
+              <h4>Design Decision to Lock In</h4>
+              <p>${cmp.openQuestion}</p>
+            </div>
+          </div>
+        `;
+        card.querySelector('[data-side="current"]').addEventListener('click', () => openLightboxRaw({
+          src: cmp.currentSrc,
+          alt: cmp.currentAlt,
+          title: `${cmp.surface} — Current Live App (Sanitized Demo)`,
+          caption: `Key functions on this page: ${cmp.mustKeep.join(' · ')}`
+        }));
+        card.querySelector('[data-side="vision"]').addEventListener('click', () => openLightboxRaw({
+          src: cmp.visionSrc,
+          alt: cmp.visionAlt,
+          title: `${cmp.surface} — River Stone Vision Direction`,
+          caption: cmp.openQuestion
+        }));
+        return card;
+      }));
+    }
 
     /* ============================================================
        VISION BOARD & VAULT ARCHIVE
        ============================================================ */
     function getStatus(item) {
       return draftStatus.has(item.id) ? draftStatus.get(item.id) : item.status;
-    }
-
-    function openLightbox(item) {
-      lbImg.src = item.src;
-      lbImg.alt = item.alt || item.title;
-      lbTitle.textContent = item.title;
-      lbCaption.textContent = item.why;
-      dialog.showModal();
     }
 
     function createCard(item, { showControls = false, isFirstVision = false } = {}) {
@@ -1346,7 +1171,12 @@
         const trigger = document.createElement('button');
         trigger.type = 'button';
         trigger.className = 'pin-trigger';
-        trigger.addEventListener('click', () => openLightbox(item));
+        trigger.addEventListener('click', () => openLightboxRaw({
+          src: item.src,
+          alt: item.alt || item.title,
+          title: item.title,
+          caption: item.why
+        }));
 
         const img = document.createElement('img');
         img.className = 'pin-media';
@@ -1354,11 +1184,8 @@
         img.alt = item.alt || item.title;
         if (item.width) img.width = item.width;
         if (item.height) img.height = item.height;
-        if (isFirstVision) {
-          img.setAttribute('fetchpriority', 'high');
-        } else {
-          img.loading = 'lazy';
-        }
+        if (isFirstVision) img.setAttribute('fetchpriority', 'high');
+        else img.loading = 'lazy';
 
         trigger.appendChild(img);
         fig.appendChild(trigger);
@@ -1380,7 +1207,7 @@
         badge.className = `status-badge ${currentStatus === 'vision' ? 'status-badge--vision' : ''}`.trim();
         badge.textContent = currentStatus === 'vision'
           ? 'On Vision'
-          : (item.category === 'real-pick' ? 'Real Photo Pick' : 'Parked in Vault');
+          : (item.category === 'real-pick' ? 'Real Photo Pick' : (item.category === 'stone-sheet' ? 'Master Stone Sheet' : 'Parked in Vault'));
         meta.appendChild(badge);
       } else {
         const tag = document.createElement('span');
@@ -1421,11 +1248,8 @@
         toggleBtn.textContent = currentStatus === 'vision' ? 'Park in Vault' : 'Pin to Vision';
         toggleBtn.addEventListener('click', () => {
           const next = currentStatus === 'vision' ? 'vault' : 'vision';
-          if (next === item.status) {
-            draftStatus.delete(item.id);
-          } else {
-            draftStatus.set(item.id, next);
-          }
+          if (next === item.status) draftStatus.delete(item.id);
+          else draftStatus.set(item.id, next);
           renderAll();
         });
         footer.appendChild(toggleBtn);
@@ -1441,23 +1265,20 @@
       document.getElementById('board-title').textContent = DATA.vision.title;
       document.getElementById('vision-statement').textContent = DATA.vision.statement;
 
-      const wordsEl = document.getElementById('anchor-words');
-      wordsEl.replaceChildren(...DATA.vision.anchorWords.map((word) => {
+      document.getElementById('anchor-words').replaceChildren(...DATA.vision.anchorWords.map((word) => {
         const chip = document.createElement('span');
         chip.className = 'word-chip';
         chip.textContent = word;
         return chip;
       }));
 
-      const thisEl = document.getElementById('this-list');
-      thisEl.replaceChildren(...DATA.vision.thisList.map((txt) => {
+      document.getElementById('this-list').replaceChildren(...DATA.vision.thisList.map((txt) => {
         const li = document.createElement('li');
         li.textContent = txt;
         return li;
       }));
 
-      const notThisEl = document.getElementById('not-this-list');
-      notThisEl.replaceChildren(...DATA.vision.notThisList.map((txt) => {
+      document.getElementById('not-this-list').replaceChildren(...DATA.vision.notThisList.map((txt) => {
         const li = document.createElement('li');
         li.textContent = txt;
         return li;
@@ -1496,11 +1317,13 @@
       const visionItems = DATA.items.filter((item) => getStatus(item) === 'vision');
       const uiItems = visionItems.filter((item) => item.group === 'ui-concept');
       const natureItems = visionItems.filter((item) => item.group !== 'ui-concept');
+      const stoneSheetItems = DATA.items.filter((item) => item.category === 'stone-sheet');
       const realPickItems = DATA.items.filter((item) => item.category === 'real-pick');
-      const parkedOther = DATA.items.filter((item) => getStatus(item) === 'vault' && item.category !== 'real-pick');
+      const parkedOther = DATA.items.filter((item) => getStatus(item) === 'vault' && !item.category);
 
       tabVault.textContent = `Vault Archive (${DATA.items.length})`;
       document.querySelector('[data-filter="all"]').textContent = `All (${DATA.items.length})`;
+      document.querySelector('[data-filter="stone-sheet"]').textContent = `Master Stone Sheets (${stoneSheetItems.length})`;
       document.querySelector('[data-filter="real-pick"]').textContent = `Real Photo Picks (${realPickItems.length})`;
       document.querySelector('[data-filter="vision"]').textContent = `On Vision (${visionItems.length})`;
       document.querySelector('[data-filter="vault"]').textContent = `Parked / Baselines (${parkedOther.length})`;
@@ -1515,9 +1338,10 @@
 
       const filtered = DATA.items.filter((item) => {
         if (activeFilter === 'all') return true;
+        if (activeFilter === 'stone-sheet') return item.category === 'stone-sheet';
         if (activeFilter === 'real-pick') return item.category === 'real-pick';
         if (activeFilter === 'vision') return getStatus(item) === 'vision';
-        return getStatus(item) === 'vault' && item.category !== 'real-pick';
+        return getStatus(item) === 'vault' && !item.category;
       });
 
       if (filtered.length === 0) {
@@ -1545,17 +1369,20 @@
     }
 
     function switchTab(view, filterKey = null) {
-      const isVision = view === 'vision';
-      tabVision.setAttribute('aria-selected', String(isVision));
-      tabVault.setAttribute('aria-selected', String(!isVision));
-      panelVision.hidden = !isVision;
-      panelVault.hidden = isVision;
+      tabVision.setAttribute('aria-selected', String(view === 'vision'));
+      tabCompare.setAttribute('aria-selected', String(view === 'compare'));
+      tabVault.setAttribute('aria-selected', String(view === 'vault'));
+      panelVision.hidden = view !== 'vision';
+      panelCompare.hidden = view !== 'compare';
+      panelVault.hidden = view !== 'vault';
       if (filterKey) setFilter(filterKey);
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
     tabVision.addEventListener('click', () => switchTab('vision'));
+    tabCompare.addEventListener('click', () => switchTab('compare'));
     tabVault.addEventListener('click', () => switchTab('vault'));
+    document.getElementById('jump-compare-btn').addEventListener('click', () => switchTab('compare'));
     document.getElementById('jump-picks-btn').addEventListener('click', () => switchTab('vault', 'real-pick'));
 
     document.querySelectorAll('[data-filter]').forEach((btn) => {
@@ -1567,8 +1394,7 @@
       draftStatus.forEach((nextStatus, id) => {
         const item = DATA.items.find((i) => i.id === id);
         if (!item) return;
-        const action = nextStatus === 'vision' ? 'Pin to Vision' : 'Park in Vault';
-        lines.push(`- ${action}: ${item.title}`);
+        lines.push(`- ${nextStatus === 'vision' ? 'Pin to Vision' : 'Park in Vault'}: ${item.title}`);
       });
       try {
         await navigator.clipboard.writeText(lines.join('\n'));
@@ -1601,6 +1427,7 @@
     }
 
     renderStatic();
+    renderComparisons();
     renderStudio();
     renderToday();
     renderTray();

@@ -1,33 +1,91 @@
 window.NYRO_BOARD = {
   "project": "Nyro",
-  "version": "0.5",
+  "version": "0.6",
   "updated": "2026-12-29",
   "driveVaultUrl": "https://drive.google.com/drive/folders/1Ms9Ii253asQcY9GWrjKJ9a-oGyEm2f4O",
   "vision": {
-    "eyebrow": "App Vision Board \u00b7 v0.5",
+    "eyebrow": "App Vision Board \u00b7 v0.6",
     "title": "Nyro",
-    "statement": "An app that feels like picking up sun-warmed river stones along an Arizona canyon floor \u2014 grounded, tactile, effortless to scan, where every completed item earns one of 100+ unique stones.",
+    "statement": "An app that feels like picking up sun-warmed river stones along an Arizona canyon floor \u2014 grounded, tactile, effortless to scan, where every completed item earns one of 108 real-texture unique stones.",
     "anchorWords": [
       "Grounded",
       "River-Worn",
-      "100+ Unique Stones",
+      "108 Real Stones",
       "Flowing",
       "Warm-Dark",
       "Tactile"
     ],
     "thisList": [
       "Arizona red-rock warmth: terracotta, deep sienna, sun ochre, and warm tan sandstone",
-      "100+ unique water-worn river stone designs \u2014 no two adjacent completions feel cloned",
-      "Unified across every surface: Today, Habits, Workout, Calendar, Journal, AI Guide & Desktop",
+      "108 real photographic-texture river stone sprites (Nano Banana) \u2014 zero cheap vector look, zero clones",
+      "Side-by-side comparison against current live pages so real product functionality never gets lost to aesthetics",
       "Soft satin mineral lighting, organic silhouettes, and faint canyon contour backdrops"
     ],
     "notThisList": [
-      "Flat single-color blobs or a tiny pool of 4\u20135 repeated stone molds",
-      "Busy photographic gravel noise that turns muddy at tiny mobile sizes",
+      "Flat single-color blobs, cartoon vector gradients, or 4\u20135 repeated stone molds",
+      "Pretty concept screens that forget real daily workflows (4-state habits, HR zones, quick tasks, type-to-journal)",
       "Cold pure-black neon or generic electric-blue glassmorphism",
       "Cramped boxed grids, heavy borders, or cluttered toggle walls"
     ]
   },
+  "comparisons": [
+    {
+      "id": "cmp-habits",
+      "surface": "Habits & Consistency",
+      "currentSrc": "vault/media/current/current-habits.png",
+      "currentAlt": "Current live Habits screen in sandbox demo showing 89% Consistency, 7d/30d/90d tabs, Daily Rhythm bars, and Spotlight habit detail",
+      "visionSrc": "vault/media/river-stone-ui-concept.jpg",
+      "visionAlt": "River Stone vision concept showing 73% done in last 7 days, stacked desert river stone cairns, and habit rows",
+      "mustKeep": [
+        "7d / 30d / 90d timeframe switch and overall consistency %",
+        "4 habit states (Done, Half/Some, Paused, Missed) so streaks aren't brittle",
+        "Per-habit spotlight drilldown + quick state correction"
+      ],
+      "openQuestion": "How should Half/Some and Paused look as river stones (e.g., smaller flat pebble or muted misted stone) so 4-state clarity stays instant?"
+    },
+    {
+      "id": "cmp-today",
+      "surface": "Today Home",
+      "currentSrc": "vault/media/current/current-today.png",
+      "currentAlt": "Current live Today screen in sandbox demo showing Today/Habits/Tasks tabs, upcoming event banner, Quick Habits, Deep Work, Gym, and floating AI button",
+      "visionSrc": "vault/media/ui-desktop-dashboard.jpg",
+      "visionAlt": "River Stone vision overview showing Today checklist with unique 3D river stones, Weekly Stacked Cairn chart, AI Guide, and Upcoming timeline",
+      "mustKeep": [
+        "Top navigation (Today / Habits / Tasks) + compact upcoming calendar banner",
+        "Quick Habits 1-tap row + auto-collapsing completed count ('4 completed')",
+        "Persistent 1-tap floating Cairn AI companion access"
+      ],
+      "openQuestion": "Should completed Today rows collapse cleanly into a tiny stone-pile counter at the bottom while active items show hollow sockets?"
+    },
+    {
+      "id": "cmp-workout",
+      "surface": "Workout & Timers",
+      "currentSrc": "vault/media/current/current-workout.png",
+      "currentAlt": "Current live Workout screen in sandbox demo showing 45:00 Zone 2 Cardio timer, Bike Z2, live heart-rate range bar 126-138, Start and Finish",
+      "visionSrc": "vault/media/ui-workout-timer.jpg",
+      "visionAlt": "River Stone vision concept for Strength showing Incline Dumbbell Press, 01:45 glowing terracotta rest ring, and 4 tactile set stone slots",
+      "mustKeep": [
+        "Both modes cleanly supported: Strength sets/rest timer AND Zone 2 Cardio HR range bar",
+        "Instant high-contrast glanceability mid-workout (big timer, Start/Finish/Skip)",
+        "Quick unit/weight/rep logging without tiny fiddly inputs"
+      ],
+      "openQuestion": "In Zone 2 Cardio, how do we keep live in-zone vs. too-high HR feedback readable at arm's length using warm earth tones?"
+    },
+    {
+      "id": "cmp-journal",
+      "surface": "Voice Journal",
+      "currentSrc": "vault/media/current/current-journal.png",
+      "currentAlt": "Current live Journal screen in sandbox demo showing 0:00/5:00 recorder, central mic button, Entries button, camera icon, and Type entry instead",
+      "visionSrc": "vault/media/ui-journal-voice.jpg",
+      "visionAlt": "River Stone vision concept for Voice Journal showing glowing terracotta desert-wave audio ribbons, 02:14 listening timer, and Evening Reflection mood stones",
+      "mustKeep": [
+        "Zero-friction 1-tap mic start with 5:00 recording cap and playback review",
+        "Quiet-space fallback ('Type entry instead'), Entries archive, and quick photo attach",
+        "Floating Cairn AI access right from reflection"
+      ],
+      "openQuestion": "Keep the recording view dead-simple (just the desert-wave audio ribbon + timer + Type fallback) and show mood stones only after saving?"
+    }
+  ],
   "palette": [
     {
       "name": "Obsidian",
@@ -224,6 +282,70 @@ window.NYRO_BOARD = {
       "addedDate": "2026-12-29"
     },
     {
+      "id": "stones-sheet-1",
+      "type": "image",
+      "status": "vault",
+      "category": "stone-sheet",
+      "layout": "portrait",
+      "title": "Nano Banana Sheet 1 \u2014 30 Terracotta & Sienna Stones",
+      "tag": "Master Stone Sheet",
+      "why": "30 unique water-tumbled terracotta, deep sienna, and canyon jasper stones rendered by Nano Banana and sliced into the live 108-stone WebP sprite atlas.",
+      "src": "vault/media/stones-sheet-1-terracotta.jpg",
+      "alt": "30 unique photorealistic terracotta and deep sienna river stones arranged in a 5x6 studio grid on obsidian",
+      "width": 864,
+      "height": 1152,
+      "addedBy": "Nano Banana",
+      "addedDate": "2026-12-29"
+    },
+    {
+      "id": "stones-sheet-2",
+      "type": "image",
+      "status": "vault",
+      "category": "stone-sheet",
+      "layout": "portrait",
+      "title": "Nano Banana Sheet 2 \u2014 30 Sun Ochre & Sandstone Stones",
+      "tag": "Master Stone Sheet",
+      "why": "30 unique golden sandstone, honey agate, and warm tan limestone stones rendered by Nano Banana and sliced into the live 108-stone WebP sprite atlas.",
+      "src": "vault/media/stones-sheet-2-sandstone.jpg",
+      "alt": "30 unique photorealistic sun ochre and warm tan sandstone river stones arranged in a 5x6 studio grid on obsidian",
+      "width": 864,
+      "height": 1152,
+      "addedBy": "Nano Banana",
+      "addedDate": "2026-12-29"
+    },
+    {
+      "id": "stones-sheet-3",
+      "type": "image",
+      "status": "vault",
+      "category": "stone-sheet",
+      "layout": "portrait",
+      "title": "Nano Banana Sheet 3 \u2014 30 Canyon Earth & Rose Quartzite Stones",
+      "tag": "Master Stone Sheet",
+      "why": "30 unique dusty rose quartzite, warm taupe, burnt umber, and stratified canyon stones rendered by Nano Banana and sliced into the live 108-stone WebP sprite atlas.",
+      "src": "vault/media/stones-sheet-3-earth.jpg",
+      "alt": "30 unique photorealistic rose quartzite, taupe, and canyon earth river stones arranged in a 5x6 studio grid on obsidian",
+      "width": 864,
+      "height": 1152,
+      "addedBy": "Nano Banana",
+      "addedDate": "2026-12-29"
+    },
+    {
+      "id": "stones-sheet-4",
+      "type": "image",
+      "status": "vault",
+      "category": "stone-sheet",
+      "layout": "portrait",
+      "title": "Nano Banana Sheet 4 \u2014 30 Basalt & Veined Slate Stones",
+      "tag": "Master Stone Sheet",
+      "why": "30 unique smoky basalt, quartz-veined creek slate, and speckled river granite stones rendered by Nano Banana (18 cleanest high-contrast cuts included in the live 108-stone atlas).",
+      "src": "vault/media/stones-sheet-4-basalt.jpg",
+      "alt": "30 unique photorealistic dark basalt and quartz-veined river stones arranged in a 5x6 studio grid on obsidian",
+      "width": 864,
+      "height": 1152,
+      "addedBy": "Nano Banana",
+      "addedDate": "2026-12-29"
+    },
+    {
       "id": "real-az-wave-trough",
       "type": "image",
       "status": "vault",
@@ -374,7 +496,7 @@ window.NYRO_BOARD = {
       "layout": "portrait",
       "title": "Parked \u2014 Early Lighting Study (Too Repetitive)",
       "tag": "Archived Study",
-      "why": "Good satin finish reference, but parked in the Vault because it repeated ~5 stone molds. Replaced on the Vision Board by the live 108-Unique-Stone Atlas.",
+      "why": "Good satin finish reference, but parked in the Vault because it repeated ~5 stone molds. Replaced by the 108 Real Nano Banana Stone Atlas.",
       "src": "vault/media/river-stone-specimens.jpg",
       "alt": "Early lighting study grid of desert river stone tokens on obsidian",
       "width": 864,
