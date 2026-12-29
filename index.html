@@ -26,14 +26,14 @@
       --bg: var(--obsidian);
       --surface: var(--basalt);
       --surface-hover: var(--basalt-elevated);
-      --border: rgba(242, 229, 213, 0.11);
+      --border: rgba(226, 200, 169, 0.12);
       --text: var(--cream);
       --text-muted: var(--sand-muted);
       --accent: var(--terracotta);
       --accent-soft: var(--ochre);
       --pill-bg: rgba(227, 148, 83, 0.12);
       --pill-border: rgba(227, 148, 83, 0.28);
-      --muted-pill-bg: rgba(242, 229, 213, 0.06);
+      --muted-pill-bg: rgba(226, 200, 169, 0.06);
 
       @media (prefers-color-scheme: light) {
         --bg: var(--paper);
@@ -53,14 +53,14 @@
         --bg: light-dark(var(--paper), var(--obsidian));
         --surface: light-dark(var(--paper-card), var(--basalt));
         --surface-hover: light-dark(var(--paper-elevated), var(--basalt-elevated));
-        --border: light-dark(rgba(30, 24, 20, 0.12), rgba(242, 229, 213, 0.11));
+        --border: light-dark(rgba(30, 24, 20, 0.12), rgba(226, 200, 169, 0.12));
         --text: light-dark(var(--ink), var(--cream));
         --text-muted: light-dark(var(--ink-muted), var(--sand-muted));
         --accent: light-dark(#b34822, var(--terracotta));
         --accent-soft: light-dark(#9c4a1a, var(--ochre));
         --pill-bg: light-dark(rgba(179, 72, 34, 0.09), rgba(227, 148, 83, 0.12));
         --pill-border: light-dark(rgba(179, 72, 34, 0.24), rgba(227, 148, 83, 0.28));
-        --muted-pill-bg: light-dark(rgba(30, 24, 20, 0.06), rgba(242, 229, 213, 0.06));
+        --muted-pill-bg: light-dark(rgba(30, 24, 20, 0.06), rgba(226, 200, 169, 0.06));
       }
 
       color-scheme: dark light;
@@ -168,7 +168,8 @@
     .pin-trigger:focus-visible,
     .swatch:focus-visible,
     .close-btn:focus-visible,
-    .ext-btn:focus-visible {
+    .ext-btn:focus-visible,
+    .stone-slot:focus-visible {
       outline: 2px solid var(--accent-soft);
       outline-offset: 2px;
     }
@@ -292,6 +293,235 @@
       color: var(--text-muted);
     }
 
+    /* Live Interactive River Stone Studio */
+    .stone-studio {
+      position: relative;
+      overflow: hidden;
+      background: #141210;
+      color: #e2c8a9;
+      border: 1px solid rgba(226, 200, 169, 0.16);
+      border-radius: 22px;
+      padding: 1.35rem 1.15rem;
+      display: grid;
+      gap: 1.5rem;
+      box-shadow: 0 18px 46px rgba(0, 0, 0, 0.24);
+    }
+
+    .studio-contours {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      opacity: 0.22;
+    }
+
+    .studio-grid {
+      position: relative;
+      z-index: 1;
+      display: grid;
+      gap: 1.5rem;
+    }
+
+    .studio-phone {
+      background: rgba(33, 28, 25, 0.56);
+      border: 1px solid rgba(226, 200, 169, 0.1);
+      border-radius: 18px;
+      padding: 1.15rem 1rem 1.2rem;
+      display: grid;
+      gap: 1.15rem;
+    }
+
+    .studio-metric {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .studio-pct {
+      font-size: clamp(2rem, 1.6rem + 1.8vw, 2.75rem);
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      line-height: 1;
+      color: #e2c8a9;
+    }
+
+    .studio-pct-sub {
+      font-size: 0.84rem;
+      color: #a89179;
+      text-align: right;
+    }
+
+    .cairn-chart {
+      display: grid;
+      grid-template-columns: repeat(7, minmax(0, 1fr));
+      align-items: end;
+      gap: 0.25rem;
+      min-height: 112px;
+      padding-bottom: 0.55rem;
+      border-bottom: 1px solid rgba(226, 200, 169, 0.12);
+    }
+
+    .cairn-col {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 0.35rem;
+    }
+
+    .cairn-stack {
+      display: flex;
+      flex-direction: column-reverse;
+      align-items: center;
+      min-height: 82px;
+      justify-content: flex-start;
+    }
+
+    .cairn-pebble {
+      width: 30px;
+      height: 19px;
+      margin-top: -3px;
+      filter: drop-shadow(0 2px 3px rgba(0, 0, 0, 0.55));
+      transition: transform 200ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .cairn-day {
+      font-size: 0.72rem;
+      font-weight: 600;
+      color: #9f8a74;
+    }
+
+    .cairn-day--today {
+      color: #e2c8a9;
+    }
+
+    .habit-matrix {
+      display: grid;
+      gap: 0.65rem;
+    }
+
+    .habit-row {
+      display: grid;
+      grid-template-columns: minmax(76px, 96px) repeat(7, minmax(0, 1fr));
+      align-items: center;
+      gap: 0.25rem;
+    }
+
+    .habit-label {
+      font-size: 0.8rem;
+      font-weight: 550;
+      color: #d9c3a7;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .stone-slot {
+      appearance: none;
+      border: 0;
+      background: transparent;
+      padding: 0;
+      margin: 0 auto;
+      width: 34px;
+      height: 34px;
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      transition: transform 160ms ease;
+    }
+
+    .stone-slot:hover {
+      transform: scale(1.08);
+    }
+
+    .stone-slot:active {
+      transform: scale(0.92);
+    }
+
+    .stone-svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+      overflow: visible;
+    }
+
+    .stone-svg--filled {
+      filter: drop-shadow(0 3px 4px rgba(0, 0, 0, 0.58));
+      animation: settle 220ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    @keyframes settle {
+      0% { transform: scale(0.74) translateY(-4px); opacity: 0.4; }
+      70% { transform: scale(1.06) translateY(0); opacity: 1; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+
+    .studio-tray {
+      display: grid;
+      gap: 0.9rem;
+      align-content: start;
+    }
+
+    .studio-tray-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+    }
+
+    .studio-tray-title {
+      margin: 0;
+      font-size: 0.95rem;
+      font-weight: 650;
+      color: #e2c8a9;
+    }
+
+    .studio-tray-sub {
+      margin: 0.2rem 0 0;
+      font-size: 0.8rem;
+      color: #a89179;
+    }
+
+    .studio-btn {
+      appearance: none;
+      font: inherit;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: #fff6ec;
+      background: #c85a32;
+      border: 1px solid rgba(227, 148, 83, 0.35);
+      border-radius: 999px;
+      padding: 0.45rem 0.95rem;
+      cursor: pointer;
+    }
+
+    .studio-btn:hover {
+      filter: brightness(1.08);
+    }
+
+    .riverbed-tray {
+      display: grid;
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+      gap: 0.55rem;
+      padding: 0.95rem;
+      border-radius: 16px;
+      background: rgba(33, 28, 25, 0.52);
+      border: 1px solid rgba(226, 200, 169, 0.09);
+    }
+
+    .tray-stone {
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      max-width: 52px;
+      margin: 0 auto;
+      display: grid;
+      place-items: center;
+      filter: drop-shadow(0 4px 5px rgba(0, 0, 0, 0.55));
+    }
+
     /* Gallery Cards */
     .gallery {
       display: grid;
@@ -344,6 +574,10 @@
 
     .pin--portrait .pin-media {
       aspect-ratio: 3 / 4;
+    }
+
+    .pin--landscape .pin-media {
+      aspect-ratio: 4 / 3;
     }
 
     .pin-body {
@@ -727,6 +961,10 @@
         gap: 1.1rem;
       }
 
+      .stone-studio {
+        padding: 1.75rem;
+      }
+
       .gallery {
         grid-template-columns: repeat(2, minmax(0, 1fr));
         gap: 1.25rem;
@@ -744,6 +982,13 @@
         flex-direction: row;
         align-items: center;
         justify-content: space-between;
+      }
+    }
+
+    @media (min-width: 880px) {
+      .studio-grid {
+        grid-template-columns: 1.12fr 0.88fr;
+        align-items: start;
       }
     }
 
@@ -800,6 +1045,45 @@
           </div>
         </section>
 
+        <!-- LIVE INTERACTIVE RIVER STONE STUDIO -->
+        <section aria-labelledby="studio-heading">
+          <div class="section-head">
+            <h2 id="studio-heading">Live River Stone Preview (True Phone Scale)</h2>
+            <p class="section-hint">Tap any stone slot to add or lift a unique procedural stone</p>
+          </div>
+          <div class="stone-studio">
+            <svg class="studio-contours" viewBox="0 0 900 420" preserveAspectRatio="none" aria-hidden="true">
+              <path d="M-40,90 C140,20 260,180 460,110 C660,40 760,160 940,80" fill="none" stroke="#c85a32" stroke-width="1.2"/>
+              <path d="M-40,145 C160,75 290,230 490,155 C690,80 780,210 940,140" fill="none" stroke="#e39453" stroke-width="1"/>
+              <path d="M-40,220 C130,150 310,300 510,225 C710,150 810,275 940,210" fill="none" stroke="#c85a32" stroke-width="1.1"/>
+              <path d="M-40,305 C170,240 340,380 540,300 C740,220 820,340 940,295" fill="none" stroke="#e2c8a9" stroke-width="0.9"/>
+              <path d="M-40,375 C180,320 350,430 580,360 C760,305 840,400 940,365" fill="none" stroke="#7a2e1d" stroke-width="1.2"/>
+            </svg>
+
+            <div class="studio-grid">
+              <div class="studio-phone">
+                <div class="studio-metric">
+                  <span id="studio-pct" class="studio-pct">71%</span>
+                  <span class="studio-pct-sub">done in the<br>last 7 days</span>
+                </div>
+                <div id="cairn-chart" class="cairn-chart" aria-label="Weekly stacked stone cairn chart"></div>
+                <div id="habit-matrix" class="habit-matrix" aria-label="Interactive habit river stone grid"></div>
+              </div>
+
+              <div class="studio-tray">
+                <div class="studio-tray-head">
+                  <div>
+                    <h3 class="studio-tray-title">Unique Stone Generator</h3>
+                    <p class="studio-tray-sub">Every stone varies shape, strata, veins &amp; satin finish</p>
+                  </div>
+                  <button id="shuffle-stones-btn" class="studio-btn" type="button">Shuffle Stones</button>
+                </div>
+                <div id="riverbed-tray" class="riverbed-tray" aria-label="24 procedurally generated unique river stones"></div>
+              </div>
+            </div>
+          </div>
+        </section>
+
         <section aria-labelledby="vision-visuals-heading">
           <div class="section-head">
             <h2 id="vision-visuals-heading">Chosen Visuals</h2>
@@ -818,12 +1102,12 @@
 
         <section class="collab-strip" aria-labelledby="collab-heading">
           <div class="collab-copy">
-            <h2 id="collab-heading">Collaborate Without Losing Anything</h2>
-            <p>Drop photos, screenshots, or links into the shared Drive Vault — every input stays archived permanently while we hone the Vision Board together.</p>
+            <h2 id="collab-heading">Real Photo Picks &amp; Shared Vault</h2>
+            <p>Browse 8 real river stone &amp; Arizona canyon photos waiting in the Vault, or drop new screenshots and links into our shared Drive folder.</p>
           </div>
           <div class="collab-buttons">
-            <a id="drive-vault-link" class="ext-btn" href="#" target="_blank" rel="noopener noreferrer">Open Shared Drive Vault ↗</a>
-            <button id="jump-vault-btn" class="pill-btn" type="button">Browse Vault Archive</button>
+            <button id="jump-picks-btn" class="ext-btn" type="button">Browse Real Photo Picks</button>
+            <a id="drive-vault-link" class="pill-btn" href="#" target="_blank" rel="noopener noreferrer" style="text-decoration:none;display:inline-flex;align-items:center;">Open Shared Drive Vault ↗</a>
           </div>
         </section>
       </div>
@@ -834,13 +1118,14 @@
       <div class="view-stack">
         <section class="vault-banner" aria-label="Vault overview">
           <p>
-            <strong>Never-Delete Archive.</strong> Every photo, raw link, and exploration ever shared stays saved here permanently. Moving an item off the Vision Board simply parks it in the Vault so we can always pull it back.
+            <strong>Never-Delete Archive &amp; Photo Picker.</strong> Every photo, real reference candidate, and exploration stays saved here permanently. Tap <strong>Pin to Vision</strong> on any real photo you want promoted, then tap <strong>Copy Notes</strong> to lock it in.
           </p>
           <div class="vault-actions">
             <div class="filter-row" role="group" aria-label="Filter vault items">
               <button class="pill-btn" type="button" data-filter="all" aria-pressed="true">All</button>
+              <button class="pill-btn" type="button" data-filter="real-pick" aria-pressed="false">Real Photo Picks</button>
               <button class="pill-btn" type="button" data-filter="vision" aria-pressed="false">On Vision</button>
-              <button class="pill-btn" type="button" data-filter="vault" aria-pressed="false">Parked / Raw Refs</button>
+              <button class="pill-btn" type="button" data-filter="vault" aria-pressed="false">Parked / Baselines</button>
             </div>
             <a id="drive-vault-link-secondary" class="ext-btn" href="#" target="_blank" rel="noopener noreferrer">Drop New Inputs in Drive ↗</a>
           </div>
@@ -849,7 +1134,7 @@
         <section aria-labelledby="vault-grid-heading">
           <div class="section-head">
             <h2 id="vault-grid-heading">All Saved Inputs</h2>
-            <p class="section-hint">Toggle items to test curation &amp; copy notes back to the team</p>
+            <p class="section-hint">Tap any photo to zoom · Toggle Pin / Park to curate</p>
           </div>
           <div class="gallery" id="vault-gallery"></div>
         </section>
@@ -902,6 +1187,225 @@
     const lbCaption = document.getElementById('lightbox-caption');
     const lbClose = document.getElementById('lightbox-close');
 
+    /* ============================================================
+       PROCEDURAL RIVER STONE ENGINE
+       ============================================================ */
+    const STONE_FAMILIES = [
+      { name: 'terracotta', hi: '#e3875c', mid: '#c45831', lo: '#6d2511', vein: 'rgba(248, 224, 198, 0.36)', band: 'rgba(116, 36, 15, 0.34)' },
+      { name: 'sienna', hi: '#ae573d', mid: '#7d301e', lo: '#3d130a', vein: 'rgba(235, 196, 154, 0.34)', band: 'rgba(54, 17, 9, 0.38)' },
+      { name: 'ochre', hi: '#f2bf86', mid: '#d68944', lo: '#7d4418', vein: 'rgba(255, 241, 220, 0.38)', band: 'rgba(136, 70, 22, 0.3)' },
+      { name: 'sandstone', hi: '#f1e1cc', mid: '#d6b895', lo: '#8c6f4f', vein: 'rgba(255, 250, 242, 0.42)', band: 'rgba(148, 115, 81, 0.32)' },
+      { name: 'clay', hi: '#d47c54', mid: '#a34a29', lo: '#57200f', vein: 'rgba(245, 212, 180, 0.32)', band: 'rgba(92, 31, 14, 0.34)' },
+      { name: 'basalt', hi: '#787169', mid: '#4a433d', lo: '#201d1a', vein: 'rgba(226, 200, 169, 0.28)', band: 'rgba(20, 17, 15, 0.4)' }
+    ];
+
+    let stoneUid = 0;
+
+    function seededRng(seed) {
+      let s = (seed >>> 0) || 1;
+      return () => {
+        s = (s * 1664525 + 1013904223) >>> 0;
+        return s / 4294967296;
+      };
+    }
+
+    function buildOrganicPath(rng, rx, ry, cx, cy) {
+      const n = 8;
+      const pts = [];
+      for (let i = 0; i < n; i++) {
+        const a = (i / n) * Math.PI * 2;
+        const wobble = 0.86 + rng() * 0.24;
+        const flatBottom = (a > 0.35 * Math.PI && a < 0.65 * Math.PI) ? (0.9 + rng() * 0.08) : 1;
+        pts.push([
+          cx + Math.cos(a) * rx * wobble,
+          cy + Math.sin(a) * ry * wobble * flatBottom
+        ]);
+      }
+      let d = '';
+      for (let i = 0; i < n; i++) {
+        const p0 = pts[(i - 1 + n) % n];
+        const p1 = pts[i];
+        const p2 = pts[(i + 1) % n];
+        const p3 = pts[(i + 2) % n];
+        const cp1x = p1[0] + (p2[0] - p0[0]) / 6;
+        const cp1y = p1[1] + (p2[1] - p0[1]) / 6;
+        const cp2x = p2[0] - (p3[0] - p1[0]) / 6;
+        const cp2y = p2[1] - (p3[1] - p1[1]) / 6;
+        if (i === 0) d += `M ${p1[0].toFixed(2)} ${p1[1].toFixed(2)} `;
+        d += `C ${cp1x.toFixed(2)} ${cp1y.toFixed(2)}, ${cp2x.toFixed(2)} ${cp2y.toFixed(2)}, ${p2[0].toFixed(2)} ${p2[1].toFixed(2)} `;
+      }
+      return d + 'Z';
+    }
+
+    function createStoneSVG(seed, { hollow = false, flat = false } = {}) {
+      const rng = seededRng(seed);
+      const id = `st-${++stoneUid}`;
+      const rot = (rng() - 0.5) * (flat ? 10 : 22);
+      const rx = flat ? (38 + rng() * 6) : (34 + rng() * 8);
+      const ry = flat ? (21 + rng() * 4) : (26 + rng() * 7);
+      const pathD = buildOrganicPath(rng, rx, ry, 50, 50);
+
+      if (hollow) {
+        return `<svg class="stone-svg" viewBox="0 0 100 100" aria-hidden="true">
+          <g transform="rotate(${rot.toFixed(1)} 50 50)">
+            <path d="${pathD}" fill="rgba(226, 200, 169, 0.03)" stroke="rgba(226, 200, 169, 0.24)" stroke-width="3.2"/>
+          </g>
+        </svg>`;
+      }
+
+      const fam = STONE_FAMILIES[Math.floor(rng() * STONE_FAMILIES.length)];
+      const patternType = Math.floor(rng() * 3); // 0 = strata bands, 1 = hairline quartz vein, 2 = mineral speckles
+      let markings = '';
+
+      if (patternType === 0) {
+        const tilt = (rng() - 0.5) * 30;
+        const yOff = 26 + rng() * 14;
+        markings = `
+          <g transform="rotate(${tilt.toFixed(1)} 50 50)">
+            <path d="M 4 ${yOff.toFixed(1)} Q 50 ${(yOff + 10).toFixed(1)} 96 ${(yOff - 3).toFixed(1)}" fill="none" stroke="${fam.band}" stroke-width="${(6 + rng() * 5).toFixed(1)}" stroke-linecap="round"/>
+            <path d="M 4 ${(yOff + 16).toFixed(1)} Q 50 ${(yOff + 24).toFixed(1)} 96 ${(yOff + 13).toFixed(1)}" fill="none" stroke="${fam.vein}" stroke-width="${(2.6 + rng() * 2.4).toFixed(1)}" stroke-linecap="round"/>
+            <path d="M 4 ${(yOff + 29).toFixed(1)} Q 50 ${(yOff + 36).toFixed(1)} 96 ${(yOff + 26).toFixed(1)}" fill="none" stroke="${fam.band}" stroke-width="${(4 + rng() * 4).toFixed(1)}" stroke-linecap="round"/>
+          </g>`;
+      } else if (patternType === 1) {
+        const y1 = 22 + rng() * 56;
+        const y2 = 22 + rng() * 56;
+        const mx = 36 + rng() * 28;
+        const my = 32 + rng() * 36;
+        markings = `
+          <path d="M 10 ${y1.toFixed(1)} Q ${mx.toFixed(1)} ${my.toFixed(1)} 90 ${y2.toFixed(1)}" fill="none" stroke="${fam.vein}" stroke-width="2.4" stroke-linecap="round"/>
+          <path d="M ${mx.toFixed(1)} ${my.toFixed(1)} Q ${(mx + 14).toFixed(1)} ${(my + 16).toFixed(1)} 82 ${(y2 + 18).toFixed(1)}" fill="none" stroke="${fam.vein}" stroke-width="1.4" stroke-linecap="round" opacity="0.7"/>`;
+      } else {
+        const dots = [];
+        for (let i = 0; i < 7; i++) {
+          const dx = 22 + rng() * 56;
+          const dy = 26 + rng() * 48;
+          const dr = 1.4 + rng() * 2.5;
+          const fill = i % 2 === 0 ? fam.vein : fam.band;
+          dots.push(`<circle cx="${dx.toFixed(1)}" cy="${dy.toFixed(1)}" r="${dr.toFixed(1)}" fill="${fill}"/>`);
+        }
+        markings = dots.join('');
+      }
+
+      return `<svg class="stone-svg stone-svg--filled" viewBox="0 0 100 100" aria-hidden="true">
+        <defs>
+          <clipPath id="cp-${id}"><path d="${pathD}"/></clipPath>
+          <radialGradient id="g-${id}" cx="34%" cy="28%" r="74%">
+            <stop offset="0%" stop-color="${fam.hi}"/>
+            <stop offset="52%" stop-color="${fam.mid}"/>
+            <stop offset="100%" stop-color="${fam.lo}"/>
+          </radialGradient>
+          <radialGradient id="sh-${id}" cx="30%" cy="24%" r="48%">
+            <stop offset="0%" stop-color="rgba(255,248,238,0.34)"/>
+            <stop offset="65%" stop-color="rgba(255,248,238,0.04)"/>
+            <stop offset="100%" stop-color="rgba(255,248,238,0)"/>
+          </radialGradient>
+        </defs>
+        <g transform="rotate(${rot.toFixed(1)} 50 50)">
+          <path d="${pathD}" fill="url(#g-${id})"/>
+          <g clip-path="url(#cp-${id})">
+            ${markings}
+            <ellipse cx="42" cy="36" rx="${(rx * 0.72).toFixed(1)}" ry="${(ry * 0.54).toFixed(1)}" fill="url(#sh-${id})"/>
+          </g>
+          <path d="${pathD}" fill="none" stroke="rgba(255,240,224,0.12)" stroke-width="1.3"/>
+        </g>
+      </svg>`;
+    }
+
+    const DAYS = ['W', 'Th', 'F', 'Sa', 'Su', 'M', 'T'];
+    const HABITS = [
+      { name: 'Reading', done: [1, 1, 0, 1, 1, 1, 1] },
+      { name: 'Math Review', done: [1, 0, 1, 1, 1, 0, 0] },
+      { name: 'Stretching', done: [0, 1, 1, 1, 1, 1, 0] },
+      { name: 'Deep Work', done: [1, 1, 1, 1, 0, 1, 1] }
+    ];
+
+    const slotSeeds = HABITS.map((h, r) =>
+      h.done.map((_, c) => 104729 + r * 7919 + c * 1543)
+    );
+    let traySeedBase = 42013;
+
+    function renderStudio() {
+      const total = HABITS.length * DAYS.length;
+      let doneCount = 0;
+      HABITS.forEach((h) => h.done.forEach((v) => { if (v) doneCount++; }));
+      document.getElementById('studio-pct').textContent = `${Math.round((doneCount / total) * 100)}%`;
+
+      const cairnEl = document.getElementById('cairn-chart');
+      cairnEl.replaceChildren(...DAYS.map((day, dIdx) => {
+        const col = document.createElement('div');
+        col.className = 'cairn-col';
+
+        const stack = document.createElement('div');
+        stack.className = 'cairn-stack';
+        HABITS.forEach((h, rIdx) => {
+          if (!h.done[dIdx]) return;
+          const pebble = document.createElement('div');
+          pebble.className = 'cairn-pebble';
+          pebble.innerHTML = createStoneSVG(slotSeeds[rIdx][dIdx], { flat: true });
+          stack.appendChild(pebble);
+        });
+
+        const label = document.createElement('span');
+        label.className = `cairn-day ${dIdx === DAYS.length - 1 ? 'cairn-day--today' : ''}`.trim();
+        label.textContent = day;
+
+        col.append(stack, label);
+        return col;
+      }));
+
+      const matrixEl = document.getElementById('habit-matrix');
+      matrixEl.replaceChildren(...HABITS.map((habit, rIdx) => {
+        const row = document.createElement('div');
+        row.className = 'habit-row';
+
+        const name = document.createElement('span');
+        name.className = 'habit-label';
+        name.textContent = habit.name;
+        row.appendChild(name);
+
+        habit.done.forEach((filled, dIdx) => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'stone-slot';
+          btn.setAttribute('aria-label', `${habit.name} on ${DAYS[dIdx]}: ${filled ? 'completed stone' : 'open hollow'}`);
+          btn.setAttribute('aria-pressed', String(Boolean(filled)));
+          btn.innerHTML = createStoneSVG(slotSeeds[rIdx][dIdx], { hollow: !filled });
+          btn.addEventListener('click', () => {
+            if (habit.done[dIdx]) {
+              habit.done[dIdx] = 0;
+            } else {
+              habit.done[dIdx] = 1;
+              slotSeeds[rIdx][dIdx] = Math.floor(Math.random() * 999999) + 17;
+            }
+            renderStudio();
+          });
+          row.appendChild(btn);
+        });
+
+        return row;
+      }));
+    }
+
+    function renderTray() {
+      const trayEl = document.getElementById('riverbed-tray');
+      const stones = [];
+      for (let i = 0; i < 24; i++) {
+        const wrap = document.createElement('div');
+        wrap.className = 'tray-stone';
+        wrap.innerHTML = createStoneSVG(traySeedBase + i * 3571);
+        stones.push(wrap);
+      }
+      trayEl.replaceChildren(...stones);
+    }
+
+    document.getElementById('shuffle-stones-btn').addEventListener('click', () => {
+      traySeedBase = Math.floor(Math.random() * 900000) + 1000;
+      renderTray();
+    });
+
+    /* ============================================================
+       VISION BOARD & VAULT ARCHIVE
+       ============================================================ */
     function getStatus(item) {
       return draftStatus.has(item.id) ? draftStatus.get(item.id) : item.status;
     }
@@ -917,11 +1421,12 @@
     function createCard(item, { showControls = false, isFirstVision = false } = {}) {
       const currentStatus = getStatus(item);
       const fig = document.createElement('figure');
-      const layoutClass = item.type === 'image' && item.layout === 'hero' && !showControls
-        ? 'pin--hero'
-        : item.type === 'image'
-          ? (item.layout === 'hero' ? 'pin--hero' : 'pin--portrait')
-          : '';
+      let layoutClass = '';
+      if (item.type === 'image') {
+        if (item.layout === 'hero') layoutClass = 'pin--hero';
+        else if (item.layout === 'landscape') layoutClass = 'pin--landscape';
+        else layoutClass = 'pin--portrait';
+      }
       fig.className = `pin ${layoutClass}`.trim();
 
       if (item.type === 'image' && item.src) {
@@ -960,7 +1465,9 @@
       if (showControls) {
         const badge = document.createElement('span');
         badge.className = `status-badge ${currentStatus === 'vision' ? 'status-badge--vision' : ''}`.trim();
-        badge.textContent = currentStatus === 'vision' ? 'On Vision' : 'Parked in Vault';
+        badge.textContent = currentStatus === 'vision'
+          ? 'On Vision'
+          : (item.category === 'real-pick' ? 'Real Photo Pick' : 'Parked in Vault');
         meta.appendChild(badge);
       } else {
         const tag = document.createElement('span');
@@ -1077,13 +1584,15 @@
 
     function renderAll() {
       const visionItems = DATA.items.filter((item) => getStatus(item) === 'vision');
-      const parkedItems = DATA.items.filter((item) => getStatus(item) === 'vault');
+      const realPickItems = DATA.items.filter((item) => item.category === 'real-pick');
+      const parkedOther = DATA.items.filter((item) => getStatus(item) === 'vault' && item.category !== 'real-pick');
 
       tabVault.textContent = `Vault Archive (${DATA.items.length})`;
 
       document.querySelector('[data-filter="all"]').textContent = `All (${DATA.items.length})`;
+      document.querySelector('[data-filter="real-pick"]').textContent = `Real Photo Picks (${realPickItems.length})`;
       document.querySelector('[data-filter="vision"]').textContent = `On Vision (${visionItems.length})`;
-      document.querySelector('[data-filter="vault"]').textContent = `Parked / Raw Refs (${parkedItems.length})`;
+      document.querySelector('[data-filter="vault"]').textContent = `Parked / Baselines (${parkedOther.length})`;
 
       if (visionItems.length === 0) {
         visionGallery.innerHTML = '<div class="empty-state">No visuals pinned to the Vision Board yet — open Vault Archive to pin saved items.</div>';
@@ -1095,7 +1604,9 @@
 
       const filtered = DATA.items.filter((item) => {
         if (activeFilter === 'all') return true;
-        return getStatus(item) === activeFilter;
+        if (activeFilter === 'real-pick') return item.category === 'real-pick';
+        if (activeFilter === 'vision') return getStatus(item) === 'vision';
+        return getStatus(item) === 'vault' && item.category !== 'real-pick';
       });
 
       if (filtered.length === 0) {
@@ -1114,27 +1625,30 @@
       }
     }
 
-    function switchTab(view) {
+    function setFilter(filterKey) {
+      activeFilter = filterKey;
+      document.querySelectorAll('[data-filter]').forEach((b) =>
+        b.setAttribute('aria-pressed', String(b.dataset.filter === filterKey))
+      );
+      renderAll();
+    }
+
+    function switchTab(view, filterKey = null) {
       const isVision = view === 'vision';
       tabVision.setAttribute('aria-selected', String(isVision));
       tabVault.setAttribute('aria-selected', String(!isVision));
       panelVision.hidden = !isVision;
       panelVault.hidden = isVision;
+      if (filterKey) setFilter(filterKey);
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
     tabVision.addEventListener('click', () => switchTab('vision'));
     tabVault.addEventListener('click', () => switchTab('vault'));
-    document.getElementById('jump-vault-btn').addEventListener('click', () => switchTab('vault'));
+    document.getElementById('jump-picks-btn').addEventListener('click', () => switchTab('vault', 'real-pick'));
 
     document.querySelectorAll('[data-filter]').forEach((btn) => {
-      btn.addEventListener('click', () => {
-        activeFilter = btn.dataset.filter;
-        document.querySelectorAll('[data-filter]').forEach((b) =>
-          b.setAttribute('aria-pressed', String(b === btn))
-        );
-        renderAll();
-      });
+      btn.addEventListener('click', () => setFilter(btn.dataset.filter));
     });
 
     copyDraftBtn.addEventListener('click', async () => {
@@ -1176,6 +1690,8 @@
     }
 
     renderStatic();
+    renderStudio();
+    renderTray();
     renderAll();
   </script>
 </body>
