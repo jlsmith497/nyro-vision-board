@@ -27,7 +27,7 @@
     { "name": "Deep Sienna", "hex": "#7A2E1D", "role": "Depth shadow" },
     { "name": "Terracotta", "hex": "#C85A32", "role": "Primary brand accent" },
     { "name": "Sun Ochre", "hex": "#E39453", "role": "Warm highlight" },
-    { "name": "Sandstone", "hex": "#F2E5D5", "role": "Primary text" }
+    { "name": "Sandstone", "hex": "#E2C8A9", "role": "Warm sand text & light surface" }
   ],
   "items": [
     {
