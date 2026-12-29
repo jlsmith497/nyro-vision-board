@@ -154,9 +154,7 @@
       transition: background-color 160ms ease, color 160ms ease;
     }
 
-    .tab-btn:hover {
-      color: var(--text);
-    }
+    .tab-btn:hover { color: var(--text); }
 
     .tab-btn[aria-selected="true"] {
       background: var(--accent);
@@ -169,19 +167,16 @@
     .swatch:focus-visible,
     .close-btn:focus-visible,
     .ext-btn:focus-visible,
-    .stone-slot:focus-visible {
+    .stone-slot:focus-visible,
+    .today-row:focus-visible,
+    .studio-tab:focus-visible,
+    .studio-btn:focus-visible {
       outline: 2px solid var(--accent-soft);
       outline-offset: 2px;
     }
 
-    .view-panel[hidden] {
-      display: none;
-    }
-
-    .view-stack {
-      display: grid;
-      gap: 2.25rem;
-    }
+    .view-panel[hidden] { display: none; }
+    .view-stack { display: grid; gap: 2.35rem; }
 
     /* North Star Statement */
     .north-star {
@@ -211,11 +206,7 @@
       max-width: 48ch;
     }
 
-    .anchor-words {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.5rem;
-    }
+    .anchor-words { display: flex; flex-wrap: wrap; gap: 0.5rem; }
 
     .word-chip {
       font-size: 0.8rem;
@@ -228,11 +219,7 @@
     }
 
     /* This / Not This */
-    .guardrails {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 0.9rem;
-    }
+    .guardrails { display: grid; grid-template-columns: 1fr; gap: 0.9rem; }
 
     .guardrail-card {
       background: var(--surface);
@@ -249,13 +236,8 @@
       text-transform: uppercase;
     }
 
-    .guardrail-card--yes h3 {
-      color: var(--accent-soft);
-    }
-
-    .guardrail-card--no h3 {
-      color: var(--text-muted);
-    }
+    .guardrail-card--yes h3 { color: var(--accent-soft); }
+    .guardrail-card--no h3 { color: var(--text-muted); }
 
     .guardrail-list {
       margin: 0;
@@ -266,9 +248,7 @@
       color: var(--text-muted);
     }
 
-    .guardrail-card--yes .guardrail-list {
-      color: var(--text);
-    }
+    .guardrail-card--yes .guardrail-list { color: var(--text); }
 
     /* Section Headings */
     .section-head {
@@ -287,11 +267,7 @@
       letter-spacing: -0.012em;
     }
 
-    .section-hint {
-      margin: 0;
-      font-size: 0.8125rem;
-      color: var(--text-muted);
-    }
+    .section-hint { margin: 0; font-size: 0.8125rem; color: var(--text-muted); }
 
     /* Live Interactive River Stone Studio */
     .stone-studio {
@@ -316,21 +292,56 @@
       opacity: 0.22;
     }
 
-    .studio-grid {
+    .studio-inner {
       position: relative;
       z-index: 1;
       display: grid;
       gap: 1.5rem;
     }
 
+    .studio-top {
+      display: grid;
+      gap: 1.35rem;
+    }
+
     .studio-phone {
       background: rgba(33, 28, 25, 0.56);
       border: 1px solid rgba(226, 200, 169, 0.1);
       border-radius: 18px;
-      padding: 1.15rem 1rem 1.2rem;
+      padding: 1.1rem 1rem 1.2rem;
       display: grid;
-      gap: 1.15rem;
+      gap: 1.05rem;
     }
+
+    .studio-tabs {
+      display: inline-flex;
+      padding: 0.2rem;
+      border-radius: 999px;
+      background: rgba(20, 18, 16, 0.72);
+      border: 1px solid rgba(226, 200, 169, 0.12);
+      gap: 0.2rem;
+      justify-self: start;
+    }
+
+    .studio-tab {
+      appearance: none;
+      border: 0;
+      background: transparent;
+      color: #a89179;
+      font: inherit;
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 0.36rem 0.85rem;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+
+    .studio-tab[aria-pressed="true"] {
+      background: #c85a32;
+      color: #fff6ec;
+    }
+
+    .studio-pane[hidden] { display: none; }
 
     .studio-metric {
       display: flex;
@@ -340,73 +351,46 @@
     }
 
     .studio-pct {
-      font-size: clamp(2rem, 1.6rem + 1.8vw, 2.75rem);
+      font-size: clamp(1.9rem, 1.5rem + 1.6vw, 2.6rem);
       font-weight: 700;
       letter-spacing: -0.03em;
       line-height: 1;
       color: #e2c8a9;
     }
 
-    .studio-pct-sub {
-      font-size: 0.84rem;
-      color: #a89179;
-      text-align: right;
-    }
+    .studio-pct-sub { font-size: 0.82rem; color: #a89179; text-align: right; }
 
     .cairn-chart {
       display: grid;
       grid-template-columns: repeat(7, minmax(0, 1fr));
       align-items: end;
       gap: 0.25rem;
-      min-height: 112px;
+      min-height: 108px;
       padding-bottom: 0.55rem;
       border-bottom: 1px solid rgba(226, 200, 169, 0.12);
     }
 
-    .cairn-col {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: flex-end;
-      gap: 0.35rem;
-    }
+    .cairn-col { display: flex; flex-direction: column; align-items: center; justify-content: flex-end; gap: 0.35rem; }
 
-    .cairn-stack {
-      display: flex;
-      flex-direction: column-reverse;
-      align-items: center;
-      min-height: 82px;
-      justify-content: flex-start;
-    }
+    .cairn-stack { display: flex; flex-direction: column-reverse; align-items: center; min-height: 78px; justify-content: flex-start; }
 
     .cairn-pebble {
       width: 30px;
       height: 19px;
       margin-top: -3px;
       filter: drop-shadow(0 2px 3px rgba(0, 0, 0, 0.55));
-      transition: transform 200ms cubic-bezier(0.22, 1, 0.36, 1);
     }
 
-    .cairn-day {
-      font-size: 0.72rem;
-      font-weight: 600;
-      color: #9f8a74;
-    }
+    .cairn-day { font-size: 0.72rem; font-weight: 600; color: #9f8a74; }
+    .cairn-day--today { color: #e2c8a9; }
 
-    .cairn-day--today {
-      color: #e2c8a9;
-    }
-
-    .habit-matrix {
-      display: grid;
-      gap: 0.65rem;
-    }
+    .habit-matrix { display: grid; gap: 0.6rem; }
 
     .habit-row {
       display: grid;
       grid-template-columns: minmax(76px, 96px) repeat(7, minmax(0, 1fr));
       align-items: center;
-      gap: 0.25rem;
+      gap: 0.22rem;
     }
 
     .habit-label {
@@ -432,21 +416,41 @@
       transition: transform 160ms ease;
     }
 
-    .stone-slot:hover {
-      transform: scale(1.08);
-    }
+    .stone-slot:hover { transform: scale(1.08); }
+    .stone-slot:active { transform: scale(0.92); }
 
-    .stone-slot:active {
-      transform: scale(0.92);
-    }
+    /* Interactive Today Home List */
+    .today-list { display: grid; gap: 0.55rem; }
 
-    .stone-svg {
+    .today-row {
+      appearance: none;
       width: 100%;
-      height: 100%;
-      display: block;
-      overflow: visible;
+      text-align: left;
+      font: inherit;
+      color: #e2c8a9;
+      background: rgba(20, 18, 16, 0.58);
+      border: 1px solid rgba(226, 200, 169, 0.1);
+      border-radius: 14px;
+      padding: 0.55rem 0.8rem;
+      display: flex;
+      align-items: center;
+      gap: 0.8rem;
+      cursor: pointer;
+      transition: border-color 150ms ease, background-color 150ms ease;
     }
 
+    .today-row:hover {
+      border-color: rgba(227, 148, 83, 0.34);
+      background: rgba(44, 36, 32, 0.72);
+    }
+
+    .today-stone-wrap { width: 34px; height: 34px; flex-shrink: 0; display: grid; place-items: center; }
+    .today-text { display: flex; flex-direction: column; gap: 0.05rem; min-width: 0; }
+    .today-name { font-size: 0.88rem; font-weight: 600; }
+    .today-meta { font-size: 0.74rem; color: #a89179; }
+    .today-row[aria-pressed="false"] .today-name { color: #b89f85; }
+
+    .stone-svg { width: 100%; height: 100%; display: block; overflow: visible; }
     .stone-svg--filled {
       filter: drop-shadow(0 3px 4px rgba(0, 0, 0, 0.58));
       animation: settle 220ms cubic-bezier(0.22, 1, 0.36, 1);
@@ -458,10 +462,10 @@
       100% { transform: scale(1); opacity: 1; }
     }
 
-    .studio-tray {
+    /* 108-Unique-Stone Atlas */
+    .atlas-block {
       display: grid;
       gap: 0.9rem;
-      align-content: start;
     }
 
     .studio-tray-head {
@@ -472,50 +476,57 @@
       flex-wrap: wrap;
     }
 
-    .studio-tray-title {
-      margin: 0;
-      font-size: 0.95rem;
-      font-weight: 650;
-      color: #e2c8a9;
-    }
+    .studio-tray-title { margin: 0; font-size: 0.98rem; font-weight: 650; color: #e2c8a9; }
+    .studio-tray-sub { margin: 0.2rem 0 0; font-size: 0.8rem; color: #a89179; }
 
-    .studio-tray-sub {
-      margin: 0.2rem 0 0;
-      font-size: 0.8rem;
-      color: #a89179;
-    }
+    .atlas-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 0.45rem; }
 
     .studio-btn {
       appearance: none;
       font: inherit;
-      font-size: 0.8rem;
+      font-size: 0.78rem;
       font-weight: 600;
       color: #fff6ec;
       background: #c85a32;
       border: 1px solid rgba(227, 148, 83, 0.35);
       border-radius: 999px;
-      padding: 0.45rem 0.95rem;
+      padding: 0.42rem 0.9rem;
       cursor: pointer;
     }
 
-    .studio-btn:hover {
-      filter: brightness(1.08);
+    .studio-btn--ghost {
+      background: rgba(226, 200, 169, 0.08);
+      color: #e2c8a9;
+      border-color: rgba(226, 200, 169, 0.18);
     }
+
+    .studio-btn[aria-pressed="true"] {
+      background: #c85a32;
+      color: #fff6ec;
+      border-color: rgba(227, 148, 83, 0.45);
+    }
+
+    .studio-btn:hover { filter: brightness(1.08); }
 
     .riverbed-tray {
       display: grid;
       grid-template-columns: repeat(6, minmax(0, 1fr));
-      gap: 0.55rem;
+      gap: 0.5rem;
       padding: 0.95rem;
       border-radius: 16px;
       background: rgba(33, 28, 25, 0.52);
       border: 1px solid rgba(226, 200, 169, 0.09);
     }
 
+    .riverbed-tray--atlas {
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+      gap: 0.42rem;
+    }
+
     .tray-stone {
       width: 100%;
       aspect-ratio: 1 / 1;
-      max-width: 52px;
+      max-width: 50px;
       margin: 0 auto;
       display: grid;
       place-items: center;
@@ -523,11 +534,7 @@
     }
 
     /* Gallery Cards */
-    .gallery {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 1.05rem;
-    }
+    .gallery { display: grid; grid-template-columns: 1fr; gap: 1.05rem; }
 
     .pin {
       margin: 0;
@@ -540,9 +547,7 @@
       transition: border-color 180ms ease;
     }
 
-    .pin:hover {
-      border-color: rgba(227, 148, 83, 0.38);
-    }
+    .pin:hover { border-color: rgba(227, 148, 83, 0.38); }
 
     .pin-trigger {
       appearance: none;
@@ -564,21 +569,10 @@
       transition: transform 320ms ease;
     }
 
-    .pin-trigger:hover .pin-media {
-      transform: scale(1.02);
-    }
-
-    .pin--hero .pin-media {
-      aspect-ratio: 16 / 9;
-    }
-
-    .pin--portrait .pin-media {
-      aspect-ratio: 3 / 4;
-    }
-
-    .pin--landscape .pin-media {
-      aspect-ratio: 4 / 3;
-    }
+    .pin-trigger:hover .pin-media { transform: scale(1.02); }
+    .pin--hero .pin-media { aspect-ratio: 16 / 9; }
+    .pin--portrait .pin-media { aspect-ratio: 3 / 4; }
+    .pin--landscape .pin-media { aspect-ratio: 4 / 3; }
 
     .pin-body {
       padding: 1.05rem 1.15rem 1.2rem;
@@ -596,25 +590,9 @@
       flex-wrap: wrap;
     }
 
-    .pin-title {
-      font-weight: 650;
-      font-size: 0.98rem;
-      margin: 0;
-    }
-
-    .pin-tag {
-      font-size: 0.72rem;
-      font-weight: 650;
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
-      color: var(--accent-soft);
-    }
-
-    .pin-note {
-      margin: 0;
-      font-size: 0.88rem;
-      color: var(--text-muted);
-    }
+    .pin-title { font-weight: 650; font-size: 0.98rem; margin: 0; }
+    .pin-tag { font-size: 0.72rem; font-weight: 650; letter-spacing: 0.06em; text-transform: uppercase; color: var(--accent-soft); }
+    .pin-note { margin: 0; font-size: 0.88rem; color: var(--text-muted); }
 
     .pin-footer {
       margin-top: auto;
@@ -626,21 +604,9 @@
       flex-wrap: wrap;
     }
 
-    .pin-credit {
-      font-size: 0.76rem;
-      color: var(--text-muted);
-    }
-
-    .ext-link {
-      font-size: 0.82rem;
-      font-weight: 600;
-      color: var(--accent-soft);
-      text-decoration: none;
-    }
-
-    .ext-link:hover {
-      text-decoration: underline;
-    }
+    .pin-credit { font-size: 0.76rem; color: var(--text-muted); }
+    .ext-link { font-size: 0.82rem; font-weight: 600; color: var(--accent-soft); text-decoration: none; }
+    .ext-link:hover { text-decoration: underline; }
 
     /* Vault Controls */
     .vault-banner {
@@ -653,26 +619,10 @@
       gap: 0.85rem;
     }
 
-    .vault-banner p {
-      margin: 0;
-      font-size: 0.9rem;
-      color: var(--text-muted);
-      max-width: 65ch;
-    }
+    .vault-banner p { margin: 0; font-size: 0.9rem; color: var(--text-muted); max-width: 65ch; }
 
-    .vault-actions {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 0.75rem;
-    }
-
-    .filter-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.45rem;
-    }
+    .vault-actions { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.75rem; }
+    .filter-row { display: flex; flex-wrap: wrap; gap: 0.45rem; }
 
     .pill-btn {
       appearance: none;
@@ -688,16 +638,8 @@
       transition: background-color 150ms ease, color 150ms ease, border-color 150ms ease;
     }
 
-    .pill-btn:hover {
-      color: var(--text);
-      border-color: var(--pill-border);
-    }
-
-    .pill-btn[aria-pressed="true"] {
-      background: var(--pill-bg);
-      border-color: var(--pill-border);
-      color: var(--text);
-    }
+    .pill-btn:hover { color: var(--text); border-color: var(--pill-border); }
+    .pill-btn[aria-pressed="true"] { background: var(--pill-bg); border-color: var(--pill-border); color: var(--text); }
 
     .status-badge {
       font-size: 0.72rem;
@@ -709,11 +651,7 @@
       color: var(--text-muted);
     }
 
-    .status-badge--vision {
-      background: var(--pill-bg);
-      border-color: var(--pill-border);
-      color: var(--accent-soft);
-    }
+    .status-badge--vision { background: var(--pill-bg); border-color: var(--pill-border); color: var(--accent-soft); }
 
     .ext-btn {
       display: inline-flex;
@@ -731,16 +669,10 @@
       cursor: pointer;
     }
 
-    .ext-btn:hover {
-      filter: brightness(1.08);
-    }
+    .ext-btn:hover { filter: brightness(1.08); }
 
     /* Color System */
-    .palette-grid {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 0.75rem;
-    }
+    .palette-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.75rem; }
 
     .swatch {
       appearance: none;
@@ -758,39 +690,12 @@
       transition: background-color 150ms ease, border-color 150ms ease;
     }
 
-    .swatch:hover {
-      background: var(--surface-hover);
-      border-color: rgba(227, 148, 83, 0.38);
-    }
-
-    .swatch-chip {
-      height: 54px;
-      border-radius: 9px;
-      border: 1px solid rgba(255, 255, 255, 0.08);
-    }
-
-    .swatch-info {
-      display: flex;
-      flex-direction: column;
-      gap: 0.1rem;
-      padding: 0 0.15rem;
-    }
-
-    .swatch-name {
-      font-size: 0.85rem;
-      font-weight: 650;
-    }
-
-    .swatch-hex {
-      font-size: 0.75rem;
-      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-      color: var(--text-muted);
-    }
-
-    .swatch-role {
-      font-size: 0.75rem;
-      color: var(--text-muted);
-    }
+    .swatch:hover { background: var(--surface-hover); border-color: rgba(227, 148, 83, 0.38); }
+    .swatch-chip { height: 54px; border-radius: 9px; border: 1px solid rgba(255, 255, 255, 0.08); }
+    .swatch-info { display: flex; flex-direction: column; gap: 0.1rem; padding: 0 0.15rem; }
+    .swatch-name { font-size: 0.85rem; font-weight: 650; }
+    .swatch-hex { font-size: 0.75rem; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; color: var(--text-muted); }
+    .swatch-role { font-size: 0.75rem; color: var(--text-muted); }
 
     /* Collaborate Strip */
     .collab-strip {
@@ -803,21 +708,9 @@
       gap: 0.85rem;
     }
 
-    .collab-copy h2 {
-      margin-bottom: 0.25rem;
-    }
-
-    .collab-copy p {
-      margin: 0;
-      font-size: 0.88rem;
-      color: var(--text-muted);
-    }
-
-    .collab-buttons {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.65rem;
-    }
+    .collab-copy h2 { margin-bottom: 0.25rem; }
+    .collab-copy p { margin: 0; font-size: 0.88rem; color: var(--text-muted); }
+    .collab-buttons { display: flex; flex-wrap: wrap; gap: 0.65rem; }
 
     /* Draft Curation Toast Bar */
     .draft-bar {
@@ -838,22 +731,9 @@
       z-index: 20;
     }
 
-    .draft-bar[hidden] {
-      display: none;
-    }
-
-    .draft-summary {
-      font-size: 0.82rem;
-      font-weight: 600;
-      color: var(--text);
-    }
-
-    .draft-controls {
-      display: flex;
-      align-items: center;
-      gap: 0.45rem;
-      flex-shrink: 0;
-    }
+    .draft-bar[hidden] { display: none; }
+    .draft-summary { font-size: 0.82rem; font-weight: 600; color: var(--text); }
+    .draft-controls { display: flex; align-items: center; gap: 0.45rem; flex-shrink: 0; }
 
     /* Lightbox Dialog */
     dialog.lightbox {
@@ -869,133 +749,36 @@
       box-shadow: 0 24px 64px rgba(0, 0, 0, 0.55);
     }
 
-    dialog.lightbox::backdrop {
-      background: rgba(10, 8, 7, 0.78);
-      backdrop-filter: blur(6px);
-    }
-
-    .lightbox-inner {
-      display: flex;
-      flex-direction: column;
-      max-height: 90dvh;
-    }
-
-    .lightbox-bar {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 1rem;
-      padding: 0.85rem 1rem;
-      border-bottom: 1px solid var(--border);
-    }
-
-    .lightbox-title {
-      margin: 0;
-      font-size: 0.95rem;
-      font-weight: 650;
-    }
-
-    .close-btn {
-      appearance: none;
-      font: inherit;
-      font-size: 0.8125rem;
-      font-weight: 600;
-      color: var(--text);
-      background: var(--surface-hover);
-      border: 1px solid var(--border);
-      border-radius: 999px;
-      padding: 0.4rem 0.9rem;
-      cursor: pointer;
-    }
-
-    .close-btn:hover {
-      border-color: var(--accent-soft);
-    }
-
-    .lightbox-img {
-      display: block;
-      max-width: 100%;
-      max-height: calc(90dvh - 115px);
-      width: auto;
-      height: auto;
-      margin: 0 auto;
-      object-fit: contain;
-    }
-
-    .lightbox-caption {
-      margin: 0;
-      padding: 0.8rem 1rem 0.95rem;
-      font-size: 0.85rem;
-      color: var(--text-muted);
-      border-top: 1px solid var(--border);
-    }
-
-    .empty-state {
-      background: var(--surface);
-      border: 1px dashed var(--border);
-      border-radius: 18px;
-      padding: 2rem 1.25rem;
-      text-align: center;
-      color: var(--text-muted);
-      font-size: 0.9rem;
-    }
+    dialog.lightbox::backdrop { background: rgba(10, 8, 7, 0.78); backdrop-filter: blur(6px); }
+    .lightbox-inner { display: flex; flex-direction: column; max-height: 90dvh; }
+    .lightbox-bar { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: 0.85rem 1rem; border-bottom: 1px solid var(--border); }
+    .lightbox-title { margin: 0; font-size: 0.95rem; font-weight: 650; }
+    .close-btn { appearance: none; font: inherit; font-size: 0.8125rem; font-weight: 600; color: var(--text); background: var(--surface-hover); border: 1px solid var(--border); border-radius: 999px; padding: 0.4rem 0.9rem; cursor: pointer; }
+    .close-btn:hover { border-color: var(--accent-soft); }
+    .lightbox-img { display: block; max-width: 100%; max-height: calc(90dvh - 115px); width: auto; height: auto; margin: 0 auto; object-fit: contain; }
+    .lightbox-caption { margin: 0; padding: 0.8rem 1rem 0.95rem; font-size: 0.85rem; color: var(--text-muted); border-top: 1px solid var(--border); }
+    .empty-state { background: var(--surface); border: 1px dashed var(--border); border-radius: 18px; padding: 2rem 1.25rem; text-align: center; color: var(--text-muted); font-size: 0.9rem; }
 
     @media (min-width: 640px) {
-      .board {
-        padding: 2.35rem 1.75rem 6rem;
-        gap: 2.6rem;
-      }
-
-      .topbar-row {
-        flex-direction: row;
-        align-items: flex-end;
-        justify-content: space-between;
-      }
-
-      .north-star {
-        padding: 1.8rem 1.85rem;
-      }
-
-      .guardrails {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 1.1rem;
-      }
-
-      .stone-studio {
-        padding: 1.75rem;
-      }
-
-      .gallery {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 1.25rem;
-      }
-
-      .pin--hero {
-        grid-column: 1 / -1;
-      }
-
-      .palette-grid {
-        grid-template-columns: repeat(3, minmax(0, 1fr));
-      }
-
-      .collab-strip {
-        flex-direction: row;
-        align-items: center;
-        justify-content: space-between;
-      }
+      .board { padding: 2.35rem 1.75rem 6rem; gap: 2.65rem; }
+      .topbar-row { flex-direction: row; align-items: flex-end; justify-content: space-between; }
+      .north-star { padding: 1.8rem 1.85rem; }
+      .guardrails { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.1rem; }
+      .stone-studio { padding: 1.75rem; }
+      .gallery { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.25rem; }
+      .pin--hero { grid-column: 1 / -1; }
+      .palette-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .collab-strip { flex-direction: row; align-items: center; justify-content: space-between; }
+      .riverbed-tray--atlas { grid-template-columns: repeat(9, minmax(0, 1fr)); }
     }
 
     @media (min-width: 880px) {
-      .studio-grid {
-        grid-template-columns: 1.12fr 0.88fr;
-        align-items: start;
-      }
+      .studio-top { grid-template-columns: 1fr 1fr; align-items: start; }
+      .riverbed-tray--atlas { grid-template-columns: repeat(12, minmax(0, 1fr)); }
     }
 
     @media (min-width: 960px) {
-      .palette-grid {
-        grid-template-columns: repeat(6, minmax(0, 1fr));
-      }
+      .palette-grid { grid-template-columns: repeat(6, minmax(0, 1fr)); }
     }
   </style>
 </head>
@@ -1045,11 +828,20 @@
           </div>
         </section>
 
-        <!-- LIVE INTERACTIVE RIVER STONE STUDIO -->
+        <!-- APP-WIDE UI CONCEPTS -->
+        <section aria-labelledby="ui-concepts-heading">
+          <div class="section-head">
+            <h2 id="ui-concepts-heading">App-Wide UI Concepts (6 Surfaces)</h2>
+            <p class="section-hint">Desktop, Habits, Workout, Calendar, AI Guide &amp; Voice Journal — tap to zoom</p>
+          </div>
+          <div class="gallery" id="ui-concepts-gallery"></div>
+        </section>
+
+        <!-- LIVE INTERACTIVE RIVER STONE STUDIO + 108-STONE ATLAS -->
         <section aria-labelledby="studio-heading">
           <div class="section-head">
-            <h2 id="studio-heading">Live River Stone Preview (True Phone Scale)</h2>
-            <p class="section-hint">Tap any stone slot to add or lift a unique procedural stone</p>
+            <h2 id="studio-heading">Live Interactive Studio &amp; 108-Unique-Stone Atlas</h2>
+            <p class="section-hint">Test Today &amp; Habits live, or inspect 108 zero-duplicate procedural stones</p>
           </div>
           <div class="stone-studio">
             <svg class="studio-contours" viewBox="0 0 900 420" preserveAspectRatio="none" aria-hidden="true">
@@ -1060,36 +852,54 @@
               <path d="M-40,375 C180,320 350,430 580,360 C760,305 840,400 940,365" fill="none" stroke="#7a2e1d" stroke-width="1.2"/>
             </svg>
 
-            <div class="studio-grid">
-              <div class="studio-phone">
-                <div class="studio-metric">
-                  <span id="studio-pct" class="studio-pct">71%</span>
-                  <span class="studio-pct-sub">done in the<br>last 7 days</span>
+            <div class="studio-inner">
+              <div class="studio-top">
+                <!-- Interactive Habits & Cairn -->
+                <div class="studio-phone">
+                  <div class="studio-metric">
+                    <span id="studio-pct" class="studio-pct">75%</span>
+                    <span class="studio-pct-sub">Habit Grid · Tap any<br>stone or hollow</span>
+                  </div>
+                  <div id="cairn-chart" class="cairn-chart" aria-label="Weekly stacked stone cairn chart"></div>
+                  <div id="habit-matrix" class="habit-matrix" aria-label="Interactive habit river stone grid"></div>
                 </div>
-                <div id="cairn-chart" class="cairn-chart" aria-label="Weekly stacked stone cairn chart"></div>
-                <div id="habit-matrix" class="habit-matrix" aria-label="Interactive habit river stone grid"></div>
+
+                <!-- Interactive Today Home Checklist -->
+                <div class="studio-phone">
+                  <div class="studio-metric">
+                    <span id="today-count" class="studio-pct">4 / 6</span>
+                    <span class="studio-pct-sub">Today Home · Tap rows<br>to place stones</span>
+                  </div>
+                  <div id="today-list" class="today-list" aria-label="Interactive Today daily checklist"></div>
+                </div>
               </div>
 
-              <div class="studio-tray">
+              <!-- 108 Unique Procedural Stone Atlas -->
+              <div class="atlas-block">
                 <div class="studio-tray-head">
                   <div>
-                    <h3 class="studio-tray-title">Unique Stone Generator</h3>
-                    <p class="studio-tray-sub">Every stone varies shape, strata, veins &amp; satin finish</p>
+                    <h3 class="studio-tray-title" id="atlas-title">108 Unique Desert River Stone Designs</h3>
+                    <p class="studio-tray-sub">12 desert mineral families × 6 geological patterns × varied water-worn silhouettes — zero clones</p>
                   </div>
-                  <button id="shuffle-stones-btn" class="studio-btn" type="button">Shuffle Stones</button>
+                  <div class="atlas-controls">
+                    <button id="atlas-24-btn" class="studio-btn studio-btn--ghost" type="button" aria-pressed="false">24 Stones</button>
+                    <button id="atlas-108-btn" class="studio-btn studio-btn--ghost" type="button" aria-pressed="true">108 Atlas</button>
+                    <button id="shuffle-stones-btn" class="studio-btn" type="button">Shuffle All</button>
+                  </div>
                 </div>
-                <div id="riverbed-tray" class="riverbed-tray" aria-label="24 procedurally generated unique river stones"></div>
+                <div id="riverbed-tray" class="riverbed-tray riverbed-tray--atlas" aria-label="Procedurally generated unique river stones"></div>
               </div>
             </div>
           </div>
         </section>
 
-        <section aria-labelledby="vision-visuals-heading">
+        <!-- LANDSCAPE & MATERIAL ANCHORS -->
+        <section aria-labelledby="nature-heading">
           <div class="section-head">
-            <h2 id="vision-visuals-heading">Chosen Visuals</h2>
-            <p class="section-hint">Tap any image to inspect full size</p>
+            <h2 id="nature-heading">Landscape &amp; Material Anchors</h2>
+            <p class="section-hint">Arizona red-rock waves, natural riverbeds, and sandstone grain</p>
           </div>
-          <div class="gallery" id="vision-gallery"></div>
+          <div class="gallery" id="nature-gallery"></div>
         </section>
 
         <section aria-labelledby="palette-heading">
@@ -1103,7 +913,7 @@
         <section class="collab-strip" aria-labelledby="collab-heading">
           <div class="collab-copy">
             <h2 id="collab-heading">Real Photo Picks &amp; Shared Vault</h2>
-            <p>Browse 8 real river stone &amp; Arizona canyon photos waiting in the Vault, or drop new screenshots and links into our shared Drive folder.</p>
+            <p>Browse 8 vetted real river stone &amp; Arizona canyon photos waiting in the Vault, or drop new screenshots and links into our shared Drive folder.</p>
           </div>
           <div class="collab-buttons">
             <button id="jump-picks-btn" class="ext-btn" type="button">Browse Real Photo Picks</button>
@@ -1118,7 +928,7 @@
       <div class="view-stack">
         <section class="vault-banner" aria-label="Vault overview">
           <p>
-            <strong>Never-Delete Archive &amp; Photo Picker.</strong> Every photo, real reference candidate, and exploration stays saved here permanently. Tap <strong>Pin to Vision</strong> on any real photo you want promoted, then tap <strong>Copy Notes</strong> to lock it in.
+            <strong>Never-Delete Archive &amp; Photo Picker.</strong> Every UI concept, real photograph, and archived study stays saved here permanently. Tap <strong>Pin to Vision</strong> or <strong>Park in Vault</strong> and hit <strong>Copy Notes</strong> to share curation picks.
           </p>
           <div class="vault-actions">
             <div class="filter-row" role="group" aria-label="Filter vault items">
@@ -1166,13 +976,15 @@
     const DATA = window.NYRO_BOARD;
     const draftStatus = new Map();
     let activeFilter = 'all';
+    let atlasCount = 108;
 
     const tabVision = document.getElementById('tab-vision');
     const tabVault = document.getElementById('tab-vault');
     const panelVision = document.getElementById('panel-vision');
     const panelVault = document.getElementById('panel-vault');
 
-    const visionGallery = document.getElementById('vision-gallery');
+    const uiConceptsGallery = document.getElementById('ui-concepts-gallery');
+    const natureGallery = document.getElementById('nature-gallery');
     const vaultGallery = document.getElementById('vault-gallery');
     const paletteGrid = document.getElementById('palette-grid');
 
@@ -1188,15 +1000,31 @@
     const lbClose = document.getElementById('lightbox-close');
 
     /* ============================================================
-       PROCEDURAL RIVER STONE ENGINE
+       100+ UNIQUE PROCEDURAL RIVER STONE ENGINE
+       12 desert mineral families × 6 geological patterns × varied silhouettes
        ============================================================ */
     const STONE_FAMILIES = [
-      { name: 'terracotta', hi: '#e3875c', mid: '#c45831', lo: '#6d2511', vein: 'rgba(248, 224, 198, 0.36)', band: 'rgba(116, 36, 15, 0.34)' },
-      { name: 'sienna', hi: '#ae573d', mid: '#7d301e', lo: '#3d130a', vein: 'rgba(235, 196, 154, 0.34)', band: 'rgba(54, 17, 9, 0.38)' },
-      { name: 'ochre', hi: '#f2bf86', mid: '#d68944', lo: '#7d4418', vein: 'rgba(255, 241, 220, 0.38)', band: 'rgba(136, 70, 22, 0.3)' },
-      { name: 'sandstone', hi: '#f1e1cc', mid: '#d6b895', lo: '#8c6f4f', vein: 'rgba(255, 250, 242, 0.42)', band: 'rgba(148, 115, 81, 0.32)' },
-      { name: 'clay', hi: '#d47c54', mid: '#a34a29', lo: '#57200f', vein: 'rgba(245, 212, 180, 0.32)', band: 'rgba(92, 31, 14, 0.34)' },
-      { name: 'basalt', hi: '#787169', mid: '#4a433d', lo: '#201d1a', vein: 'rgba(226, 200, 169, 0.28)', band: 'rgba(20, 17, 15, 0.4)' }
+      { hi: '#e68c60', mid: '#c85a32', lo: '#6d2511', vein: 'rgba(250, 228, 204, 0.4)', band: 'rgba(116, 36, 15, 0.36)' }, // Terracotta Jasper
+      { hi: '#b35a3f', mid: '#7d301e', lo: '#3d130a', vein: 'rgba(238, 198, 158, 0.36)', band: 'rgba(54, 17, 9, 0.4)' },   // Deep Sienna
+      { hi: '#f4c38c', mid: '#dc8f48', lo: '#804618', vein: 'rgba(255, 244, 224, 0.42)', band: 'rgba(138, 72, 22, 0.32)' },// Sun Ochre
+      { hi: '#f2e2ce', mid: '#d9bc99', lo: '#8e7152', vein: 'rgba(255, 250, 244, 0.46)', band: 'rgba(146, 114, 80, 0.32)' },// Warm Sandstone
+      { hi: '#d67d56', mid: '#a64d2b', lo: '#57200f', vein: 'rgba(246, 214, 184, 0.34)', band: 'rgba(92, 31, 14, 0.36)' }, // Canyon Clay
+      { hi: '#7c756d', mid: '#4d4640', lo: '#211e1b', vein: 'rgba(226, 200, 169, 0.3)',  band: 'rgba(20, 17, 15, 0.42)' }, // Smoky Basalt
+      { hi: '#dca390', mid: '#b06f5d', lo: '#5e3429', vein: 'rgba(252, 236, 228, 0.42)', band: 'rgba(96, 48, 38, 0.34)' }, // Rose Quartzite
+      { hi: '#9c9286', mid: '#6e655b', lo: '#38322c', vein: 'rgba(240, 225, 208, 0.32)', band: 'rgba(46, 40, 34, 0.38)' }, // River Slate
+      { hi: '#e8b67b', mid: '#be7d44', lo: '#6a3f1c', vein: 'rgba(255, 238, 212, 0.38)', band: 'rgba(112, 62, 24, 0.36)' }, // Desert Agate
+      { hi: '#996249', mid: '#693c28', lo: '#331b11', vein: 'rgba(228, 192, 162, 0.32)', band: 'rgba(48, 24, 14, 0.42)' }, // Burnt Umber
+      { hi: '#efe6d8', mid: '#cbbba3', lo: '#7d6e5a', vein: 'rgba(255, 252, 246, 0.48)', band: 'rgba(128, 110, 88, 0.3)' }, // Pale Travertine
+      { hi: '#c96f4b', mid: '#8f3f26', lo: '#471a0e', vein: 'rgba(244, 204, 164, 0.38)', band: 'rgba(72, 25, 12, 0.4)' }   // Copper Ironstone
+    ];
+
+    const SHAPE_ARCHETYPES = [
+      { rx: [36, 42], ry: [24, 30], flatBottom: 0.92 }, // Classic river pebble
+      { rx: [31, 36], ry: [29, 34], flatBottom: 0.97 }, // Plump river egg
+      { rx: [39, 44], ry: [20, 25], flatBottom: 0.88 }, // Flat skipping stone
+      { rx: [33, 39], ry: [27, 33], flatBottom: 0.85 }, // Rounded triangle cobble
+      { rx: [35, 41], ry: [26, 31], flatBottom: 0.94 }, // Asymmetric oval
+      { rx: [32, 38], ry: [24, 29], flatBottom: 0.9 }   // Smooth creek stone
     ];
 
     let stoneUid = 0;
@@ -1209,16 +1037,18 @@
       };
     }
 
-    function buildOrganicPath(rng, rx, ry, cx, cy) {
+    function buildOrganicPath(rng, rx, ry, cx, cy, flatFactor) {
       const n = 8;
       const pts = [];
+      const skewX = (rng() - 0.5) * 5.5;
+      const skewY = (rng() - 0.5) * 4.5;
       for (let i = 0; i < n; i++) {
         const a = (i / n) * Math.PI * 2;
-        const wobble = 0.86 + rng() * 0.24;
-        const flatBottom = (a > 0.35 * Math.PI && a < 0.65 * Math.PI) ? (0.9 + rng() * 0.08) : 1;
+        const wobble = 0.84 + rng() * 0.28;
+        const flat = (a > 0.32 * Math.PI && a < 0.68 * Math.PI) ? flatFactor : 1;
         pts.push([
-          cx + Math.cos(a) * rx * wobble,
-          cy + Math.sin(a) * ry * wobble * flatBottom
+          cx + Math.cos(a) * rx * wobble + (i % 2 === 0 ? skewX * 0.35 : 0),
+          cy + Math.sin(a) * ry * wobble * flat + (i % 2 === 1 ? skewY * 0.35 : 0)
         ]);
       }
       let d = '';
@@ -1237,13 +1067,14 @@
       return d + 'Z';
     }
 
-    function createStoneSVG(seed, { hollow = false, flat = false } = {}) {
+    function createStoneSVG(seed, { hollow = false, flat = false, familyIdx = null, patternIdx = null, shapeIdx = null } = {}) {
       const rng = seededRng(seed);
       const id = `st-${++stoneUid}`;
-      const rot = (rng() - 0.5) * (flat ? 10 : 22);
-      const rx = flat ? (38 + rng() * 6) : (34 + rng() * 8);
-      const ry = flat ? (21 + rng() * 4) : (26 + rng() * 7);
-      const pathD = buildOrganicPath(rng, rx, ry, 50, 50);
+      const arch = SHAPE_ARCHETYPES[shapeIdx !== null ? (shapeIdx % SHAPE_ARCHETYPES.length) : Math.floor(rng() * SHAPE_ARCHETYPES.length)];
+      const rot = (rng() - 0.5) * (flat ? 10 : 34);
+      const rx = flat ? (38 + rng() * 6) : (arch.rx[0] + rng() * (arch.rx[1] - arch.rx[0]));
+      const ry = flat ? (20 + rng() * 4) : (arch.ry[0] + rng() * (arch.ry[1] - arch.ry[0]));
+      const pathD = buildOrganicPath(rng, rx, ry, 50, 50, arch.flatBottom);
 
       if (hollow) {
         return `<svg class="stone-svg" viewBox="0 0 100 100" aria-hidden="true">
@@ -1253,43 +1084,71 @@
         </svg>`;
       }
 
-      const fam = STONE_FAMILIES[Math.floor(rng() * STONE_FAMILIES.length)];
-      const patternType = Math.floor(rng() * 3); // 0 = strata bands, 1 = hairline quartz vein, 2 = mineral speckles
+      const fam = STONE_FAMILIES[familyIdx !== null ? (familyIdx % STONE_FAMILIES.length) : Math.floor(rng() * STONE_FAMILIES.length)];
+      const pat = patternIdx !== null ? (patternIdx % 6) : Math.floor(rng() * 6);
+      const tilt = (rng() - 0.5) * 48;
       let markings = '';
 
-      if (patternType === 0) {
-        const tilt = (rng() - 0.5) * 30;
-        const yOff = 26 + rng() * 14;
+      if (pat === 0) {
+        // Curved desert strata bands
+        const yOff = 24 + rng() * 14;
+        markings = `<g transform="rotate(${tilt.toFixed(1)} 50 50)">
+          <path d="M 2 ${yOff.toFixed(1)} Q 50 ${(yOff + 11).toFixed(1)} 98 ${(yOff - 3).toFixed(1)}" fill="none" stroke="${fam.band}" stroke-width="${(6 + rng() * 5).toFixed(1)}" stroke-linecap="round"/>
+          <path d="M 2 ${(yOff + 15).toFixed(1)} Q 50 ${(yOff + 24).toFixed(1)} 98 ${(yOff + 12).toFixed(1)}" fill="none" stroke="${fam.vein}" stroke-width="${(2.6 + rng() * 2.2).toFixed(1)}" stroke-linecap="round"/>
+          <path d="M 2 ${(yOff + 29).toFixed(1)} Q 50 ${(yOff + 37).toFixed(1)} 98 ${(yOff + 25).toFixed(1)}" fill="none" stroke="${fam.band}" stroke-width="${(4 + rng() * 4).toFixed(1)}" stroke-linecap="round"/>
+        </g>`;
+      } else if (pat === 1) {
+        // Branching quartz hairline vein
+        const y1 = 20 + rng() * 58;
+        const y2 = 20 + rng() * 58;
+        const mx = 34 + rng() * 32;
+        const my = 30 + rng() * 40;
         markings = `
-          <g transform="rotate(${tilt.toFixed(1)} 50 50)">
-            <path d="M 4 ${yOff.toFixed(1)} Q 50 ${(yOff + 10).toFixed(1)} 96 ${(yOff - 3).toFixed(1)}" fill="none" stroke="${fam.band}" stroke-width="${(6 + rng() * 5).toFixed(1)}" stroke-linecap="round"/>
-            <path d="M 4 ${(yOff + 16).toFixed(1)} Q 50 ${(yOff + 24).toFixed(1)} 96 ${(yOff + 13).toFixed(1)}" fill="none" stroke="${fam.vein}" stroke-width="${(2.6 + rng() * 2.4).toFixed(1)}" stroke-linecap="round"/>
-            <path d="M 4 ${(yOff + 29).toFixed(1)} Q 50 ${(yOff + 36).toFixed(1)} 96 ${(yOff + 26).toFixed(1)}" fill="none" stroke="${fam.band}" stroke-width="${(4 + rng() * 4).toFixed(1)}" stroke-linecap="round"/>
-          </g>`;
-      } else if (patternType === 1) {
-        const y1 = 22 + rng() * 56;
-        const y2 = 22 + rng() * 56;
-        const mx = 36 + rng() * 28;
-        const my = 32 + rng() * 36;
-        markings = `
-          <path d="M 10 ${y1.toFixed(1)} Q ${mx.toFixed(1)} ${my.toFixed(1)} 90 ${y2.toFixed(1)}" fill="none" stroke="${fam.vein}" stroke-width="2.4" stroke-linecap="round"/>
-          <path d="M ${mx.toFixed(1)} ${my.toFixed(1)} Q ${(mx + 14).toFixed(1)} ${(my + 16).toFixed(1)} 82 ${(y2 + 18).toFixed(1)}" fill="none" stroke="${fam.vein}" stroke-width="1.4" stroke-linecap="round" opacity="0.7"/>`;
-      } else {
+          <path d="M 8 ${y1.toFixed(1)} Q ${mx.toFixed(1)} ${my.toFixed(1)} 92 ${y2.toFixed(1)}" fill="none" stroke="${fam.vein}" stroke-width="2.5" stroke-linecap="round"/>
+          <path d="M ${mx.toFixed(1)} ${my.toFixed(1)} Q ${(mx + 14).toFixed(1)} ${(my + 16).toFixed(1)} 84 ${(y2 + 18).toFixed(1)}" fill="none" stroke="${fam.vein}" stroke-width="1.4" stroke-linecap="round" opacity="0.72"/>`;
+      } else if (pat === 2) {
+        // Mineral speckles & flecks
         const dots = [];
-        for (let i = 0; i < 7; i++) {
-          const dx = 22 + rng() * 56;
-          const dy = 26 + rng() * 48;
-          const dr = 1.4 + rng() * 2.5;
-          const fill = i % 2 === 0 ? fam.vein : fam.band;
-          dots.push(`<circle cx="${dx.toFixed(1)}" cy="${dy.toFixed(1)}" r="${dr.toFixed(1)}" fill="${fill}"/>`);
+        for (let i = 0; i < 11; i++) {
+          const dx = 18 + rng() * 64;
+          const dy = 22 + rng() * 56;
+          const dr = 1.2 + rng() * 2.6;
+          dots.push(`<circle cx="${dx.toFixed(1)}" cy="${dy.toFixed(1)}" r="${dr.toFixed(1)}" fill="${i % 2 === 0 ? fam.vein : fam.band}"/>`);
         }
         markings = dots.join('');
+      } else if (pat === 3) {
+        // Twin-tone split river rock (bold natural band across center)
+        const offset = 36 + rng() * 24;
+        markings = `<g transform="rotate(${tilt.toFixed(1)} 50 50)">
+          <rect x="-10" y="${offset.toFixed(1)}" width="120" height="68" fill="${fam.band}" opacity="0.75"/>
+          <line x1="-10" y1="${offset.toFixed(1)}" x2="110" y2="${offset.toFixed(1)}" stroke="${fam.vein}" stroke-width="3.2" opacity="0.85"/>
+        </g>`;
+      } else if (pat === 4) {
+        // Concentric agate/sandstone rings
+        const cx = 42 + rng() * 18;
+        const cy = 42 + rng() * 18;
+        markings = `
+          <ellipse cx="${cx.toFixed(1)}" cy="${cy.toFixed(1)}" rx="28" ry="18" fill="none" stroke="${fam.band}" stroke-width="4" opacity="0.75"/>
+          <ellipse cx="${cx.toFixed(1)}" cy="${cy.toFixed(1)}" rx="18" ry="11" fill="none" stroke="${fam.vein}" stroke-width="2.2" opacity="0.85"/>
+          <ellipse cx="${cx.toFixed(1)}" cy="${cy.toFixed(1)}" rx="9" ry="5.5" fill="${fam.band}" opacity="0.5"/>`;
+      } else {
+        // Soft marbled mineral clouds
+        const c1x = 30 + rng() * 25;
+        const c1y = 30 + rng() * 25;
+        const c2x = 55 + rng() * 22;
+        const c2y = 50 + rng() * 22;
+        markings = `
+          <ellipse cx="${c1x.toFixed(1)}" cy="${c1y.toFixed(1)}" rx="24" ry="14" transform="rotate(${tilt.toFixed(1)} 50 50)" fill="${fam.vein}" opacity="0.5"/>
+          <ellipse cx="${c2x.toFixed(1)}" cy="${c2y.toFixed(1)}" rx="26" ry="15" transform="rotate(${(tilt + 25).toFixed(1)} 50 50)" fill="${fam.band}" opacity="0.65"/>`;
       }
+
+      const hiX = (28 + rng() * 14).toFixed(0);
+      const hiY = (22 + rng() * 12).toFixed(0);
 
       return `<svg class="stone-svg stone-svg--filled" viewBox="0 0 100 100" aria-hidden="true">
         <defs>
           <clipPath id="cp-${id}"><path d="${pathD}"/></clipPath>
-          <radialGradient id="g-${id}" cx="34%" cy="28%" r="74%">
+          <radialGradient id="g-${id}" cx="${hiX}%" cy="${hiY}%" r="76%">
             <stop offset="0%" stop-color="${fam.hi}"/>
             <stop offset="52%" stop-color="${fam.mid}"/>
             <stop offset="100%" stop-color="${fam.lo}"/>
@@ -1319,6 +1178,15 @@
       { name: 'Deep Work', done: [1, 1, 1, 1, 0, 1, 1] }
     ];
 
+    const TODAY_ITEMS = [
+      { name: 'Morning Sunlight', meta: '15 min outdoor walk', done: true, seed: 55101 },
+      { name: 'Deep Work', meta: '90 min focus block', done: true, seed: 55209 },
+      { name: 'Reading', meta: '30 min book chapter', done: true, seed: 55317 },
+      { name: 'Strength Session', meta: 'Upper body · 45 min', done: true, seed: 55423 },
+      { name: 'Mobility & Stretch', meta: '15 min evening flow', done: false, seed: 55531 },
+      { name: 'Wind Down', meta: 'Screens off · 10:30 PM', done: false, seed: 55639 }
+    ];
+
     const slotSeeds = HABITS.map((h, r) =>
       h.done.map((_, c) => 104729 + r * 7919 + c * 1543)
     );
@@ -1334,7 +1202,6 @@
       cairnEl.replaceChildren(...DAYS.map((day, dIdx) => {
         const col = document.createElement('div');
         col.className = 'cairn-col';
-
         const stack = document.createElement('div');
         stack.className = 'cairn-stack';
         HABITS.forEach((h, rIdx) => {
@@ -1344,11 +1211,9 @@
           pebble.innerHTML = createStoneSVG(slotSeeds[rIdx][dIdx], { flat: true });
           stack.appendChild(pebble);
         });
-
         const label = document.createElement('span');
         label.className = `cairn-day ${dIdx === DAYS.length - 1 ? 'cairn-day--today' : ''}`.trim();
         label.textContent = day;
-
         col.append(stack, label);
         return col;
       }));
@@ -1357,7 +1222,6 @@
       matrixEl.replaceChildren(...HABITS.map((habit, rIdx) => {
         const row = document.createElement('div');
         row.className = 'habit-row';
-
         const name = document.createElement('span');
         name.className = 'habit-label';
         name.textContent = habit.name;
@@ -1381,22 +1245,71 @@
           });
           row.appendChild(btn);
         });
-
         return row;
+      }));
+    }
+
+    function renderToday() {
+      const done = TODAY_ITEMS.filter((t) => t.done).length;
+      document.getElementById('today-count').textContent = `${done} / ${TODAY_ITEMS.length}`;
+      const listEl = document.getElementById('today-list');
+      listEl.replaceChildren(...TODAY_ITEMS.map((item) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'today-row';
+        btn.setAttribute('aria-pressed', String(item.done));
+        btn.innerHTML = `
+          <span class="today-stone-wrap">${createStoneSVG(item.seed, { hollow: !item.done })}</span>
+          <span class="today-text">
+            <span class="today-name">${item.name}</span>
+            <span class="today-meta">${item.meta}</span>
+          </span>
+        `;
+        btn.addEventListener('click', () => {
+          item.done = !item.done;
+          if (item.done) item.seed = Math.floor(Math.random() * 999999) + 31;
+          renderToday();
+        });
+        return btn;
       }));
     }
 
     function renderTray() {
       const trayEl = document.getElementById('riverbed-tray');
+      trayEl.className = `riverbed-tray ${atlasCount > 24 ? 'riverbed-tray--atlas' : ''}`.trim();
+      document.getElementById('atlas-title').textContent = `${atlasCount} Unique Desert River Stone Designs`;
+
+      // Stratified permutation so every mineral family × pattern × shape combination appears evenly with zero clones
       const stones = [];
-      for (let i = 0; i < 24; i++) {
+      for (let i = 0; i < atlasCount; i++) {
         const wrap = document.createElement('div');
         wrap.className = 'tray-stone';
-        wrap.innerHTML = createStoneSVG(traySeedBase + i * 3571);
+        const famIdx = (i + traySeedBase) % STONE_FAMILIES.length;
+        const patIdx = (Math.floor(i / STONE_FAMILIES.length) + i) % 6;
+        const shpIdx = (Math.floor(i / 6) + traySeedBase) % SHAPE_ARCHETYPES.length;
+        wrap.innerHTML = createStoneSVG(traySeedBase + i * 7919 + 131, {
+          familyIdx: famIdx,
+          patternIdx: patIdx,
+          shapeIdx: shpIdx
+        });
         stones.push(wrap);
       }
       trayEl.replaceChildren(...stones);
     }
+
+    document.getElementById('atlas-24-btn').addEventListener('click', () => {
+      atlasCount = 24;
+      document.getElementById('atlas-24-btn').setAttribute('aria-pressed', 'true');
+      document.getElementById('atlas-108-btn').setAttribute('aria-pressed', 'false');
+      renderTray();
+    });
+
+    document.getElementById('atlas-108-btn').addEventListener('click', () => {
+      atlasCount = 108;
+      document.getElementById('atlas-24-btn').setAttribute('aria-pressed', 'false');
+      document.getElementById('atlas-108-btn').setAttribute('aria-pressed', 'true');
+      renderTray();
+    });
 
     document.getElementById('shuffle-stones-btn').addEventListener('click', () => {
       traySeedBase = Math.floor(Math.random() * 900000) + 1000;
@@ -1518,10 +1431,7 @@
         footer.appendChild(toggleBtn);
       }
 
-      if (footer.childNodes.length > 0) {
-        body.appendChild(footer);
-      }
-
+      if (footer.childNodes.length > 0) body.appendChild(footer);
       fig.appendChild(body);
       return fig;
     }
@@ -1584,23 +1494,24 @@
 
     function renderAll() {
       const visionItems = DATA.items.filter((item) => getStatus(item) === 'vision');
+      const uiItems = visionItems.filter((item) => item.group === 'ui-concept');
+      const natureItems = visionItems.filter((item) => item.group !== 'ui-concept');
       const realPickItems = DATA.items.filter((item) => item.category === 'real-pick');
       const parkedOther = DATA.items.filter((item) => getStatus(item) === 'vault' && item.category !== 'real-pick');
 
       tabVault.textContent = `Vault Archive (${DATA.items.length})`;
-
       document.querySelector('[data-filter="all"]').textContent = `All (${DATA.items.length})`;
       document.querySelector('[data-filter="real-pick"]').textContent = `Real Photo Picks (${realPickItems.length})`;
       document.querySelector('[data-filter="vision"]').textContent = `On Vision (${visionItems.length})`;
       document.querySelector('[data-filter="vault"]').textContent = `Parked / Baselines (${parkedOther.length})`;
 
-      if (visionItems.length === 0) {
-        visionGallery.innerHTML = '<div class="empty-state">No visuals pinned to the Vision Board yet — open Vault Archive to pin saved items.</div>';
-      } else {
-        visionGallery.replaceChildren(...visionItems.map((item, idx) =>
-          createCard(item, { showControls: false, isFirstVision: idx === 0 })
-        ));
-      }
+      uiConceptsGallery.replaceChildren(...uiItems.map((item, idx) =>
+        createCard(item, { showControls: false, isFirstVision: idx === 0 })
+      ));
+
+      natureGallery.replaceChildren(...natureItems.map((item) =>
+        createCard(item, { showControls: false })
+      ));
 
       const filtered = DATA.items.filter((item) => {
         if (activeFilter === 'all') return true;
@@ -1691,6 +1602,7 @@
 
     renderStatic();
     renderStudio();
+    renderToday();
     renderTray();
     renderAll();
   </script>
