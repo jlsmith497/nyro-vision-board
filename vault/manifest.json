@@ -505,6 +505,36 @@
       "addedDate": "2026-12-29"
     },
     {
+      "id": "website-sandstone-editorial-hero",
+      "type": "image",
+      "status": "vault",
+      "layout": "hero",
+      "title": "Website Study 2 — Warm Sandstone Editorial",
+      "tag": "Future Website Idea",
+      "why": "Light-mode Kinfolk-style sandstone & parchment editorial alternative for a future Nyro website — saved in the Vault for contrast against the preferred Obsidian Mineral Dark direction.",
+      "src": "vault/media/website-sandstone-editorial-hero.jpg",
+      "alt": "Widescreen light-mode Nyro website hero mockup on warm sandstone parchment with editorial serif headline, sunlit river pebbles photo, and mobile app frame",
+      "width": 1344,
+      "height": 756,
+      "addedBy": "Justin",
+      "addedDate": "2026-12-29"
+    },
+    {
+      "id": "website-sculptural-canyon-hero",
+      "type": "image",
+      "status": "vault",
+      "layout": "hero",
+      "title": "Website Study 3 — Sculptural Canyon Minimalism",
+      "tag": "Future Website Idea",
+      "why": "Full original widescreen sculptural canyon study archived in the Vault for reference — Justin loved the stacked 6-stone river cairn photography and warm rim-light (also saved cropped separately), though not the surrounding layout.",
+      "src": "vault/media/website-sculptural-canyon-hero.jpg",
+      "alt": "Widescreen dark minimalist Nyro website hero mockup showing One stone. Every day. headline beside a 6-stone balanced river cairn lit by warm canyon rim-light",
+      "width": 1344,
+      "height": 756,
+      "addedBy": "Justin",
+      "addedDate": "2026-12-29"
+    },
+    {
       "id": "cairn-sculptural-rimlight",
       "type": "image",
       "status": "vault",
