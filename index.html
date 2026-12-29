@@ -1,0 +1,1182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="dark light">
+  <meta name="darkreader-lock">
+  <title>Nyro — Vision Board &amp; Vault</title>
+  <style>
+    :root {
+      --obsidian: #141210;
+      --basalt: #211c19;
+      --basalt-elevated: #2c2420;
+      --sienna: #7a2e1d;
+      --terracotta: #c85a32;
+      --ochre: #e39453;
+      --cream: #f2e5d5;
+      --sand-muted: #b9a795;
+
+      --paper: #faf5ee;
+      --paper-card: #f2e9de;
+      --paper-elevated: #e8dccb;
+      --ink: #1e1814;
+      --ink-muted: #645448;
+
+      --bg: var(--obsidian);
+      --surface: var(--basalt);
+      --surface-hover: var(--basalt-elevated);
+      --border: rgba(242, 229, 213, 0.11);
+      --text: var(--cream);
+      --text-muted: var(--sand-muted);
+      --accent: var(--terracotta);
+      --accent-soft: var(--ochre);
+      --pill-bg: rgba(227, 148, 83, 0.12);
+      --pill-border: rgba(227, 148, 83, 0.28);
+      --muted-pill-bg: rgba(242, 229, 213, 0.06);
+
+      @media (prefers-color-scheme: light) {
+        --bg: var(--paper);
+        --surface: var(--paper-card);
+        --surface-hover: var(--paper-elevated);
+        --border: rgba(30, 24, 20, 0.12);
+        --text: var(--ink);
+        --text-muted: var(--ink-muted);
+        --accent: #b34822;
+        --accent-soft: #9c4a1a;
+        --pill-bg: rgba(179, 72, 34, 0.09);
+        --pill-border: rgba(179, 72, 34, 0.24);
+        --muted-pill-bg: rgba(30, 24, 20, 0.06);
+      }
+
+      @supports (color: light-dark(white, black)) {
+        --bg: light-dark(var(--paper), var(--obsidian));
+        --surface: light-dark(var(--paper-card), var(--basalt));
+        --surface-hover: light-dark(var(--paper-elevated), var(--basalt-elevated));
+        --border: light-dark(rgba(30, 24, 20, 0.12), rgba(242, 229, 213, 0.11));
+        --text: light-dark(var(--ink), var(--cream));
+        --text-muted: light-dark(var(--ink-muted), var(--sand-muted));
+        --accent: light-dark(#b34822, var(--terracotta));
+        --accent-soft: light-dark(#9c4a1a, var(--ochre));
+        --pill-bg: light-dark(rgba(179, 72, 34, 0.09), rgba(227, 148, 83, 0.12));
+        --pill-border: light-dark(rgba(179, 72, 34, 0.24), rgba(227, 148, 83, 0.28));
+        --muted-pill-bg: light-dark(rgba(30, 24, 20, 0.06), rgba(242, 229, 213, 0.06));
+      }
+
+      color-scheme: dark light;
+      accent-color: var(--accent);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Inter", "Segoe UI", Roboto, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100dvh;
+      line-height: 1.5;
+      background:
+        radial-gradient(900px 420px at 85% -8%, rgba(200, 90, 50, 0.15), transparent 60%),
+        radial-gradient(700px 360px at 8% 18%, rgba(227, 148, 83, 0.09), transparent 55%),
+        var(--bg);
+    }
+
+    .board {
+      width: 100%;
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 1.4rem 1rem 5.5rem;
+      display: grid;
+      gap: 2.1rem;
+    }
+
+    /* Header & Mode Tabs */
+    .topbar {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+      padding-bottom: 1.25rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .topbar-row {
+      display: flex;
+      flex-direction: column;
+      gap: 0.9rem;
+    }
+
+    .eyebrow {
+      font-size: 0.74rem;
+      font-weight: 650;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--accent-soft);
+      margin: 0 0 0.25rem;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: clamp(1.85rem, 1.3rem + 2.4vw, 2.9rem);
+      font-weight: 650;
+      letter-spacing: -0.03em;
+      line-height: 1.08;
+    }
+
+    .tabs {
+      display: inline-flex;
+      align-self: flex-start;
+      padding: 0.25rem;
+      border-radius: 999px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      gap: 0.25rem;
+    }
+
+    .tab-btn {
+      appearance: none;
+      border: 0;
+      background: transparent;
+      color: var(--text-muted);
+      font: inherit;
+      font-size: 0.85rem;
+      font-weight: 600;
+      padding: 0.5rem 1rem;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: background-color 160ms ease, color 160ms ease;
+    }
+
+    .tab-btn:hover {
+      color: var(--text);
+    }
+
+    .tab-btn[aria-selected="true"] {
+      background: var(--accent);
+      color: #fff8f1;
+    }
+
+    .tab-btn:focus-visible,
+    .pill-btn:focus-visible,
+    .pin-trigger:focus-visible,
+    .swatch:focus-visible,
+    .close-btn:focus-visible,
+    .ext-btn:focus-visible {
+      outline: 2px solid var(--accent-soft);
+      outline-offset: 2px;
+    }
+
+    .view-panel[hidden] {
+      display: none;
+    }
+
+    .view-stack {
+      display: grid;
+      gap: 2.25rem;
+    }
+
+    /* North Star Statement */
+    .north-star {
+      background: linear-gradient(145deg, var(--surface) 0%, color-mix(in srgb, var(--surface) 84%, var(--terracotta) 16%) 100%);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 1.35rem 1.25rem;
+      display: grid;
+      gap: 1rem;
+    }
+
+    .north-label {
+      margin: 0;
+      font-size: 0.75rem;
+      font-weight: 650;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--accent-soft);
+    }
+
+    .north-quote {
+      margin: 0;
+      font-size: clamp(1.15rem, 1rem + 0.95vw, 1.55rem);
+      font-weight: 550;
+      line-height: 1.35;
+      letter-spacing: -0.015em;
+      max-width: 48ch;
+    }
+
+    .anchor-words {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    .word-chip {
+      font-size: 0.8rem;
+      font-weight: 600;
+      padding: 0.35rem 0.78rem;
+      border-radius: 999px;
+      background: var(--pill-bg);
+      border: 1px solid var(--pill-border);
+      color: var(--text);
+    }
+
+    /* This / Not This */
+    .guardrails {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 0.9rem;
+    }
+
+    .guardrail-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 1.15rem 1.2rem;
+    }
+
+    .guardrail-card h3 {
+      margin: 0 0 0.65rem;
+      font-size: 0.82rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+    }
+
+    .guardrail-card--yes h3 {
+      color: var(--accent-soft);
+    }
+
+    .guardrail-card--no h3 {
+      color: var(--text-muted);
+    }
+
+    .guardrail-list {
+      margin: 0;
+      padding-left: 1.1rem;
+      display: grid;
+      gap: 0.45rem;
+      font-size: 0.9rem;
+      color: var(--text-muted);
+    }
+
+    .guardrail-card--yes .guardrail-list {
+      color: var(--text);
+    }
+
+    /* Section Headings */
+    .section-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 1rem;
+      flex-wrap: wrap;
+      margin-bottom: 0.95rem;
+    }
+
+    h2 {
+      margin: 0;
+      font-size: clamp(1.08rem, 0.98rem + 0.4vw, 1.28rem);
+      font-weight: 650;
+      letter-spacing: -0.012em;
+    }
+
+    .section-hint {
+      margin: 0;
+      font-size: 0.8125rem;
+      color: var(--text-muted);
+    }
+
+    /* Gallery Cards */
+    .gallery {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1.05rem;
+    }
+
+    .pin {
+      margin: 0;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: border-color 180ms ease;
+    }
+
+    .pin:hover {
+      border-color: rgba(227, 148, 83, 0.38);
+    }
+
+    .pin-trigger {
+      appearance: none;
+      border: 0;
+      padding: 0;
+      margin: 0;
+      background: transparent;
+      cursor: zoom-in;
+      display: block;
+      width: 100%;
+      overflow: hidden;
+    }
+
+    .pin-media {
+      display: block;
+      width: 100%;
+      height: auto;
+      object-fit: cover;
+      transition: transform 320ms ease;
+    }
+
+    .pin-trigger:hover .pin-media {
+      transform: scale(1.02);
+    }
+
+    .pin--hero .pin-media {
+      aspect-ratio: 16 / 9;
+    }
+
+    .pin--portrait .pin-media {
+      aspect-ratio: 3 / 4;
+    }
+
+    .pin-body {
+      padding: 1.05rem 1.15rem 1.2rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.45rem;
+      flex: 1;
+    }
+
+    .pin-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+    }
+
+    .pin-title {
+      font-weight: 650;
+      font-size: 0.98rem;
+      margin: 0;
+    }
+
+    .pin-tag {
+      font-size: 0.72rem;
+      font-weight: 650;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--accent-soft);
+    }
+
+    .pin-note {
+      margin: 0;
+      font-size: 0.88rem;
+      color: var(--text-muted);
+    }
+
+    .pin-footer {
+      margin-top: auto;
+      padding-top: 0.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+    }
+
+    .pin-credit {
+      font-size: 0.76rem;
+      color: var(--text-muted);
+    }
+
+    .ext-link {
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--accent-soft);
+      text-decoration: none;
+    }
+
+    .ext-link:hover {
+      text-decoration: underline;
+    }
+
+    /* Vault Controls */
+    .vault-banner {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 1.15rem 1.25rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.85rem;
+    }
+
+    .vault-banner p {
+      margin: 0;
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      max-width: 65ch;
+    }
+
+    .vault-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+    }
+
+    .filter-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+    }
+
+    .pill-btn {
+      appearance: none;
+      font: inherit;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      background: var(--muted-pill-bg);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 0.42rem 0.88rem;
+      cursor: pointer;
+      transition: background-color 150ms ease, color 150ms ease, border-color 150ms ease;
+    }
+
+    .pill-btn:hover {
+      color: var(--text);
+      border-color: var(--pill-border);
+    }
+
+    .pill-btn[aria-pressed="true"] {
+      background: var(--pill-bg);
+      border-color: var(--pill-border);
+      color: var(--text);
+    }
+
+    .status-badge {
+      font-size: 0.72rem;
+      font-weight: 650;
+      padding: 0.22rem 0.6rem;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--muted-pill-bg);
+      color: var(--text-muted);
+    }
+
+    .status-badge--vision {
+      background: var(--pill-bg);
+      border-color: var(--pill-border);
+      color: var(--accent-soft);
+    }
+
+    .ext-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font: inherit;
+      font-size: 0.84rem;
+      font-weight: 600;
+      text-decoration: none;
+      color: #fff8f1;
+      background: var(--accent);
+      border: 1px solid transparent;
+      border-radius: 999px;
+      padding: 0.52rem 1.05rem;
+      cursor: pointer;
+    }
+
+    .ext-btn:hover {
+      filter: brightness(1.08);
+    }
+
+    /* Color System */
+    .palette-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.75rem;
+    }
+
+    .swatch {
+      appearance: none;
+      font: inherit;
+      text-align: left;
+      color: var(--text);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 0.6rem;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: 0.55rem;
+      transition: background-color 150ms ease, border-color 150ms ease;
+    }
+
+    .swatch:hover {
+      background: var(--surface-hover);
+      border-color: rgba(227, 148, 83, 0.38);
+    }
+
+    .swatch-chip {
+      height: 54px;
+      border-radius: 9px;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .swatch-info {
+      display: flex;
+      flex-direction: column;
+      gap: 0.1rem;
+      padding: 0 0.15rem;
+    }
+
+    .swatch-name {
+      font-size: 0.85rem;
+      font-weight: 650;
+    }
+
+    .swatch-hex {
+      font-size: 0.75rem;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      color: var(--text-muted);
+    }
+
+    .swatch-role {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+    }
+
+    /* Collaborate Strip */
+    .collab-strip {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 1.2rem 1.25rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.85rem;
+    }
+
+    .collab-copy h2 {
+      margin-bottom: 0.25rem;
+    }
+
+    .collab-copy p {
+      margin: 0;
+      font-size: 0.88rem;
+      color: var(--text-muted);
+    }
+
+    .collab-buttons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.65rem;
+    }
+
+    /* Draft Curation Toast Bar */
+    .draft-bar {
+      position: fixed;
+      left: 50%;
+      bottom: 1rem;
+      transform: translateX(-50%);
+      width: min(calc(100% - 1.5rem), 620px);
+      background: var(--surface-hover);
+      border: 1px solid var(--pill-border);
+      border-radius: 999px;
+      padding: 0.55rem 0.65rem 0.55rem 1.1rem;
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.45);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      z-index: 20;
+    }
+
+    .draft-bar[hidden] {
+      display: none;
+    }
+
+    .draft-summary {
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    .draft-controls {
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+      flex-shrink: 0;
+    }
+
+    /* Lightbox Dialog */
+    dialog.lightbox {
+      margin: auto;
+      padding: 0;
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      background: var(--surface);
+      color: var(--text);
+      max-width: min(92dvw, 980px);
+      max-height: 90dvh;
+      overflow: hidden;
+      box-shadow: 0 24px 64px rgba(0, 0, 0, 0.55);
+    }
+
+    dialog.lightbox::backdrop {
+      background: rgba(10, 8, 7, 0.78);
+      backdrop-filter: blur(6px);
+    }
+
+    .lightbox-inner {
+      display: flex;
+      flex-direction: column;
+      max-height: 90dvh;
+    }
+
+    .lightbox-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      padding: 0.85rem 1rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .lightbox-title {
+      margin: 0;
+      font-size: 0.95rem;
+      font-weight: 650;
+    }
+
+    .close-btn {
+      appearance: none;
+      font: inherit;
+      font-size: 0.8125rem;
+      font-weight: 600;
+      color: var(--text);
+      background: var(--surface-hover);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 0.4rem 0.9rem;
+      cursor: pointer;
+    }
+
+    .close-btn:hover {
+      border-color: var(--accent-soft);
+    }
+
+    .lightbox-img {
+      display: block;
+      max-width: 100%;
+      max-height: calc(90dvh - 115px);
+      width: auto;
+      height: auto;
+      margin: 0 auto;
+      object-fit: contain;
+    }
+
+    .lightbox-caption {
+      margin: 0;
+      padding: 0.8rem 1rem 0.95rem;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      border-top: 1px solid var(--border);
+    }
+
+    .empty-state {
+      background: var(--surface);
+      border: 1px dashed var(--border);
+      border-radius: 18px;
+      padding: 2rem 1.25rem;
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 0.9rem;
+    }
+
+    @media (min-width: 640px) {
+      .board {
+        padding: 2.35rem 1.75rem 6rem;
+        gap: 2.6rem;
+      }
+
+      .topbar-row {
+        flex-direction: row;
+        align-items: flex-end;
+        justify-content: space-between;
+      }
+
+      .north-star {
+        padding: 1.8rem 1.85rem;
+      }
+
+      .guardrails {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 1.1rem;
+      }
+
+      .gallery {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 1.25rem;
+      }
+
+      .pin--hero {
+        grid-column: 1 / -1;
+      }
+
+      .palette-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+
+      .collab-strip {
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+      }
+    }
+
+    @media (min-width: 960px) {
+      .palette-grid {
+        grid-template-columns: repeat(6, minmax(0, 1fr));
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="board">
+    <header class="topbar">
+      <div class="topbar-row">
+        <div>
+          <p class="eyebrow" id="board-eyebrow"></p>
+          <h1 id="board-title"></h1>
+        </div>
+
+        <nav class="tabs" role="tablist" aria-label="Board views">
+          <button class="tab-btn" id="tab-vision" role="tab" type="button" aria-selected="true" aria-controls="panel-vision">
+            Vision Board
+          </button>
+          <button class="tab-btn" id="tab-vault" role="tab" type="button" aria-selected="false" aria-controls="panel-vault">
+            Vault Archive
+          </button>
+        </nav>
+      </div>
+    </header>
+
+    <!-- VIEW 1: CURATED VISION BOARD -->
+    <div id="panel-vision" class="view-panel" role="tabpanel" aria-labelledby="tab-vision">
+      <div class="view-stack">
+        <section class="north-star" aria-labelledby="north-heading">
+          <p class="north-label" id="north-heading">North Star Feeling · Shaping Together</p>
+          <p class="north-quote" id="vision-statement"></p>
+          <div class="anchor-words" id="anchor-words"></div>
+        </section>
+
+        <section aria-labelledby="guardrails-heading">
+          <div class="section-head">
+            <h2 id="guardrails-heading">Creative Guardrails</h2>
+            <p class="section-hint">What we're leaning into vs. avoiding</p>
+          </div>
+          <div class="guardrails">
+            <article class="guardrail-card guardrail-card--yes">
+              <h3>This</h3>
+              <ul class="guardrail-list" id="this-list"></ul>
+            </article>
+            <article class="guardrail-card guardrail-card--no">
+              <h3>Not This</h3>
+              <ul class="guardrail-list" id="not-this-list"></ul>
+            </article>
+          </div>
+        </section>
+
+        <section aria-labelledby="vision-visuals-heading">
+          <div class="section-head">
+            <h2 id="vision-visuals-heading">Chosen Visuals</h2>
+            <p class="section-hint">Tap any image to inspect full size</p>
+          </div>
+          <div class="gallery" id="vision-gallery"></div>
+        </section>
+
+        <section aria-labelledby="palette-heading">
+          <div class="section-head">
+            <h2 id="palette-heading">Color System</h2>
+            <p class="section-hint">Tap any swatch to copy hex</p>
+          </div>
+          <div class="palette-grid" id="palette-grid"></div>
+        </section>
+
+        <section class="collab-strip" aria-labelledby="collab-heading">
+          <div class="collab-copy">
+            <h2 id="collab-heading">Collaborate Without Losing Anything</h2>
+            <p>Drop photos, screenshots, or links into the shared Drive Vault — every input stays archived permanently while we hone the Vision Board together.</p>
+          </div>
+          <div class="collab-buttons">
+            <a id="drive-vault-link" class="ext-btn" href="#" target="_blank" rel="noopener noreferrer">Open Shared Drive Vault ↗</a>
+            <button id="jump-vault-btn" class="pill-btn" type="button">Browse Vault Archive</button>
+          </div>
+        </section>
+      </div>
+    </div>
+
+    <!-- VIEW 2: NEVER-DELETE VAULT ARCHIVE -->
+    <div id="panel-vault" class="view-panel" role="tabpanel" aria-labelledby="tab-vault" hidden>
+      <div class="view-stack">
+        <section class="vault-banner" aria-label="Vault overview">
+          <p>
+            <strong>Never-Delete Archive.</strong> Every photo, raw link, and exploration ever shared stays saved here permanently. Moving an item off the Vision Board simply parks it in the Vault so we can always pull it back.
+          </p>
+          <div class="vault-actions">
+            <div class="filter-row" role="group" aria-label="Filter vault items">
+              <button class="pill-btn" type="button" data-filter="all" aria-pressed="true">All</button>
+              <button class="pill-btn" type="button" data-filter="vision" aria-pressed="false">On Vision</button>
+              <button class="pill-btn" type="button" data-filter="vault" aria-pressed="false">Parked / Raw Refs</button>
+            </div>
+            <a id="drive-vault-link-secondary" class="ext-btn" href="#" target="_blank" rel="noopener noreferrer">Drop New Inputs in Drive ↗</a>
+          </div>
+        </section>
+
+        <section aria-labelledby="vault-grid-heading">
+          <div class="section-head">
+            <h2 id="vault-grid-heading">All Saved Inputs</h2>
+            <p class="section-hint">Toggle items to test curation &amp; copy notes back to the team</p>
+          </div>
+          <div class="gallery" id="vault-gallery"></div>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <div id="draft-bar" class="draft-bar" hidden>
+    <span id="draft-summary" class="draft-summary"></span>
+    <div class="draft-controls">
+      <button id="copy-draft-btn" class="ext-btn" type="button">Copy Notes</button>
+      <button id="reset-draft-btn" class="pill-btn" type="button">Reset</button>
+    </div>
+  </div>
+
+  <dialog id="lightbox" class="lightbox" closedby="any" aria-labelledby="lightbox-title">
+    <div class="lightbox-inner">
+      <div class="lightbox-bar">
+        <h3 id="lightbox-title" class="lightbox-title"></h3>
+        <button id="lightbox-close" class="close-btn" type="button">Close</button>
+      </div>
+      <img id="lightbox-img" class="lightbox-img" src="" alt="">
+      <p id="lightbox-caption" class="lightbox-caption"></p>
+    </div>
+  </dialog>
+
+  <script src="board-data.js"></script>
+  <script>
+    const DATA = window.NYRO_BOARD;
+    const draftStatus = new Map();
+    let activeFilter = 'all';
+
+    const tabVision = document.getElementById('tab-vision');
+    const tabVault = document.getElementById('tab-vault');
+    const panelVision = document.getElementById('panel-vision');
+    const panelVault = document.getElementById('panel-vault');
+
+    const visionGallery = document.getElementById('vision-gallery');
+    const vaultGallery = document.getElementById('vault-gallery');
+    const paletteGrid = document.getElementById('palette-grid');
+
+    const draftBar = document.getElementById('draft-bar');
+    const draftSummary = document.getElementById('draft-summary');
+    const copyDraftBtn = document.getElementById('copy-draft-btn');
+    const resetDraftBtn = document.getElementById('reset-draft-btn');
+
+    const dialog = document.getElementById('lightbox');
+    const lbImg = document.getElementById('lightbox-img');
+    const lbTitle = document.getElementById('lightbox-title');
+    const lbCaption = document.getElementById('lightbox-caption');
+    const lbClose = document.getElementById('lightbox-close');
+
+    function getStatus(item) {
+      return draftStatus.has(item.id) ? draftStatus.get(item.id) : item.status;
+    }
+
+    function openLightbox(item) {
+      lbImg.src = item.src;
+      lbImg.alt = item.alt || item.title;
+      lbTitle.textContent = item.title;
+      lbCaption.textContent = item.why;
+      dialog.showModal();
+    }
+
+    function createCard(item, { showControls = false, isFirstVision = false } = {}) {
+      const currentStatus = getStatus(item);
+      const fig = document.createElement('figure');
+      const layoutClass = item.type === 'image' && item.layout === 'hero' && !showControls
+        ? 'pin--hero'
+        : item.type === 'image'
+          ? (item.layout === 'hero' ? 'pin--hero' : 'pin--portrait')
+          : '';
+      fig.className = `pin ${layoutClass}`.trim();
+
+      if (item.type === 'image' && item.src) {
+        const trigger = document.createElement('button');
+        trigger.type = 'button';
+        trigger.className = 'pin-trigger';
+        trigger.addEventListener('click', () => openLightbox(item));
+
+        const img = document.createElement('img');
+        img.className = 'pin-media';
+        img.src = item.src;
+        img.alt = item.alt || item.title;
+        if (item.width) img.width = item.width;
+        if (item.height) img.height = item.height;
+        if (isFirstVision) {
+          img.setAttribute('fetchpriority', 'high');
+        } else {
+          img.loading = 'lazy';
+        }
+
+        trigger.appendChild(img);
+        fig.appendChild(trigger);
+      }
+
+      const body = document.createElement('figcaption');
+      body.className = 'pin-body';
+
+      const meta = document.createElement('div');
+      meta.className = 'pin-meta';
+
+      const title = document.createElement('p');
+      title.className = 'pin-title';
+      title.textContent = item.title;
+      meta.appendChild(title);
+
+      if (showControls) {
+        const badge = document.createElement('span');
+        badge.className = `status-badge ${currentStatus === 'vision' ? 'status-badge--vision' : ''}`.trim();
+        badge.textContent = currentStatus === 'vision' ? 'On Vision' : 'Parked in Vault';
+        meta.appendChild(badge);
+      } else {
+        const tag = document.createElement('span');
+        tag.className = 'pin-tag';
+        tag.textContent = item.tag;
+        meta.appendChild(tag);
+      }
+
+      body.appendChild(meta);
+
+      const note = document.createElement('p');
+      note.className = 'pin-note';
+      note.textContent = item.why;
+      body.appendChild(note);
+
+      const footer = document.createElement('div');
+      footer.className = 'pin-footer';
+
+      if (item.sourceUrl) {
+        const link = document.createElement('a');
+        link.className = 'ext-link';
+        link.href = item.sourceUrl;
+        link.target = '_blank';
+        link.rel = 'noopener noreferrer';
+        link.textContent = `${item.sourceLabel || 'Open reference'} ↗`;
+        footer.appendChild(link);
+      } else if (showControls) {
+        const credit = document.createElement('span');
+        credit.className = 'pin-credit';
+        credit.textContent = `Saved by ${item.addedBy} · ${item.addedDate}`;
+        footer.appendChild(credit);
+      }
+
+      if (showControls) {
+        const toggleBtn = document.createElement('button');
+        toggleBtn.type = 'button';
+        toggleBtn.className = 'pill-btn';
+        toggleBtn.textContent = currentStatus === 'vision' ? 'Park in Vault' : 'Pin to Vision';
+        toggleBtn.addEventListener('click', () => {
+          const next = currentStatus === 'vision' ? 'vault' : 'vision';
+          if (next === item.status) {
+            draftStatus.delete(item.id);
+          } else {
+            draftStatus.set(item.id, next);
+          }
+          renderAll();
+        });
+        footer.appendChild(toggleBtn);
+      }
+
+      if (footer.childNodes.length > 0) {
+        body.appendChild(footer);
+      }
+
+      fig.appendChild(body);
+      return fig;
+    }
+
+    function renderStatic() {
+      document.getElementById('board-eyebrow').textContent = DATA.vision.eyebrow;
+      document.getElementById('board-title').textContent = DATA.vision.title;
+      document.getElementById('vision-statement').textContent = DATA.vision.statement;
+
+      const wordsEl = document.getElementById('anchor-words');
+      wordsEl.replaceChildren(...DATA.vision.anchorWords.map((word) => {
+        const chip = document.createElement('span');
+        chip.className = 'word-chip';
+        chip.textContent = word;
+        return chip;
+      }));
+
+      const thisEl = document.getElementById('this-list');
+      thisEl.replaceChildren(...DATA.vision.thisList.map((txt) => {
+        const li = document.createElement('li');
+        li.textContent = txt;
+        return li;
+      }));
+
+      const notThisEl = document.getElementById('not-this-list');
+      notThisEl.replaceChildren(...DATA.vision.notThisList.map((txt) => {
+        const li = document.createElement('li');
+        li.textContent = txt;
+        return li;
+      }));
+
+      document.getElementById('drive-vault-link').href = DATA.driveVaultUrl;
+      document.getElementById('drive-vault-link-secondary').href = DATA.driveVaultUrl;
+
+      paletteGrid.replaceChildren(...DATA.palette.map((swatch) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'swatch';
+        btn.innerHTML = `
+          <span class="swatch-chip" style="background:${swatch.hex}"></span>
+          <span class="swatch-info">
+            <span class="swatch-name">${swatch.name}</span>
+            <span class="swatch-hex">${swatch.hex}</span>
+            <span class="swatch-role">${swatch.role}</span>
+          </span>
+        `;
+        btn.addEventListener('click', async () => {
+          const hexEl = btn.querySelector('.swatch-hex');
+          try {
+            await navigator.clipboard.writeText(swatch.hex);
+            hexEl.textContent = 'Copied';
+            setTimeout(() => { hexEl.textContent = swatch.hex; }, 1200);
+          } catch {
+            hexEl.textContent = swatch.hex;
+          }
+        });
+        return btn;
+      }));
+    }
+
+    function renderAll() {
+      const visionItems = DATA.items.filter((item) => getStatus(item) === 'vision');
+      const parkedItems = DATA.items.filter((item) => getStatus(item) === 'vault');
+
+      tabVault.textContent = `Vault Archive (${DATA.items.length})`;
+
+      document.querySelector('[data-filter="all"]').textContent = `All (${DATA.items.length})`;
+      document.querySelector('[data-filter="vision"]').textContent = `On Vision (${visionItems.length})`;
+      document.querySelector('[data-filter="vault"]').textContent = `Parked / Raw Refs (${parkedItems.length})`;
+
+      if (visionItems.length === 0) {
+        visionGallery.innerHTML = '<div class="empty-state">No visuals pinned to the Vision Board yet — open Vault Archive to pin saved items.</div>';
+      } else {
+        visionGallery.replaceChildren(...visionItems.map((item, idx) =>
+          createCard(item, { showControls: false, isFirstVision: idx === 0 })
+        ));
+      }
+
+      const filtered = DATA.items.filter((item) => {
+        if (activeFilter === 'all') return true;
+        return getStatus(item) === activeFilter;
+      });
+
+      if (filtered.length === 0) {
+        vaultGallery.innerHTML = '<div class="empty-state">Nothing in this filter right now.</div>';
+      } else {
+        vaultGallery.replaceChildren(...filtered.map((item) =>
+          createCard(item, { showControls: true })
+        ));
+      }
+
+      if (draftStatus.size > 0) {
+        draftBar.hidden = false;
+        draftSummary.textContent = `${draftStatus.size} curation ${draftStatus.size === 1 ? 'change' : 'changes'} ready to share`;
+      } else {
+        draftBar.hidden = true;
+      }
+    }
+
+    function switchTab(view) {
+      const isVision = view === 'vision';
+      tabVision.setAttribute('aria-selected', String(isVision));
+      tabVault.setAttribute('aria-selected', String(!isVision));
+      panelVision.hidden = !isVision;
+      panelVault.hidden = isVision;
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    tabVision.addEventListener('click', () => switchTab('vision'));
+    tabVault.addEventListener('click', () => switchTab('vault'));
+    document.getElementById('jump-vault-btn').addEventListener('click', () => switchTab('vault'));
+
+    document.querySelectorAll('[data-filter]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        activeFilter = btn.dataset.filter;
+        document.querySelectorAll('[data-filter]').forEach((b) =>
+          b.setAttribute('aria-pressed', String(b === btn))
+        );
+        renderAll();
+      });
+    });
+
+    copyDraftBtn.addEventListener('click', async () => {
+      const lines = ['Nyro Vision Board curation notes:'];
+      draftStatus.forEach((nextStatus, id) => {
+        const item = DATA.items.find((i) => i.id === id);
+        if (!item) return;
+        const action = nextStatus === 'vision' ? 'Pin to Vision' : 'Park in Vault';
+        lines.push(`- ${action}: ${item.title}`);
+      });
+      try {
+        await navigator.clipboard.writeText(lines.join('\n'));
+        copyDraftBtn.textContent = 'Copied';
+        setTimeout(() => { copyDraftBtn.textContent = 'Copy Notes'; }, 1400);
+      } catch {
+        copyDraftBtn.textContent = 'Copy Notes';
+      }
+    });
+
+    resetDraftBtn.addEventListener('click', () => {
+      draftStatus.clear();
+      renderAll();
+    });
+
+    lbClose.addEventListener('click', () => dialog.close());
+
+    if (!('closedBy' in HTMLDialogElement.prototype)) {
+      dialog.addEventListener('click', (event) => {
+        if (event.target !== dialog) return;
+        const rect = dialog.getBoundingClientRect();
+        const inside = (
+          rect.top <= event.clientY &&
+          event.clientY <= rect.top + rect.height &&
+          rect.left <= event.clientX &&
+          event.clientX <= rect.left + rect.width
+        );
+        if (!inside) dialog.close();
+      });
+    }
+
+    renderStatic();
+    renderAll();
+  </script>
+</body>
+</html>
